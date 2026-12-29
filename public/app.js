@@ -1,6 +1,6 @@
 /* ============================================================================
-   White Dog Sales OS — Full Interactive Frontend Application
-   Supports dual persistence: live REST API (/api/*) + standalone localStorage
+   White Dog · Plataforma Comercial (Studio & Labs)
+   100% Español · Persistencia dual: API REST (/api/*) + localStorage
    ============================================================================ */
 (function () {
   'use strict';
@@ -18,10 +18,10 @@
 
   const VIEW_LABELS = {
     'view-overview': 'Resumen',
-    'view-leads': 'Leads',
-    'view-today': 'Hoy / Seguimientos',
-    'view-pipeline': 'Pipeline Comercial',
-    'view-playbook': 'Rutas & Playbook',
+    'view-leads': 'Prospectos',
+    'view-today': 'Hoy y Seguimientos',
+    'view-pipeline': 'Embudo de Ventas',
+    'view-playbook': 'Rutas y Guion',
     'view-decks': 'Presentaciones',
   };
 
@@ -32,9 +32,21 @@
     waDay7: '4. Día 7',
   };
 
+  /* Íconos SVG compactos para fila de contacto en 1 clic */
+  const ICONS = {
+    wa: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+    phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+    ig: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>`,
+    mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+    linkedin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`,
+    map: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    demo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+  };
+
   const appState = {
     unit: 'studio',
     view: 'view-overview',
+    clientMode: false,
     apiAvailable: false,
     datasets: { studio: null, labs: null },
     overrides: {},
@@ -47,13 +59,13 @@
       channel: '',
       sort: 'score-desc',
     },
-    selectedWaStage: {}, // leadId -> wa1|waDiag|waDay3|waDay7
+    selectedWaStage: {},
     detailScriptTab: 'wa1',
     currentDetailLeadId: null,
   };
 
   /* --------------------------------------------------------------------------
-     Utilities (XSS-safe escaping, dates, phone validation, URLs)
+     Utilidades (limpieza ejecutiva, escape XSS, fechas, CLP)
      -------------------------------------------------------------------------- */
   function esc(val) {
     return String(val ?? '')
@@ -70,6 +82,62 @@
     if (/^https?:\/\//i.test(val)) return val;
     if (/^[\w.-]+\.[a-z]{2,}/i.test(val)) return `https://${val}`;
     return '';
+  }
+
+  function cleanDecisionMakerShort(raw) {
+    const text = String(raw ?? '').trim();
+    if (!text) return 'Decisor por confirmar';
+    return (
+      text
+        .split(/[•|;\n]/)[0]
+        .replace(/\([^)]*\)/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim() || 'Decisor por confirmar'
+    );
+  }
+
+  function cleanFindingTitle(raw) {
+    return String(raw ?? '')
+      .replace(/\(?\s*DEMO\s+WEB\s+LISTA\s*\)?/gi, '')
+      .replace(/\(?\s*DEMO\s+EN\s+VIVO\s*\)?/gi, '')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/[—–-]\s*$/, '')
+      .trim();
+  }
+
+  function getInitials(name) {
+    const words = String(name ?? '')
+      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    if (!words.length) return 'WD';
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  }
+
+  function parseTicketValueCLP(ticketLabel, unit) {
+    const txt = String(ticketLabel ?? '').replace(/\./g, '');
+    const nums = [...txt.matchAll(/\$?\s*(\d{5,8})/g)].map((m) => Number(m[1])).filter((n) => n >= 50000);
+    if (nums.length >= 2) return Math.round((nums[0] + nums[1]) / 2);
+    if (nums.length === 1) return nums[0];
+    // Fallback realista si el ticket es texto ("Ticket medio-alto")
+    if (/alto/i.test(String(ticketLabel))) return unit === 'labs' ? 1200000 : 550000;
+    return unit === 'labs' ? 950000 : 420000;
+  }
+
+  function formatCompactCLP(amount) {
+    if (!amount || amount <= 0) return '—';
+    if (amount >= 1_000_000) {
+      const m = (amount / 1_000_000).toFixed(1).replace('.', ',');
+      return `$${m}M`;
+    }
+    return `$${Math.round(amount / 1000)}k`;
+  }
+
+  function formatRatingShort(rating) {
+    const m = String(rating ?? '').match(/(\d[.,]\d)/);
+    return m ? `★ ${m[1].replace('.', ',')}` : '';
   }
 
   function extractChileanMobileDigits(phone) {
@@ -111,10 +179,7 @@
     if (!iso) return '—';
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '—';
-    return new Intl.DateTimeFormat('es-CL', {
-      day: '2-digit',
-      month: 'short',
-    }).format(d);
+    return new Intl.DateTimeFormat('es-CL', { day: '2-digit', month: 'short' }).format(d);
   }
 
   function formatDateTime(iso) {
@@ -133,9 +198,9 @@
     if (!lead.nextFollowUpAt) return null;
     const ts = new Date(lead.nextFollowUpAt).getTime();
     if (Number.isNaN(ts)) return null;
-    if (ts < todayStartMs()) return { kind: 'overdue', label: `Vencido (${formatShortDate(lead.nextFollowUpAt)})` };
-    if (ts <= todayEndMs()) return { kind: 'today', label: 'Hoy' };
-    return { kind: 'future', label: formatShortDate(lead.nextFollowUpAt) };
+    if (ts < todayStartMs()) return { kind: 'overdue', label: `Vencido · ${formatShortDate(lead.nextFollowUpAt)}` };
+    if (ts <= todayEndMs()) return { kind: 'today', label: 'Seguimiento hoy' };
+    return { kind: 'future', label: `Próximo · ${formatShortDate(lead.nextFollowUpAt)}` };
   }
 
   function computeFollowUpIso(stage) {
@@ -184,7 +249,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     Data Loading & Dual Persistence (API / localStorage fallback)
+     Carga de datos y persistencia dual
      -------------------------------------------------------------------------- */
   function readLocalOverlay() {
     try {
@@ -212,7 +277,7 @@
         })
       );
     } catch {
-      // Ignore quota errors in sandboxed previews
+      // Ignorar errores de cuota en vistas embebidas
     }
   }
 
@@ -222,15 +287,14 @@
     if (!dot || !label) return;
     if (appState.apiAvailable) {
       dot.classList.remove('is-local');
-      label.textContent = 'Sincronizado (API local)';
+      label.textContent = 'Sincronizado (Servidor local)';
     } else {
       dot.classList.add('is-local');
-      label.textContent = 'Modo local (Preview)';
+      label.textContent = 'Modo Vista Previa';
     }
   }
 
   async function loadInitialState() {
-    // 1. Try standalone embedded data first ONLY if running from file:// or preview bundle
     const embedded = window.__WDS_DATA__;
     if (location.protocol === 'file:' && embedded) {
       appState.apiAvailable = false;
@@ -244,7 +308,6 @@
       return;
     }
 
-    // 2. Try live REST API
     try {
       const res = await fetch('/api/state', { headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -262,7 +325,6 @@
       appState.apiAvailable = false;
     }
 
-    // 3. Fallback to embedded preview data or static JSON files
     if (embedded) {
       appState.datasets.studio = embedded.studio;
       appState.datasets.labs = embedded.labs;
@@ -275,7 +337,7 @@
         if (sRes.ok) appState.datasets.studio = await sRes.json();
         if (lRes.ok) appState.datasets.labs = await lRes.json();
       } catch {
-        // Leave null if completely unavailable
+        // Sin datos remotos
       }
     }
     const local = readLocalOverlay();
@@ -321,7 +383,7 @@
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
       } catch {
-        showToast('Cambio guardado en local (API no respondió).', 'warn');
+        showToast('Cambio guardado en este navegador.', 'warn');
       }
     }
     renderAll();
@@ -378,13 +440,11 @@
               nextFollowUpAt: data.lead.nextFollowUpAt || nextFollowUpAt,
             };
           }
-          if (data?.touch) {
-            appState.touches[0] = data.touch;
-          }
+          if (data?.touch) appState.touches[0] = data.touch;
           saveLocalOverlay();
         }
       } catch {
-        // Keep optimistic local state
+        // Conserva estado local
       }
     }
 
@@ -404,21 +464,21 @@
       try {
         await fetch(`/api/leads/${encodeURIComponent(leadId)}`, { method: 'DELETE' });
       } catch {
-        // Ignore network error
+        // Ignorar
       }
     }
 
     document.getElementById('lead-dialog')?.close();
-    showToast('Lead personalizado eliminado.', 'ok');
+    showToast('Prospecto eliminado.', 'ok');
     renderAll();
   }
 
   /* --------------------------------------------------------------------------
-     Outreach URLs & Auto-Script Generator
+     Enlaces de contacto y generador de mensajes
      -------------------------------------------------------------------------- */
   function getWaMessage(lead, stage) {
     const scripts = lead.scripts || {};
-    return scripts[stage] || scripts.wa1 || `Hola ${lead.decisionMaker || ''}, te escribo por ${lead.name}.`;
+    return scripts[stage] || scripts.wa1 || `Hola ${cleanDecisionMakerShort(lead.decisionMaker)}, te escribo por ${lead.name}.`;
   }
 
   function buildGmailComposeUrl(lead) {
@@ -437,29 +497,26 @@
 
   function buildWhatsAppUrl(lead, stage) {
     const digits = String(lead.whatsappDigits || '').replace(/\D+/g, '');
-    const msg = encodeURIComponent(getWaMessage(lead, stage));
-    return `https://wa.me/${digits}?text=${msg}`;
+    return `https://wa.me/${digits}?text=${encodeURIComponent(getWaMessage(lead, stage))}`;
   }
 
   function generateScriptsForNewLead(data) {
     const isLabs = data.unit === 'labs';
-    const first = (data.decisionMaker || '').split(/\s+/)[0] || 'hola';
-    const greet = data.decisionMaker ? `Hola ${first}` : `Hola equipo de ${data.name}`;
+    const first = cleanDecisionMakerShort(data.decisionMaker).split(/\s+/)[0] || '';
+    const greet = first && first !== 'Decisor' ? `Hola ${first}` : `Hola equipo de ${data.name}`;
     const weakness = data.weakness || (isLabs ? 'oportunidades perdidas fuera de horario' : 'fricción en reservas y seguimiento');
     const solution =
       data.solution ||
       (isLabs
-        ? 'Chatbot IA 24/7 + Sistema de Reputación Google + Automatización CRM'
-        : 'Motor de Ventas Gastronómico (4 flujos)');
+        ? 'Asistente IA 24/7 + Sistema de Reputación Google + Automatización comercial'
+        : 'Motor de Ventas Gastronómico (4 pasos)');
 
     const wa1 = isLabs
       ? `${greet}, soy Jason de White Dog Labs. Revisamos la presencia digital de ${data.name} y detectamos 3 oportunidades concretas (${weakness}). ¿Te parece una reunión de 20 min esta semana para mostrártelas?`
-      : `${greet}, soy Jason de White Dog Studio. Estuvimos revisando ${data.name} en ${data.comuna || 'Santiago'} y armamos un diagnóstico visual breve (${weakness}). ¿Te sirve que te lo comparta por acá?`;
+      : `${greet}, soy Jason de White Dog Studio. Revisamos ${data.name} en ${data.comuna || 'Santiago'} y armamos un diagnóstico visual breve (${weakness}). ¿Te sirve que te lo comparta por acá?`;
 
-    const waDiag = `${greet}, te comparto los 3 puntos que vimos en ${data.name}:\n1) ${weakness}\n2) Oportunidad clara de respuesta más rápida en primer contacto\n3) Implementación recomendada: ${solution}\n\nSi te hace sentido, lo revisamos en 20 minutos.`;
-
-    const waDay3 = `${greet}, te escribo corto para saber si alcanzaste a ver el diagnóstico de ${data.name}. Si prefieres, te lo resumo en una llamada de 20 min esta semana.`;
-
+    const waDiag = `${greet}, te comparto los 3 puntos que vimos en ${data.name}:\n1) ${weakness}\n2) Oportunidad clara de respuesta más rápida en primer contacto\n3) Solución recomendada: ${solution}\n\nSi te hace sentido, lo revisamos en 20 minutos.`;
+    const waDay3 = `${greet}, te escribo corto para saber si alcanzaste a ver el diagnóstico de ${data.name}. Si prefieres, te lo resumo en una conversación de 20 min esta semana.`;
     const waDay7 = `${greet}, cierro el seguimiento por ahora para no molestar. Si más adelante quieren activar ${solution} en ${data.name}, me escribes y retomamos. ¡Éxito!`;
 
     const emailSubject = `Diagnóstico ejecutivo para ${data.name} (20 min)`;
@@ -472,7 +529,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     Outreach Action Handlers
+     Acciones de contacto en 1 clic
      -------------------------------------------------------------------------- */
   async function handleQuickWhatsApp(leadId, stageOverride) {
     const lead = findLeadById(leadId);
@@ -481,14 +538,13 @@
     const msg = getWaMessage(lead, stage);
 
     if (hasValidWhatsapp(lead)) {
-      const url = buildWhatsAppUrl(lead, stage);
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(buildWhatsAppUrl(lead, stage), '_blank', 'noopener,noreferrer');
       await recordTouch(leadId, 'WhatsApp', stage, `Mensaje ${STAGE_LABELS[stage] || stage} abierto`);
       showToast(`WhatsApp abierto (${STAGE_LABELS[stage] || stage}) · Seguimiento programado.`, 'ok');
     } else if (safeUrl(lead.instagramUrl)) {
-      await copyToClipboard(msg, 'Sin celular 569: mensaje copiado. Abriendo Instagram DM…');
+      await copyToClipboard(msg, 'Sin móvil WhatsApp: mensaje copiado. Abriendo Instagram…');
       window.open(safeUrl(lead.instagramUrl), '_blank', 'noopener,noreferrer');
-      await recordTouch(leadId, 'IG DM', stage, 'Copiado para Instagram DM (sin celular 569)');
+      await recordTouch(leadId, 'Instagram', stage, 'Mensaje copiado para Instagram');
     } else if (telHref(lead.phone)) {
       await copyToClipboard(msg, 'Teléfono fijo detectado: guion copiado y marcando…');
       window.open(telHref(lead.phone), '_self');
@@ -501,13 +557,13 @@
   async function handleEmail(leadId, mode) {
     const lead = findLeadById(leadId);
     if (!lead || !lead.email) {
-      showToast('Este lead no tiene correo cargado.', 'warn');
+      showToast('Este prospecto no tiene correo cargado.', 'warn');
       return;
     }
     const url = mode === 'gmail' ? buildGmailComposeUrl(lead) : buildMailtoUrl(lead);
     window.open(url, mode === 'gmail' ? '_blank' : '_self', mode === 'gmail' ? 'noopener,noreferrer' : undefined);
-    await recordTouch(leadId, mode === 'gmail' ? 'Gmail Web' : 'App Correo', 'email', `Correo a ${lead.email}`);
-    showToast(`${mode === 'gmail' ? 'Gmail Web' : 'App Correo'} abierto · Seguimiento +3 días.`, 'ok');
+    await recordTouch(leadId, mode === 'gmail' ? 'Correo web' : 'Correo', 'email', `Correo a ${lead.email}`);
+    showToast(`${mode === 'gmail' ? 'Correo web' : 'Aplicación de correo'} abierta · Seguimiento +3 días.`, 'ok');
   }
 
   async function handleLinkedIn(leadId) {
@@ -515,9 +571,7 @@
     if (!lead) return;
     const note = lead.scripts?.linkedinNote || '';
     const url = safeUrl(lead.linkedinSearchUrl);
-    if (note) {
-      await copyToClipboard(note, 'Nota de LinkedIn (≤280 car.) copiada al portapapeles.');
-    }
+    if (note) await copyToClipboard(note, 'Nota para LinkedIn copiada al portapapeles.');
     if (url) {
       window.open(url, '_blank', 'noopener,noreferrer');
       await recordTouch(leadId, 'LinkedIn', 'linkedin', 'Nota copiada y perfil abierto');
@@ -527,7 +581,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     UI Rendering Helpers
+     Renderizado de componentes UI
      -------------------------------------------------------------------------- */
   function statusBadgeClass(status) {
     if (status === 'Cerrado') return 'badge badge-status-ok';
@@ -536,17 +590,30 @@
     return 'badge badge-status';
   }
 
-  function renderPrimaryWaButton(lead, compact = true) {
+  function renderIconPillWa(lead) {
     const stage = appState.selectedWaStage[lead.id] || 'wa1';
-    const cls = compact ? 'btn btn-xs' : 'btn btn-sm';
     if (hasValidWhatsapp(lead)) {
-      return `<button type="button" class="${cls} btn-wa" data-action="wa" data-id="${esc(lead.id)}" data-stage="${esc(stage)}" title="Abrir WhatsApp directo (${esc(lead.phone)})">WA</button>`;
+      return `<button type="button" class="icon-pill is-wa" data-action="wa" data-id="${esc(lead.id)}" data-stage="${esc(stage)}" title="WhatsApp directo (${esc(lead.phone)})" aria-label="WhatsApp">${ICONS.wa}</button>`;
     }
     if (safeUrl(lead.instagramUrl)) {
-      return `<button type="button" class="${cls} btn-secondary" data-action="wa" data-id="${esc(lead.id)}" data-stage="${esc(stage)}" title="Sin móvil 569: copiar mensaje y abrir IG DM">IG DM</button>`;
+      return `<button type="button" class="icon-pill" data-action="wa" data-id="${esc(lead.id)}" data-stage="${esc(stage)}" title="Instagram directo (copia mensaje)" aria-label="Instagram">${ICONS.ig}</button>`;
     }
     if (telHref(lead.phone)) {
-      return `<button type="button" class="${cls} btn-secondary" data-action="wa" data-id="${esc(lead.id)}" data-stage="${esc(stage)}" title="Sin móvil 569: copiar guion y llamar">Llamar</button>`;
+      return `<button type="button" class="icon-pill" data-action="wa" data-id="${esc(lead.id)}" data-stage="${esc(stage)}" title="Llamar (${esc(lead.phone)})" aria-label="Llamar">${ICONS.phone}</button>`;
+    }
+    return `<span class="icon-pill is-disabled" title="Sin teléfono" aria-hidden="true">${ICONS.phone}</span>`;
+  }
+
+  function renderPrimaryWaTextBtn(lead) {
+    const stage = appState.selectedWaStage[lead.id] || 'wa1';
+    if (hasValidWhatsapp(lead)) {
+      return `<button type="button" class="btn btn-xs btn-wa" data-action="wa" data-id="${esc(lead.id)}" data-stage="${esc(stage)}">WhatsApp</button>`;
+    }
+    if (safeUrl(lead.instagramUrl)) {
+      return `<button type="button" class="btn btn-xs btn-secondary" data-action="wa" data-id="${esc(lead.id)}" data-stage="${esc(stage)}">Instagram</button>`;
+    }
+    if (telHref(lead.phone)) {
+      return `<button type="button" class="btn btn-xs btn-secondary" data-action="wa" data-id="${esc(lead.id)}" data-stage="${esc(stage)}">Llamar</button>`;
     }
     return '';
   }
@@ -554,17 +621,13 @@
   function renderUnitChrome() {
     const isLabs = appState.unit === 'labs';
     document.body.dataset.unit = appState.unit;
+    document.body.classList.toggle('client-mode', appState.clientMode);
 
     const logo = document.getElementById('brand-logo');
     const labsText = document.getElementById('brand-labs-text');
     const embeddedLogos = window.__WDS_LOGOS__;
-
     if (logo) {
-      if (embeddedLogos && embeddedLogos[appState.unit]) {
-        logo.src = embeddedLogos[appState.unit];
-      } else {
-        logo.src = isLabs ? './brand/logo-labs.png' : './brand/logo-studio.png';
-      }
+      logo.src = embeddedLogos?.[appState.unit] || (isLabs ? './brand/logo-labs.png' : './brand/logo-studio.png');
       logo.alt = isLabs ? 'White Dog Labs' : 'White Dog Studio';
     }
     if (labsText) labsText.hidden = !isLabs;
@@ -576,21 +639,28 @@
     btnLabs?.classList.toggle('is-active', isLabs);
     btnLabs?.setAttribute('aria-pressed', String(isLabs));
 
+    const playbookLabel = isLabs ? 'Estrategia B2B' : 'Rutas y Guion';
+    const navPlaybookLabel = document.getElementById('nav-playbook-label');
+    if (navPlaybookLabel) navPlaybookLabel.textContent = playbookLabel;
+    VIEW_LABELS['view-playbook'] = playbookLabel;
+
     const bcUnit = document.getElementById('breadcrumb-unit');
     const bcView = document.getElementById('breadcrumb-view');
     const subtitle = document.getElementById('topbar-subtitle');
     const indText = document.getElementById('unit-indicator-text');
     const sideMeta = document.getElementById('sidebar-meta');
+    const clientBtn = document.getElementById('btn-client-mode');
 
     if (bcUnit) bcUnit.textContent = isLabs ? 'White Dog Labs' : 'White Dog Studio';
     if (bcView) bcView.textContent = VIEW_LABELS[appState.view] || 'Resumen';
     if (subtitle) {
       subtitle.textContent = isLabs
-        ? 'Prospección B2B de alto ticket · IA, Reputación & Soluciones'
-        : 'Centro de prospección y cierre ejecutivo · Gastronomía Santiago';
+        ? 'Prospección B2B de alto valor · IA, Reputación y Soluciones'
+        : 'Plataforma comercial ejecutiva · Gastronomía Santiago';
     }
-    if (indText) indText.textContent = isLabs ? 'Labs · IA & B2B' : 'Studio · Gastronomía';
+    if (indText) indText.textContent = isLabs ? 'Labs · IA y B2B' : 'Studio · Gastronomía';
     if (sideMeta) sideMeta.textContent = isLabs ? 'labs.whitedogstudio.cl' : 'whitedogstudio.cl';
+    if (clientBtn) clientBtn.setAttribute('aria-pressed', String(appState.clientMode));
 
     const newLeadUnit = document.getElementById('new-lead-unit');
     if (newLeadUnit && !document.getElementById('new-lead-dialog')?.open) {
@@ -628,14 +698,19 @@
   }
 
   function renderKpisAndBadges(leads) {
-    const high = leads.filter((l) => l.priority === 'Alta').length;
-    const pending = leads.filter((l) => l.status === 'Por contactar').length;
-    const active = leads.filter((l) =>
+    const activePortfolio = leads.filter((l) => l.status !== 'Descartado');
+    const high = activePortfolio.filter((l) => l.priority === 'Alta').length;
+    const pending = activePortfolio.filter((l) => l.status === 'Por contactar').length;
+    const active = activePortfolio.filter((l) =>
       ['Contactado', 'Diagnóstico enviado', 'Reunión 20 min', 'Propuesta enviada'].includes(l.status)
     ).length;
-    const avgScore = leads.length
-      ? Math.round(leads.reduce((sum, l) => sum + (Number(l.score) || 0), 0) / leads.length)
+    const avgScore = activePortfolio.length
+      ? Math.round(activePortfolio.reduce((sum, l) => sum + (Number(l.score) || 0), 0) / activePortfolio.length)
       : 0;
+    const potentialTotal = activePortfolio.reduce(
+      (sum, l) => sum + parseTicketValueCLP(l.ticketLabel, appState.unit),
+      0
+    );
     const dueQueue = computeDueQueue(leads);
 
     const setText = (id, text) => {
@@ -649,6 +724,8 @@
     setText('kpi-due', dueQueue.total);
     setText('kpi-active', active);
     setText('kpi-score', avgScore);
+    setText('kpi-potential', formatCompactCLP(potentialTotal));
+    setText('kpi-potential-meta', `${activePortfolio.length} activos · estimado CLP`);
 
     setText('badge-leads-count', leads.length);
     setText('badge-today-count', dueQueue.total);
@@ -713,7 +790,7 @@
     const pList = document.getElementById('overview-priority-list');
     if (pList) {
       if (!priorityItems.length) {
-        pList.innerHTML = `<p class="view-desc">Todo al día en esta unidad. ¡Excelente trabajo!</p>`;
+        pList.innerHTML = `<p class="view-desc">Todo al día en esta unidad.</p>`;
       } else {
         pList.innerHTML = priorityItems
           .map(
@@ -723,11 +800,11 @@
               <div class="priority-item-name">
                 <button type="button" class="lead-name-btn" data-action="detail" data-id="${esc(lead.id)}">${esc(lead.name)}</button>
               </div>
-              <div class="priority-item-sub">${esc(lead.decisionMaker || lead.category)} · ${esc(lead.comuna)} · Score ${esc(lead.score)}</div>
+              <div class="priority-item-sub">${esc(cleanDecisionMakerShort(lead.decisionMaker))} · ${esc(lead.comuna)} · Índice ${esc(lead.score)}/100</div>
             </div>
             <div class="row-actions">
-              ${renderPrimaryWaButton(lead, true)}
-              <button type="button" class="btn btn-xs btn-secondary" data-action="deck" data-id="${esc(lead.id)}">Deck</button>
+              ${renderPrimaryWaTextBtn(lead)}
+              <button type="button" class="btn btn-xs btn-secondary" data-action="deck" data-id="${esc(lead.id)}">Presentación</button>
             </div>
           </div>
         `
@@ -754,12 +831,12 @@
 
     const unitTouches = appState.touches.filter((t) => !t.unit || t.unit === appState.unit);
     const tCount = document.getElementById('overview-touches-count');
-    if (tCount) tCount.textContent = `${unitTouches.length} toques registrados`;
+    if (tCount) tCount.textContent = `${unitTouches.length} ${unitTouches.length === 1 ? 'gestión registrada' : 'gestiones registradas'}`;
 
     const tWrap = document.getElementById('overview-recent-touches');
     if (tWrap) {
       if (!unitTouches.length) {
-        tWrap.innerHTML = `<p class="view-desc">Aún no hay toques registrados. Usa los botones WA, Correo o LinkedIn en cualquier lead para comenzar.</p>`;
+        tWrap.innerHTML = `<p class="view-desc">Aún no hay gestiones registradas. Usa WhatsApp, Correo o LinkedIn en cualquier prospecto para comenzar.</p>`;
       } else {
         tWrap.innerHTML = unitTouches
           .slice(0, 8)
@@ -779,6 +856,7 @@
     }
   }
 
+  /* Tabla limpia de 5 columnas */
   function renderLeadsTable(leads) {
     const tbody = document.getElementById('leads-tbody');
     const empty = document.getElementById('leads-empty-state');
@@ -787,7 +865,7 @@
     if (!tbody) return;
 
     const list = filterAndSortLeads(leads);
-    if (countPill) countPill.textContent = `${list.length} resultado${list.length === 1 ? '' : 's'}`;
+    if (countPill) countPill.textContent = `${list.length} ${list.length === 1 ? 'resultado' : 'resultados'}`;
 
     if (!list.length) {
       tbody.innerHTML = '';
@@ -801,52 +879,66 @@
 
     tbody.innerHTML = list
       .map((lead) => {
-        const finding = lead.findings?.[0]?.title || lead.weakness || '—';
+        const initials = getInitials(lead.name);
+        const decisorShort = cleanDecisionMakerShort(lead.decisionMaker);
+        const gapTitle = cleanFindingTitle(lead.findings?.[0]?.title || lead.weakness || 'Oportunidad detectada');
+        const solutionShort = lead.solution || (appState.unit === 'labs' ? 'Asistente IA 24/7 + Reputación' : 'Motor de Ventas 4 pasos');
+        const ratingShort = formatRatingShort(lead.googleRating);
+        const score = Math.max(0, Math.min(100, Number(lead.score) || 0));
         const fu = followUpBadgeInfo(lead);
         const demoUrl = safeUrl(lead.demoUrl);
         const mapsUrl = safeUrl(lead.googleMapsUrl);
-        const emailBtn = lead.email
-          ? `<button type="button" class="btn btn-xs btn-ghost" data-action="gmail" data-id="${esc(lead.id)}" title="Abrir Gmail Web redactado">Email</button>`
-          : '';
-        const liBtn = safeUrl(lead.linkedinSearchUrl)
-          ? `<button type="button" class="btn btn-xs btn-ghost" data-action="linkedin" data-id="${esc(lead.id)}" title="Copiar nota y abrir LinkedIn">IN</button>`
-          : '';
-        const demoBtn = demoUrl
-          ? `<a class="btn btn-xs btn-secondary" href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer" title="Abrir Demo Web en vivo">Demo</a>`
-          : '';
-        const mapsBtn = mapsUrl
-          ? `<a class="btn btn-xs btn-ghost" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer" title="Abrir en Google Maps">Map</a>`
-          : '';
+        const liUrl = safeUrl(lead.linkedinSearchUrl);
 
         return `
           <tr>
-            <td data-label="Lead / Decisor">
-              <button type="button" class="lead-name-btn" data-action="detail" data-id="${esc(lead.id)}">${esc(lead.name)}</button>
-              <span class="lead-sub">${esc(lead.decisionMaker || 'Decisor por confirmar')}${lead.isCustom ? ' · Custom' : ''}</span>
+            <td data-label="Negocio y Decisor" class="col-negocio">
+              <div class="lead-cell-main">
+                <span class="lead-avatar" aria-hidden="true">${esc(initials)}</span>
+                <div class="lead-cell-copy">
+                  <button type="button" class="lead-name-btn" data-action="detail" data-id="${esc(lead.id)}">${esc(lead.name)}</button>
+                  <span class="lead-sub">${esc(lead.comuna || 'Chile')} · ${esc(lead.category || '—')}</span>
+                  <span class="lead-sub" style="color:var(--text-muted)">${esc(decisorShort)}</span>
+                </div>
+              </div>
             </td>
-            <td data-label="Score"><span class="score-pill">${esc(lead.score ?? 0)}</span></td>
-            <td data-label="Prioridad"><span class="badge ${lead.priority === 'Alta' ? 'badge-high' : 'badge-media'}">${esc(lead.priority || 'Media')}</span></td>
-            <td data-label="Estado">
-              <span class="${statusBadgeClass(lead.status)}">${esc(lead.status)}</span>
-              ${fu ? `<span class="lead-sub" style="color:${fu.kind === 'overdue' ? '#FCA5A5' : fu.kind === 'today' ? '#FCD34D' : 'var(--text-muted)'}">${esc(fu.label)}</span>` : ''}
+
+            <td data-label="Diagnóstico y Solución" class="col-diagnostico">
+              <div class="diag-stack">
+                <span class="gap-pill" title="${esc(gapTitle)}">${esc(gapTitle)}</span>
+                <span class="lead-finding" title="${esc(solutionShort)}">→ ${esc(solutionShort)}</span>
+                <span class="lead-sub">${esc(lead.ticketLabel || 'A medida')}${ratingShort ? ` · ${esc(ratingShort)}` : ''}</span>
+              </div>
             </td>
-            <td data-label="Ubicación / Rubro">
-              <span>${esc(lead.comuna || 'Chile')}</span>
-              <span class="lead-sub">${esc(lead.category || '—')}</span>
+
+            <td data-label="Oportunidad y Etapa" class="col-oportunidad">
+              <div class="opp-stack">
+                <div class="score-bar">
+                  <div class="score-bar-track"><div class="score-bar-fill" style="width:${score}%"></div></div>
+                  <span class="score-bar-value">${score}/100</span>
+                </div>
+                <div class="opp-badges">
+                  <span class="badge ${lead.priority === 'Alta' ? 'badge-high' : 'badge-media'}">${esc(lead.priority || 'Media')}</span>
+                  <span class="${statusBadgeClass(lead.status)}">${esc(lead.status)}</span>
+                </div>
+                ${fu ? `<span class="lead-sub" style="color:${fu.kind === 'overdue' ? '#FCA5A5' : fu.kind === 'today' ? '#FCD34D' : 'var(--text-muted)'}">${esc(fu.label)}</span>` : ''}
+              </div>
             </td>
-            <td data-label="Ticket / Rating">
-              <span>${esc(lead.ticketLabel || '—')}</span>
-              <span class="lead-sub">${esc(lead.googleRating || (lead.email ? 'Con correo' : 'Sin rating'))}</span>
+
+            <td data-label="Contacto en 1 Clic" class="col-contacto">
+              <div class="action-row">
+                ${renderIconPillWa(lead)}
+                ${lead.email ? `<button type="button" class="icon-pill is-mail" data-action="gmail" data-id="${esc(lead.id)}" title="Correo redactado (${esc(lead.email)})" aria-label="Correo">${ICONS.mail}</button>` : `<span class="icon-pill is-disabled" title="Sin correo" aria-hidden="true">${ICONS.mail}</span>`}
+                ${liUrl ? `<button type="button" class="icon-pill is-linkedin" data-action="linkedin" data-id="${esc(lead.id)}" title="Copiar nota y abrir LinkedIn" aria-label="LinkedIn">${ICONS.linkedin}</button>` : `<span class="icon-pill is-disabled" title="Sin LinkedIn" aria-hidden="true">${ICONS.linkedin}</span>`}
+                ${mapsUrl ? `<a class="icon-pill" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer" title="Abrir en Mapa" aria-label="Mapa">${ICONS.map}</a>` : ''}
+                ${demoUrl ? `<a class="icon-pill" href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer" title="Abrir Demo Web en vivo" aria-label="Demo Web">${ICONS.demo}</a>` : ''}
+              </div>
             </td>
-            <td data-label="Hallazgo Clave"><div class="lead-finding" title="${esc(finding)}">${esc(finding)}</div></td>
-            <td data-label="Acciones">
-              <div class="row-actions">
-                ${renderPrimaryWaButton(lead, true)}
-                ${emailBtn}
-                ${liBtn}
-                ${demoBtn}
-                ${mapsBtn}
-                <button type="button" class="btn btn-xs btn-primary" data-action="deck" data-id="${esc(lead.id)}" title="Abrir presentación 6 slides">Deck</button>
+
+            <td data-label="Propuesta" class="col-propuesta">
+              <div class="diag-stack" style="align-items:flex-start;gap:6px">
+                <button type="button" class="btn-deck" data-action="deck" data-id="${esc(lead.id)}">Presentación →</button>
+                <button type="button" class="btn btn-xs btn-ghost" data-action="detail" data-id="${esc(lead.id)}">Ver ficha</button>
               </div>
             </td>
           </tr>
@@ -865,7 +957,7 @@
 
     const groups = [
       { title: 'Seguimientos vencidos', items: due.overdue, badgeClass: 'badge-high' },
-      { title: 'Vencen hoy', items: due.today, badgeClass: 'badge-media' },
+      { title: 'Pendientes de hoy', items: due.today, badgeClass: 'badge-media' },
       { title: 'Alta prioridad sin primer contacto', items: due.uncontactedHigh, badgeClass: 'badge-demo' },
     ];
 
@@ -888,19 +980,19 @@
                     <div class="priority-item-name">
                       <button type="button" class="lead-name-btn" data-action="detail" data-id="${esc(lead.id)}">${esc(lead.name)}</button>
                     </div>
-                    <div class="priority-item-sub">${esc(lead.status)} · ${esc(lead.decisionMaker || lead.category)} · ${esc(lead.comuna)}${lead.nextFollowUpAt ? ` · Seg: ${esc(formatShortDate(lead.nextFollowUpAt))}` : ''}</div>
+                    <div class="priority-item-sub">${esc(lead.status)} · ${esc(cleanDecisionMakerShort(lead.decisionMaker))} · ${esc(lead.comuna)}${lead.nextFollowUpAt ? ` · Seg: ${esc(formatShortDate(lead.nextFollowUpAt))}` : ''}</div>
                   </div>
                   <div class="row-actions">
-                    ${renderPrimaryWaButton(lead, true)}
-                    ${lead.email ? `<button type="button" class="btn btn-xs btn-ghost" data-action="gmail" data-id="${esc(lead.id)}">Gmail</button>` : ''}
+                    ${renderPrimaryWaTextBtn(lead)}
+                    ${lead.email ? `<button type="button" class="btn btn-xs btn-ghost" data-action="gmail" data-id="${esc(lead.id)}">Correo</button>` : ''}
                     ${safeUrl(lead.linkedinSearchUrl) ? `<button type="button" class="btn btn-xs btn-ghost" data-action="linkedin" data-id="${esc(lead.id)}">LinkedIn</button>` : ''}
-                    <button type="button" class="btn btn-xs btn-primary" data-action="deck" data-id="${esc(lead.id)}">Deck</button>
+                    <button type="button" class="btn btn-xs btn-primary" data-action="deck" data-id="${esc(lead.id)}">Presentación</button>
                   </div>
                 </div>
               `
                   )
                   .join('')
-              : `<p class="view-desc">Sin elementos en esta cola.</p>`
+              : `<p class="view-desc">Sin prospectos en esta cola.</p>`
           }
         </div>
       </section>
@@ -913,10 +1005,12 @@
     const board = document.getElementById('pipeline-board');
     if (!board) return;
 
-    board.innerHTML = PIPELINE_STAGES.map((stage) => {
+    board.innerHTML = PIPELINE_STAGES.map((stage, stageIdx) => {
       const items = leads.filter((l) => l.status === stage);
+      const canAdvance = stageIdx < PIPELINE_STAGES.length - 2; // hasta Cerrado
+      const nextStage = canAdvance ? PIPELINE_STAGES[stageIdx + 1] : '';
       return `
-        <div class="kanban-col">
+        <div class="kanban-col" data-stage="${esc(stage)}">
           <div class="kanban-col-header">
             <span class="kanban-col-title">${esc(stage)}</span>
             <span class="kanban-count">${items.length}</span>
@@ -940,15 +1034,15 @@
                     <div class="kanban-card-footer">
                       <span class="score-pill">${esc(lead.score ?? 0)}</span>
                       <div class="row-actions">
-                        ${renderPrimaryWaButton(lead, true)}
-                        <button type="button" class="btn btn-xs btn-secondary" data-action="deck" data-id="${esc(lead.id)}">Deck</button>
+                        ${nextStage ? `<button type="button" class="btn btn-xs btn-ghost" data-action="advance-stage" data-id="${esc(lead.id)}" data-next="${esc(nextStage)}" title="Mover a ${esc(nextStage)}">Avanzar etapa →</button>` : ''}
+                        <button type="button" class="btn btn-xs btn-secondary" data-action="deck" data-id="${esc(lead.id)}">Presentación</button>
                       </div>
                     </div>
                   </article>
                 `
                     )
                     .join('')
-                : `<p class="view-desc" style="font-size:12px">Sin leads</p>`
+                : `<p class="view-desc" style="font-size:12px">Sin prospectos</p>`
             }
           </div>
         </div>
@@ -958,6 +1052,7 @@
 
   function renderPlaybook() {
     const content = document.getElementById('playbook-content');
+    const heading = document.getElementById('playbook-heading');
     const desc = document.getElementById('playbook-desc');
     if (!content) return;
 
@@ -968,7 +1063,8 @@
     }
 
     if (appState.unit === 'studio') {
-      if (desc) desc.textContent = '7 rutas tácticas de visita en Santiago, guion consultivo de 20 minutos y manejo de objeciones.';
+      if (heading) heading.textContent = 'Rutas y Guion Comercial';
+      if (desc) desc.textContent = '7 rutas tácticas de visita en Santiago, guion consultivo de 20 minutos y respuesta a objeciones.';
       const routes = ds.routes || [];
       const script = ds.script || [];
       const objections = ds.objections || [];
@@ -992,7 +1088,7 @@
         </div>
 
         <div class="panel">
-          <div class="panel-header"><h2 class="panel-title">Guion de Visita &amp; Conversación</h2><span class="panel-meta">${script.length} etapas</span></div>
+          <div class="panel-header"><h2 class="panel-title">Guion de Visita y Conversación</h2><span class="panel-meta">${script.length} etapas</span></div>
           <div class="playbook-grid">
             ${script
               .map(
@@ -1000,7 +1096,7 @@
               <article class="playbook-card">
                 <h3 class="playbook-card-title">${esc(s.stage)}</h3>
                 <p style="color:var(--text)">“${esc(s.say)}”</p>
-                ${s.tip ? `<p><strong>Tip:</strong> ${esc(s.tip)}</p>` : ''}
+                ${s.tip ? `<p><strong>Consejo:</strong> ${esc(s.tip)}</p>` : ''}
               </article>
             `
               )
@@ -1009,7 +1105,7 @@
         </div>
 
         <div class="panel">
-          <div class="panel-header"><h2 class="panel-title">Manejo de Objeciones</h2><span class="panel-meta">${objections.length} respuestas</span></div>
+          <div class="panel-header"><h2 class="panel-title">Respuesta a Objeciones</h2><span class="panel-meta">${objections.length} respuestas</span></div>
           <div class="playbook-grid">
             ${objections
               .map(
@@ -1017,7 +1113,7 @@
               <article class="playbook-card">
                 <h3 class="playbook-card-title">“${esc(o.objection)}”</h3>
                 <p style="color:var(--text)">${esc(o.response)}</p>
-                ${o.tip ? `<p><strong>Tip:</strong> ${esc(o.tip)}</p>` : ''}
+                ${o.tip ? `<p><strong>Consejo:</strong> ${esc(o.tip)}</p>` : ''}
               </article>
             `
               )
@@ -1028,9 +1124,9 @@
       return;
     }
 
-    // Labs Playbook
     const pb = ds.meta?.playbook || {};
-    if (desc) desc.textContent = 'Playbook B2B de White Dog Labs: propuesta de valor, soluciones IA, ICP y manejo de objeciones.';
+    if (heading) heading.textContent = 'Estrategia B2B · White Dog Labs';
+    if (desc) desc.textContent = 'Propuesta de valor, soluciones de inteligencia artificial, perfil ideal y respuesta a objeciones B2B.';
 
     content.innerHTML = `
       <div class="panel">
@@ -1046,18 +1142,9 @@
       ${
         Array.isArray(pb.solutions) && pb.solutions.length
           ? `<div class="panel">
-              <div class="panel-header"><h2 class="panel-title">Soluciones Core White Dog Labs</h2></div>
+              <div class="panel-header"><h2 class="panel-title">Soluciones Principales de White Dog Labs</h2></div>
               <div class="playbook-grid">
-                ${pb.solutions
-                  .map(
-                    (s) => `
-                  <article class="playbook-card">
-                    <h3 class="playbook-card-title">${esc(s.name)}</h3>
-                    <p>${esc(s.desc)}</p>
-                  </article>
-                `
-                  )
-                  .join('')}
+                ${pb.solutions.map((s) => `<article class="playbook-card"><h3 class="playbook-card-title">${esc(s.name)}</h3><p>${esc(s.desc)}</p></article>`).join('')}
               </div>
             </div>`
           : ''
@@ -1074,7 +1161,7 @@
                   <article class="playbook-card">
                     <h3 class="playbook-card-title">${esc(s.stage)}</h3>
                     <p style="color:var(--text)">“${esc(s.say)}”</p>
-                    ${s.tip ? `<p><strong>Tip:</strong> ${esc(s.tip)}</p>` : ''}
+                    ${s.tip ? `<p><strong>Consejo:</strong> ${esc(s.tip)}</p>` : ''}
                   </article>
                 `
                   )
@@ -1087,7 +1174,7 @@
       ${
         Array.isArray(pb.objections) && pb.objections.length
           ? `<div class="panel">
-              <div class="panel-header"><h2 class="panel-title">Manejo de Objeciones B2B</h2></div>
+              <div class="panel-header"><h2 class="panel-title">Respuesta a Objeciones B2B</h2></div>
               <div class="playbook-grid">
                 ${pb.objections
                   .map(
@@ -1095,7 +1182,7 @@
                   <article class="playbook-card">
                     <h3 class="playbook-card-title">“${esc(o.objection)}”</h3>
                     <p style="color:var(--text)">${esc(o.response)}</p>
-                    ${o.tip ? `<p><strong>Tip:</strong> ${esc(o.tip)}</p>` : ''}
+                    ${o.tip ? `<p><strong>Consejo:</strong> ${esc(o.tip)}</p>` : ''}
                   </article>
                 `
                   )
@@ -1111,7 +1198,7 @@
     const grid = document.getElementById('decks-grid');
     if (!grid) return;
 
-    const unitLabel = appState.unit === 'labs' ? 'White Dog Labs · 6 Slides' : 'White Dog Studio · 6 Slides';
+    const unitLabel = appState.unit === 'labs' ? 'White Dog Labs · 6 diapositivas' : 'White Dog Studio · 6 diapositivas';
     grid.innerHTML = leads
       .map(
         (lead) => `
@@ -1126,7 +1213,7 @@
         <div class="deck-card-actions">
           <button type="button" class="btn btn-primary btn-sm" data-action="deck" data-id="${esc(lead.id)}">Abrir presentación</button>
           <button type="button" class="btn btn-secondary btn-sm" data-action="deck-download" data-id="${esc(lead.id)}">HTML</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-action="detail" data-id="${esc(lead.id)}">Ficha</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="detail" data-id="${esc(lead.id)}">Ver ficha</button>
         </div>
       </article>
     `
@@ -1148,7 +1235,7 @@
     if (badgesEl) {
       badgesEl.innerHTML = `
         <span class="badge ${lead.priority === 'Alta' ? 'badge-high' : 'badge-media'}">${esc(lead.priority)}</span>
-        <span class="score-pill">${esc(lead.score ?? 0)}</span>
+        <span class="score-pill">${esc(lead.score ?? 0)}/100</span>
         <span class="${statusBadgeClass(lead.status)}">${esc(lead.status)}</span>
       `;
     }
@@ -1174,58 +1261,58 @@
     if (bodyEl) {
       bodyEl.innerHTML = `
         <div class="detail-card detail-card-span-2">
-          <span class="detail-label">Outreach 1-Clic (sin copiar ni pegar)</span>
+          <span class="detail-label">Contacto directo en 1 clic</span>
           <div class="outreach-bar">
             <select id="detail-wa-stage" class="select" style="width:auto;min-width:170px" aria-label="Etapa WhatsApp">
               ${Object.entries(STAGE_LABELS)
                 .map(([k, lbl]) => `<option value="${k}" ${k === activeWaStage ? 'selected' : ''}>${esc(lbl)}</option>`)
                 .join('')}
             </select>
-            ${renderPrimaryWaButton(lead, false)}
-            ${lead.email ? `<button type="button" class="btn btn-sm btn-secondary" data-action="gmail" data-id="${esc(lead.id)}">Gmail Web</button>` : ''}
-            ${lead.email ? `<button type="button" class="btn btn-sm btn-ghost" data-action="mailto" data-id="${esc(lead.id)}">App Correo</button>` : ''}
+            ${renderPrimaryWaTextBtn(lead)}
+            ${lead.email ? `<button type="button" class="btn btn-sm btn-secondary" data-action="gmail" data-id="${esc(lead.id)}">Correo web</button>` : ''}
+            ${lead.email ? `<button type="button" class="btn btn-sm btn-ghost" data-action="mailto" data-id="${esc(lead.id)}">App de correo</button>` : ''}
             ${liUrl ? `<button type="button" class="btn btn-sm btn-ghost" data-action="linkedin" data-id="${esc(lead.id)}">LinkedIn</button>` : ''}
             ${demoUrl ? `<a class="btn btn-sm btn-secondary" href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer">Demo Web ↗</a>` : ''}
-            ${mapsUrl ? `<a class="btn btn-sm btn-ghost" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer">Maps ↗</a>` : ''}
+            ${mapsUrl ? `<a class="btn btn-sm btn-ghost" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer">Mapa ↗</a>` : ''}
             ${igUrl ? `<a class="btn btn-sm btn-ghost" href="${esc(igUrl)}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>` : ''}
-            ${webUrl ? `<a class="btn btn-sm btn-ghost" href="${esc(webUrl)}" target="_blank" rel="noopener noreferrer">Web ↗</a>` : ''}
+            ${webUrl ? `<a class="btn btn-sm btn-ghost" href="${esc(webUrl)}" target="_blank" rel="noopener noreferrer">Sitio web ↗</a>` : ''}
           </div>
         </div>
 
         <div class="detail-grid">
           <div class="detail-card">
-            <span class="detail-label">Contacto &amp; Estado</span>
-            <div><strong>Tel:</strong> ${esc(lead.phone || '—')} ${hasValidWhatsapp(lead) ? '<span class="badge badge-status-ok" style="margin-left:4px">WA 569 OK</span>' : ''}</div>
+            <span class="detail-label">Contacto y etapa</span>
+            <div><strong>Teléfono:</strong> ${esc(lead.phone || '—')} ${hasValidWhatsapp(lead) ? '<span class="badge badge-status-ok" style="margin-left:4px">WhatsApp listo</span>' : ''}</div>
             <div><strong>Correo:</strong> ${esc(lead.email || '—')}</div>
-            <div><strong>Rating / Ticket:</strong> ${esc(lead.googleRating || '—')} · ${esc(lead.ticketLabel || '—')}</div>
-            <label class="field" style="margin-top:6px">
-              <span class="field-label">Etapa Pipeline</span>
+            <div><strong>Nota / Potencial:</strong> ${esc(lead.googleRating || '—')} · ${esc(lead.ticketLabel || '—')}</div>
+            <label class="field internal-only" style="margin-top:6px">
+              <span class="field-label">Etapa del embudo</span>
               <select id="detail-status-select" class="select">
                 ${PIPELINE_STAGES.map((s) => `<option value="${esc(s)}" ${s === lead.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}
               </select>
             </label>
           </div>
 
-          <div class="detail-card">
-            <span class="detail-label">Seguimiento &amp; Notas</span>
-            <div><strong>Último toque:</strong> ${esc(formatDateTime(lead.lastTouchAt))}</div>
+          <div class="detail-card lead-internal-notes">
+            <span class="detail-label">Seguimiento y notas internas</span>
+            <div><strong>Última gestión:</strong> ${esc(formatDateTime(lead.lastTouchAt))}</div>
             <div><strong>Próximo seguimiento:</strong> ${esc(formatShortDate(lead.nextFollowUpAt))}</div>
             <label class="field" style="margin-top:6px">
-              <span class="field-label">Notas internas</span>
-              <textarea id="detail-notes" class="textarea" rows="2" placeholder="Anota acuerdos, objeciones o fecha de reunión…">${esc(lead.notes || '')}</textarea>
+              <span class="field-label">Notas privadas</span>
+              <textarea id="detail-notes" class="textarea" rows="2" placeholder="Acuerdos, objeciones o fecha de reunión…">${esc(lead.notes || '')}</textarea>
             </label>
             <button type="button" class="btn btn-secondary btn-xs" id="detail-save-notes" style="align-self:flex-start">Guardar notas</button>
           </div>
         </div>
 
         <div class="detail-card">
-          <span class="detail-label">3 Hallazgos Críticos</span>
+          <span class="detail-label">3 hallazgos críticos</span>
           <div class="findings-list">
             ${(lead.findings || [])
               .map(
                 (f) => `
               <div class="finding-card">
-                <strong>${esc(f.title)}</strong>
+                <strong>${esc(cleanFindingTitle(f.title))}</strong>
                 <span>${esc(f.detail)}</span>
               </div>
             `
@@ -1234,15 +1321,15 @@
           </div>
         </div>
 
-        <div class="detail-card">
+        <div class="detail-card internal-only">
           <div class="panel-header">
-            <span class="detail-label">Scripts Listos para Enviar</span>
-            <button type="button" class="btn btn-xs btn-ghost" id="detail-copy-script">Copiar texto</button>
+            <span class="detail-label">Mensajes listos para enviar</span>
+            <button type="button" class="btn btn-xs btn-ghost" id="detail-copy-script">Copiar mensaje</button>
           </div>
           <div class="script-tabs">
             ${[
-              ['wa1', 'WA 1'],
-              ['waDiag', 'WA Diag'],
+              ['wa1', 'WhatsApp 1'],
+              ['waDiag', 'Diagnóstico'],
               ['waDay3', 'Día 3'],
               ['waDay7', 'Día 7'],
               ['email', 'Correo'],
@@ -1283,15 +1370,15 @@
       });
 
       bodyEl.querySelector('#detail-copy-script')?.addEventListener('click', () => {
-        copyToClipboard(tabContent, 'Script copiado al portapapeles.');
+        copyToClipboard(tabContent, 'Mensaje copiado al portapapeles.');
       });
     }
 
     if (footerEl) {
       footerEl.innerHTML = `
-        ${lead.isCustom ? `<button type="button" class="btn btn-danger btn-sm" id="detail-delete-btn" style="margin-right:auto">Eliminar lead</button>` : ''}
-        <button type="button" class="btn btn-secondary" data-action="deck-download" data-id="${esc(lead.id)}">Descargar Deck HTML</button>
-        <button type="button" class="btn btn-primary" data-action="deck" data-id="${esc(lead.id)}">Abrir Presentación (6 Slides)</button>
+        ${lead.isCustom ? `<button type="button" class="btn btn-danger btn-sm internal-only" id="detail-delete-btn" style="margin-right:auto">Eliminar prospecto</button>` : ''}
+        <button type="button" class="btn btn-secondary" data-action="deck-download" data-id="${esc(lead.id)}">Descargar presentación HTML</button>
+        <button type="button" class="btn btn-primary" data-action="deck" data-id="${esc(lead.id)}">Abrir presentación →</button>
       `;
       footerEl.querySelector('#detail-delete-btn')?.addEventListener('click', () => deleteCustomLead(lead.id));
     }
@@ -1325,7 +1412,6 @@
     const bcView = document.getElementById('breadcrumb-view');
     if (bcView) bcView.textContent = VIEW_LABELS[viewId] || 'Resumen';
 
-    // Close mobile sidebar if open
     document.getElementById('sidebar')?.classList.remove('is-open');
     const backdrop = document.getElementById('sidebar-backdrop');
     if (backdrop) backdrop.hidden = true;
@@ -1340,10 +1426,21 @@
     renderAll();
   }
 
+  function toggleClientMode(forceValue) {
+    appState.clientMode = typeof forceValue === 'boolean' ? forceValue : !appState.clientMode;
+    renderUnitChrome();
+    showToast(
+      appState.clientMode
+        ? 'Modo Demo Cliente activado: notas internas ocultas.'
+        : 'Modo interno restaurado.',
+      'ok'
+    );
+  }
+
   function exportCsv() {
     if (appState.apiAvailable) {
       window.location.href = `/api/export.csv?unit=${encodeURIComponent(appState.unit)}`;
-      showToast(`Exportando CSV de ${appState.unit.toUpperCase()}…`, 'ok');
+      showToast('Descargando planilla…', 'ok');
       return;
     }
 
@@ -1355,24 +1452,21 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `white-dog-${appState.unit}-leads.csv`;
+    a.download = `white-dog-${appState.unit}-prospectos.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast('CSV exportado correctamente.', 'ok');
+    showToast('Planilla CSV descargada.', 'ok');
   }
 
   /* --------------------------------------------------------------------------
-     Global Event Delegation & Safari Dialog Light-Dismiss Fallback
+     Eventos globales y fallback Safari <dialog closedby="any">
      -------------------------------------------------------------------------- */
   function bindEvents() {
-    // Unit Switcher
     document.querySelectorAll('[data-unit-switch]').forEach((btn) => {
       btn.addEventListener('click', () => switchUnit(btn.dataset.unitSwitch));
     });
-
-    // Sidebar Navigation
     document.querySelectorAll('[data-view]').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
@@ -1380,7 +1474,6 @@
       btn.addEventListener('click', () => switchView(btn.dataset.gotoView));
     });
 
-    // Mobile sidebar toggle
     const toggleBtn = document.getElementById('sidebar-toggle-btn');
     const sidebar = document.getElementById('sidebar');
     const backdrop = document.getElementById('sidebar-backdrop');
@@ -1394,17 +1487,16 @@
     });
     backdrop?.addEventListener('click', closeSidebar);
 
-    // Topbar actions
+    document.getElementById('btn-client-mode')?.addEventListener('click', () => toggleClientMode());
+    document.getElementById('btn-exit-client-mode')?.addEventListener('click', () => toggleClientMode(false));
     document.getElementById('btn-export-csv')?.addEventListener('click', exportCsv);
     document.getElementById('btn-new-lead')?.addEventListener('click', () => {
-      const form = document.getElementById('new-lead-form');
-      form?.reset();
+      document.getElementById('new-lead-form')?.reset();
       const unitSelect = document.getElementById('new-lead-unit');
       if (unitSelect) unitSelect.value = appState.unit;
       document.getElementById('new-lead-dialog')?.showModal();
     });
 
-    // Filters
     document.getElementById('search-input')?.addEventListener('input', (e) => {
       appState.filters.search = e.target.value;
       renderLeadsTable(getMergedLeads());
@@ -1431,15 +1523,10 @@
     document.getElementById('btn-reset-filters')?.addEventListener('click', resetFilters);
     document.getElementById('btn-empty-reset')?.addEventListener('click', resetFilters);
 
-    // Close dialog buttons
     document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const dlg = document.getElementById(btn.dataset.closeDialog);
-        dlg?.close();
-      });
+      btn.addEventListener('click', () => document.getElementById(btn.dataset.closeDialog)?.close());
     });
 
-    // Safari fallback for <dialog closedby="any"> light dismiss
     document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
       dialog.addEventListener('click', (event) => {
         if (event.target !== dialog) return;
@@ -1453,7 +1540,6 @@
       });
     });
 
-    // Delegated Lead Actions across all views & dialogs
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
@@ -1466,7 +1552,13 @@
       else if (action === 'gmail') handleEmail(id, 'gmail');
       else if (action === 'mailto') handleEmail(id, 'mailto');
       else if (action === 'linkedin') handleLinkedIn(id);
-      else if (action === 'deck') {
+      else if (action === 'advance-stage') {
+        const next = btn.dataset.next;
+        if (next) {
+          patchLead(id, { status: next });
+          showToast(`Avanzado a "${next}".`, 'ok');
+        }
+      } else if (action === 'deck') {
         const lead = findLeadById(id);
         if (lead && window.WDSDeck) window.WDSDeck.open(lead, lead.unit);
       } else if (action === 'deck-download') {
@@ -1479,10 +1571,9 @@
       const sel = e.target.closest('[data-action="stage-select"]');
       if (!sel) return;
       patchLead(sel.dataset.id, { status: sel.value });
-      showToast(`Lead movido a "${sel.value}".`, 'ok');
+      showToast(`Prospecto movido a "${sel.value}".`, 'ok');
     });
 
-    // New Lead Form Submission
     document.getElementById('new-lead-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -1511,11 +1602,11 @@
         linkedinSearchUrl: String(fd.get('linkedinSearchUrl') || '').trim(),
         googleRating: '',
         ticketLabel: String(fd.get('ticketLabel') || '').trim(),
-        badge: 'Lead agregado en Sales OS',
+        badge: 'Prospecto agregado en plataforma',
         findings: [
           { title: 'Oportunidad principal detectada', detail: weakness || 'Fuga de consultas o reservas por fricción en el primer contacto.' },
           { title: 'Velocidad de respuesta', detail: 'Potencial inmediato de mejorar conversión respondiendo en menos de 2 minutos.' },
-          { title: 'Solución propuesta', detail: solution || (unit === 'labs' ? 'Chatbot IA 24/7 + Reputación Google' : 'Motor de Ventas Gastronómico 4 flujos') },
+          { title: 'Solución propuesta', detail: solution || (unit === 'labs' ? 'Asistente IA 24/7 + Reputación Google' : 'Motor de Ventas Gastronómico 4 pasos') },
         ],
         weakness,
         salesAngle: weakness,
@@ -1540,7 +1631,7 @@
             if (payload?.lead) created = { ...created, ...payload.lead, isCustom: true };
           }
         } catch {
-          // Keep local created lead
+          // Conserva prospecto local
         }
       }
 
@@ -1551,13 +1642,11 @@
       if (appState.unit !== unit) appState.unit = unit;
       renderAll();
       switchView('view-leads');
-      showToast(`"${created.name}" creado con scripts y deck 6 slides.`, 'ok');
+      showToast(`"${created.name}" creado con mensajes y presentación.`, 'ok');
     });
   }
 
   async function init() {
-    const searchInput = document.getElementById('search-input');
-    if (searchInput) searchInput.placeholder = 'Buscar lead, comuna o decisor...';
     bindEvents();
     await loadInitialState();
     renderAll();
