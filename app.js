@@ -10,7 +10,7 @@
     'Por contactar',
     'Contactado',
     'Diagnóstico enviado',
-    'Reunión 20 min',
+    'Reunión 30 min',
     'Propuesta enviada',
     'Cerrado',
     'Descartado',
@@ -259,14 +259,26 @@
   /* --------------------------------------------------------------------------
      Carga de datos y persistencia dual
      -------------------------------------------------------------------------- */
+  function normalizeStage(status) {
+    return /^Reuni[oó]n\s+20\s*min$/i.test(String(status ?? '').trim()) ? 'Reunión 30 min' : status;
+  }
+
   function readLocalOverlay() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { overrides: {}, customLeads: [], touches: [] };
       const parsed = JSON.parse(raw);
+      const overrides = parsed.overrides || {};
+      Object.keys(overrides).forEach((k) => {
+        if (overrides[k]?.status) overrides[k].status = normalizeStage(overrides[k].status);
+      });
+      const customLeads = (Array.isArray(parsed.customLeads) ? parsed.customLeads : []).map((l) => ({
+        ...l,
+        status: normalizeStage(l.status),
+      }));
       return {
-        overrides: parsed.overrides || {},
-        customLeads: Array.isArray(parsed.customLeads) ? parsed.customLeads : [],
+        overrides,
+        customLeads,
         touches: Array.isArray(parsed.touches) ? parsed.touches : [],
       };
     } catch {
@@ -390,7 +402,7 @@
         ...ov,
         id: lead.id,
         unit: lead.unit || unit,
-        status: ov.status || lead.status || 'Por contactar',
+        status: normalizeStage(ov.status || lead.status || 'Por contactar'),
         isCustom: Boolean(lead.isCustom || String(lead.id).startsWith('custom-')),
       };
     });
@@ -543,17 +555,17 @@
         : 'Motor de Ventas Gastronómico (4 pasos)');
 
     const wa1 = isLabs
-      ? `${greet}, soy Jason de White Dog Labs. Revisamos la presencia digital de ${data.name} y detectamos 3 oportunidades concretas (${weakness}). ¿Te parece una reunión de 20 min esta semana para mostrártelas?`
+      ? `${greet}, soy Jason de White Dog Labs. Revisamos la presencia digital de ${data.name} y detectamos 3 oportunidades concretas (${weakness}). ¿Te parece una reunión de 30 min esta semana para mostrártelas?`
       : `${greet}, soy Jason de White Dog Studio. Revisamos ${data.name} en ${data.comuna || 'Santiago'} y armamos un diagnóstico visual breve (${weakness}). ¿Te sirve que te lo comparta por acá?`;
 
-    const waDiag = `${greet}, te comparto los 3 puntos que vimos en ${data.name}:\n1) ${weakness}\n2) Oportunidad clara de respuesta más rápida en primer contacto\n3) Solución recomendada: ${solution}\n\nSi te hace sentido, lo revisamos en 20 minutos.`;
-    const waDay3 = `${greet}, te escribo corto para saber si alcanzaste a ver el diagnóstico de ${data.name}. Si prefieres, te lo resumo en una conversación de 20 min esta semana.`;
+    const waDiag = `${greet}, te comparto los 3 puntos que vimos en ${data.name}:\n1) ${weakness}\n2) Oportunidad clara de respuesta más rápida en primer contacto\n3) Solución recomendada: ${solution}\n\nSi te hace sentido, lo revisamos en 30 minutos.`;
+    const waDay3 = `${greet}, te escribo corto para saber si alcanzaste a ver el diagnóstico de ${data.name}. Si prefieres, te lo resumo en una conversación de 30 min esta semana.`;
     const waDay7 = `${greet}, cierro el seguimiento por ahora para no molestar. Si más adelante quieren activar ${solution} en ${data.name}, me escribes y retomamos. ¡Éxito!`;
 
-    const emailSubject = `Diagnóstico ejecutivo para ${data.name} (20 min)`;
-    const emailBody = `${greet},\n\nRevisamos brevemente la presencia digital y comercial de ${data.name} (${data.comuna || 'Chile'}) y detectamos un punto clave de mejora: ${weakness}.\n\nNuestra recomendación es evaluar ${solution} con una hoja de ruta clara de 30-60-90 días.\n\n¿Te parece coordinar una reunión de 20 minutos esta semana para mostrarte el diagnóstico completo?\n\nUn saludo,\nJason Sazo Vera\n${isLabs ? 'White Dog Labs · https://labs.whitedogstudio.cl' : 'White Dog Studio · https://whitedogstudio.cl'}\n+56 9 8222 6253`;
+    const emailSubject = `Diagnóstico ejecutivo para ${data.name} (30 min)`;
+    const emailBody = `${greet},\n\nRevisamos brevemente la presencia digital y comercial de ${data.name} (${data.comuna || 'Chile'}) y detectamos un punto clave de mejora: ${weakness}.\n\nNuestra recomendación es evaluar ${solution} con una hoja de ruta clara de 30-60-90 días.\n\n¿Te parece coordinar una reunión de 30 minutos esta semana para mostrarte el diagnóstico completo?\n\nUn saludo,\nJason Sazo Vera\n${isLabs ? 'White Dog Labs · https://labs.whitedogstudio.cl' : 'White Dog Studio · https://whitedogstudio.cl'}\n+56 9 8222 6253`;
 
-    let linkedinNote = `${greet}, vi el trabajo de ${data.name} y preparamos 3 ideas prácticas para mejorar ${weakness}. Me encantaría conectar y compartir el diagnóstico de 20 min.`;
+    let linkedinNote = `${greet}, vi el trabajo de ${data.name} y preparamos 3 ideas prácticas para mejorar ${weakness}. Me encantaría conectar y compartir el diagnóstico de 30 min.`;
     if (linkedinNote.length > 280) linkedinNote = `${linkedinNote.slice(0, 277)}...`;
 
     return { wa1, waDiag, waDay3, waDay7, emailSubject, emailBody, linkedinNote };
@@ -616,7 +628,7 @@
      -------------------------------------------------------------------------- */
   function statusBadgeClass(status) {
     if (status === 'Cerrado') return 'badge badge-status-ok';
-    if (status === 'Reunión 20 min' || status === 'Propuesta enviada') return 'badge badge-status-info';
+    if (status === 'Reunión 30 min' || status === 'Propuesta enviada') return 'badge badge-status-info';
     if (status === 'Diagnóstico enviado' || status === 'Contactado') return 'badge badge-demo';
     return 'badge badge-status';
   }
@@ -733,7 +745,7 @@
     const high = activePortfolio.filter((l) => l.priority === 'Alta').length;
     const pending = activePortfolio.filter((l) => l.status === 'Por contactar').length;
     const active = activePortfolio.filter((l) =>
-      ['Contactado', 'Diagnóstico enviado', 'Reunión 20 min', 'Propuesta enviada'].includes(l.status)
+      ['Contactado', 'Diagnóstico enviado', 'Reunión 30 min', 'Propuesta enviada'].includes(l.status)
     ).length;
     const avgScore = activePortfolio.length
       ? Math.round(activePortfolio.reduce((sum, l) => sum + (Number(l.score) || 0), 0) / activePortfolio.length)
@@ -1098,7 +1110,7 @@
 
     if (appState.unit === 'studio') {
       if (heading) heading.textContent = 'Rutas y Guion Comercial';
-      if (desc) desc.textContent = '7 rutas tácticas de visita en Santiago, guion consultivo de 20 minutos y respuesta a objeciones.';
+      if (desc) desc.textContent = '7 rutas tácticas de visita en Santiago, guion consultivo de 30 minutos y respuesta a objeciones.';
       const routes = ds.routes || [];
       const script = ds.script || [];
       const objections = ds.objections || [];
@@ -1187,7 +1199,7 @@
       ${
         Array.isArray(pb.script) && pb.script.length
           ? `<div class="panel">
-              <div class="panel-header"><h2 class="panel-title">Guion de Reunión Ejecutiva (20 min)</h2></div>
+              <div class="panel-header"><h2 class="panel-title">Guion de Reunión Ejecutiva (30 min)</h2></div>
               <div class="playbook-grid">
                 ${pb.script
                   .map(
@@ -1673,7 +1685,7 @@
         findings: [
           { title: 'Revisión inicial del sitio web', detail: `Revisar tiempos de carga, propuesta comercial y llamado a la acción principal en ${host}.` },
           { title: 'Canal de respuesta directa', detail: 'Verificar acceso rápido a WhatsApp o agenda desde celular en menos de un toque.' },
-          { title: 'Captura y seguimiento', detail: 'Activar flujo simple para convertir visitas en reuniones de 20 minutos.' },
+          { title: 'Captura y seguimiento', detail: 'Activar flujo simple para convertir visitas en reuniones de 30 minutos.' },
         ],
         weakness: `Oportunidad de conversión inmediata en ${host}`,
         salesAngle: `Propuesta práctica de 3 mejoras aplicables a ${host}`,
