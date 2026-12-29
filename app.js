@@ -49,6 +49,10 @@
     clientMode: false,
     apiAvailable: false,
     datasets: { studio: null, labs: null },
+    marketPool: { studio: [], labs: [] },
+    msMode: 'market',
+    msResults: [],
+    msSelected: new Set(),
     overrides: {},
     customLeads: [],
     touches: [],
@@ -87,13 +91,17 @@
   function cleanDecisionMakerShort(raw) {
     const text = String(raw ?? '').trim();
     if (!text) return 'Decisor por confirmar';
-    return (
-      text
-        .split(/[•|;\n]/)[0]
-        .replace(/\([^)]*\)/g, '')
-        .replace(/\s{2,}/g, ' ')
-        .trim() || 'Decisor por confirmar'
-    );
+    const segments = text
+      .split(/[\n|;]+/)
+      .map((s) => s.replace(/^[\s•\-–—*]+/, '').replace(/\([^)]*\)/g, '').replace(/\s{2,}/g, ' ').trim())
+      .filter(Boolean);
+    if (!segments.length) return 'Decisor por confirmar';
+    if (segments[0].endsWith(':') && segments[1]) {
+      const role = segments[0].replace(/:+\s*$/, '').trim();
+      const person = segments[1].replace(/^[\s•\-–—*]+/, '').trim();
+      return person ? `${person} · ${role}` : role;
+    }
+    return segments[0].replace(/:+\s*$/, '').trim() || 'Decisor por confirmar';
   }
 
   function cleanFindingTitle(raw) {
@@ -294,12 +302,32 @@
     }
   }
 
+  async function loadMarketPool() {
+    const embeddedPool = window.__WDS_DATA__?.marketPool;
+    if (location.protocol === 'file:' && embeddedPool) {
+      appState.marketPool = embeddedPool;
+      return;
+    }
+    try {
+      const res = await fetch('./data/market-pool.json', { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const pool = await res.json();
+      appState.marketPool = {
+        studio: Array.isArray(pool.studio) ? pool.studio : [],
+        labs: Array.isArray(pool.labs) ? pool.labs : [],
+      };
+    } catch {
+      if (embeddedPool) appState.marketPool = embeddedPool;
+    }
+  }
+
   async function loadInitialState() {
     const embedded = window.__WDS_DATA__;
     if (location.protocol === 'file:' && embedded) {
       appState.apiAvailable = false;
       appState.datasets.studio = embedded.studio;
       appState.datasets.labs = embedded.labs;
+      appState.marketPool = embedded.marketPool || { studio: [], labs: [] };
       const local = readLocalOverlay();
       appState.overrides = local.overrides;
       appState.customLeads = local.customLeads;
@@ -318,6 +346,7 @@
       appState.overrides = payload.state?.overrides || {};
       appState.customLeads = Array.isArray(payload.state?.customLeads) ? payload.state.customLeads : [];
       appState.touches = Array.isArray(payload.state?.touches) ? payload.state.touches : [];
+      await loadMarketPool();
       saveLocalOverlay();
       updateSyncIndicator();
       return;
@@ -328,6 +357,7 @@
     if (embedded) {
       appState.datasets.studio = embedded.studio;
       appState.datasets.labs = embedded.labs;
+      appState.marketPool = embedded.marketPool || { studio: [], labs: [] };
     } else {
       try {
         const [sRes, lRes] = await Promise.all([
@@ -339,6 +369,7 @@
       } catch {
         // Sin datos remotos
       }
+      await loadMarketPool();
     }
     const local = readLocalOverlay();
     appState.overrides = local.overrides;
@@ -896,7 +927,10 @@
               <div class="lead-cell-main">
                 <span class="lead-avatar" aria-hidden="true">${esc(initials)}</span>
                 <div class="lead-cell-copy">
-                  <button type="button" class="lead-name-btn" data-action="detail" data-id="${esc(lead.id)}">${esc(lead.name)}</button>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                    <button type="button" class="lead-name-btn" data-action="detail" data-id="${esc(lead.id)}">${esc(lead.name)}</button>
+                    ${lead.badge === 'NUEVO HOY' ? '<span class="badge-new-today">NUEVO HOY</span>' : ''}
+                  </div>
                   <span class="lead-sub">${esc(lead.comuna || 'Chile')} · ${esc(lead.category || '—')}</span>
                   <span class="lead-sub" style="color:var(--text-muted)">${esc(decisorShort)}</span>
                 </div>
@@ -1461,6 +1495,331 @@
   }
 
   /* --------------------------------------------------------------------------
+     Buscador de Mercado en Vivo + Catálogo Verificado (#market-search-dialog)
+     -------------------------------------------------------------------------- */
+  const MS_QUERY_CHIPS = {
+    studio: ['Restaurantes', 'Parrillas y Carnes', 'Cafeterías y Pastelerías', 'Sushi y Nikkei', 'Comida Italiana'],
+    labs: ['Clínicas y Salud', 'Inmobiliarias', 'Automotriz', 'Estética y Wellness', 'Empresas B2B'],
+  };
+
+  function normKey(value) {
+    return String(value ?? '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  function normDomain(raw) {
+    try {
+      const url = safeUrl(raw);
+      if (!url) return '';
+      return new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+    } catch {
+      return '';
+    }
+  }
+
+  function setMarketSearchMode(mode) {
+    appState.msMode = mode === 'url' ? 'url' : 'market';
+    document.querySelectorAll('[data-ms-mode]').forEach((tab) => {
+      const active = tab.dataset.msMode === appState.msMode;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    const mFields = document.getElementById('ms-market-fields');
+    const uFields = document.getElementById('ms-url-fields');
+    if (mFields) mFields.hidden = appState.msMode !== 'market';
+    if (uFields) uFields.hidden = appState.msMode !== 'url';
+  }
+
+  function updateMsAddButton() {
+    const btn = document.getElementById('ms-add-selected');
+    if (!btn) return;
+    const n = appState.msSelected.size;
+    btn.textContent = `Agregar seleccionados a mi cartera (${n})`;
+    btn.disabled = n === 0;
+  }
+
+  function renderMsResults(metaLabel = '') {
+    const wrap = document.getElementById('ms-results-wrap');
+    const list = document.getElementById('ms-results-list');
+    const summary = document.getElementById('ms-results-summary');
+    if (!wrap || !list) return;
+
+    wrap.hidden = false;
+    const results = appState.msResults;
+
+    if (summary) {
+      summary.textContent = results.length
+        ? `${results.length} ${results.length === 1 ? 'nuevo prospecto encontrado' : 'nuevos prospectos encontrados'}${metaLabel ? ` · ${metaLabel}` : ''}`
+        : 'Sin nuevos prospectos para esta búsqueda (ya están en tu cartera o prueba otro rubro/zona).';
+    }
+
+    if (!results.length) {
+      list.innerHTML = `<p class="view-desc" style="padding:14px 4px">Intenta con otra comuna, palabra clave o audita una URL puntual.</p>`;
+      updateMsAddButton();
+      return;
+    }
+
+    list.innerHTML = results
+      .map((item, idx) => {
+        const checked = appState.msSelected.has(idx);
+        const gap = cleanFindingTitle(item.findings?.[0]?.title || item.weakness || 'Oportunidad digital detectada');
+        const mapLink = safeUrl(item.googleMapsUrl);
+        const webLink = safeUrl(item.website);
+        return `
+          <label class="ms-result-card ${checked ? 'is-selected' : ''}" data-ms-card-idx="${idx}">
+            <input type="checkbox" class="ms-result-check" data-ms-check-idx="${idx}" ${checked ? 'checked' : ''}>
+            <div class="ms-result-info">
+              <div class="ms-result-title-row">
+                <span class="ms-result-name">${esc(item.name)}</span>
+                <span class="badge-new-today">${esc(item.sourceTag || 'Catálogo verificado')}</span>
+              </div>
+              <div class="ms-result-meta">${esc(item.comuna || 'Chile')} · ${esc(item.category || '')}${item.address ? ` · ${esc(item.address)}` : ''}</div>
+              <div class="ms-result-weakness">Brecha clave: ${esc(gap)}</div>
+              <div class="row-actions" style="margin-top:4px">
+                ${mapLink ? `<a href="${esc(mapLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-ghost">Mapa ↗</a>` : ''}
+                ${webLink ? `<a href="${esc(webLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-ghost">Sitio web ↗</a>` : ''}
+              </div>
+            </div>
+            <div class="ms-result-side">
+              <span class="score-pill">${esc(item.score ?? 80)}/100</span>
+              <span class="badge ${item.priority === 'Alta' ? 'badge-high' : 'badge-media'}">${esc(item.priority || 'Alta')}</span>
+            </div>
+          </label>
+        `;
+      })
+      .join('');
+
+    list.querySelectorAll('[data-ms-check-idx]').forEach((cb) => {
+      cb.addEventListener('change', (e) => {
+        const idx = Number(e.target.dataset.msCheckIdx);
+        if (e.target.checked) appState.msSelected.add(idx);
+        else appState.msSelected.delete(idx);
+        const card = list.querySelector(`[data-ms-card-idx="${idx}"]`);
+        card?.classList.toggle('is-selected', e.target.checked);
+        updateMsAddButton();
+      });
+    });
+
+    updateMsAddButton();
+  }
+
+  function openMarketSearchDialog() {
+    const dlg = document.getElementById('market-search-dialog');
+    if (!dlg) return;
+
+    const isLabs = appState.unit === 'labs';
+    const sub = document.getElementById('ms-subtitle');
+    if (sub) {
+      sub.textContent = isLabs
+        ? 'Detecta nuevas empresas B2B de alto valor en Chile, desduplica contra tu cartera y genera mensajes listos para contactar.'
+        : 'Detecta nuevos restaurantes, cafés y pastelerías en Chile, desduplica contra tu cartera y genera mensajes listos para contactar.';
+    }
+
+    const chipsWrap = document.getElementById('ms-query-chips');
+    if (chipsWrap) {
+      chipsWrap.innerHTML = (MS_QUERY_CHIPS[appState.unit] || [])
+        .map((label) => `<button type="button" class="ms-chip" data-ms-query="${esc(label)}">${esc(label)}</button>`)
+        .join('');
+    }
+
+    setMarketSearchMode('market');
+    appState.msResults = [];
+    appState.msSelected = new Set();
+    const loading = document.getElementById('ms-loading');
+    const wrap = document.getElementById('ms-results-wrap');
+    if (loading) loading.hidden = true;
+    if (wrap) wrap.hidden = true;
+    updateMsAddButton();
+
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function buildStaticMarketFallback({ unit, query, zone, url, count }) {
+    const existing = [...getMergedLeads('studio'), ...getMergedLeads('labs')];
+    const seenNames = new Set(existing.map((l) => normKey(l.name)));
+    const seenDomains = new Set(existing.map((l) => normDomain(l.website)).filter(Boolean));
+
+    if (url) {
+      const normalized = safeUrl(url);
+      const host = normDomain(normalized) || String(url).trim();
+      const label = host.replace(/\.[a-z]{2,}(?:\.[a-z]{2,})?$/i, '').replace(/[-_.]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      const isLabs = unit === 'labs';
+      const draft = {
+        id: `scan-${Date.now()}`,
+        unit,
+        priority: 'Alta',
+        score: 84,
+        name: label || host,
+        category: isLabs ? 'Empresa B2B' : 'Gastronomía',
+        address: '',
+        comuna: zone || 'Chile',
+        decisionMaker: 'Gerencia / Dirección',
+        phone: '',
+        whatsappDigits: '',
+        email: '',
+        website: normalized || url,
+        demoUrl: '',
+        googleMapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(label || host)}`,
+        instagramUrl: '',
+        linkedinSearchUrl: `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(label || host)}`,
+        googleRating: '',
+        ticketLabel: isLabs ? '$900.000 - $1.800.000' : '$450.000 - $850.000',
+        badge: 'NUEVO HOY',
+        sourceTag: 'Auditoría web en vivo',
+        findings: [
+          { title: 'Revisión inicial del sitio web', detail: `Revisar tiempos de carga, propuesta comercial y llamado a la acción principal en ${host}.` },
+          { title: 'Canal de respuesta directa', detail: 'Verificar acceso rápido a WhatsApp o agenda desde celular en menos de un toque.' },
+          { title: 'Captura y seguimiento', detail: 'Activar flujo simple para convertir visitas en reuniones de 20 minutos.' },
+        ],
+        weakness: `Oportunidad de conversión inmediata en ${host}`,
+        salesAngle: `Propuesta práctica de 3 mejoras aplicables a ${host}`,
+        solution: isLabs ? 'Asistente IA 24/7 + Sistema de Reputación Google' : 'Motor de Ventas Gastronómico (4 pasos)',
+        status: 'Por contactar',
+      };
+      draft.scripts = generateScriptsForNewLead(draft);
+      return { results: [draft], metaLabel: 'Modo Vista Previa (URL puntual)' };
+    }
+
+    const qTokens = normKey(query).split(' ').filter((t) => t.length > 2);
+    const zNorm = normKey(zone);
+    const pool = (appState.marketPool[unit] || []).filter((item) => {
+      if (seenNames.has(normKey(item.name))) return false;
+      const dom = normDomain(item.website);
+      if (dom && seenDomains.has(dom)) return false;
+      return true;
+    });
+
+    const scored = pool.map((item) => {
+      let match = 0;
+      const hay = normKey(`${item.name} ${item.category} ${item.weakness} ${item.solution}`);
+      const zHay = normKey(`${item.comuna} ${item.region || ''} ${item.address || ''}`);
+      qTokens.forEach((t) => { if (hay.includes(t)) match += 2; });
+      if (zNorm && zHay.includes(zNorm)) match += 3;
+      return { item, match };
+    });
+
+    scored.sort((a, b) => b.match - a.match || (b.item.score || 0) - (a.item.score || 0));
+    const chosen = scored.slice(0, count).map(({ item }) => ({
+      ...item,
+      badge: 'NUEVO HOY',
+      sourceTag: item.sourceTag || 'Catálogo verificado',
+    }));
+
+    return { results: chosen, metaLabel: `${chosen.length} del catálogo verificado` };
+  }
+
+  async function handleMarketSearchSubmit(e) {
+    e.preventDefault();
+    const loading = document.getElementById('ms-loading');
+    const wrap = document.getElementById('ms-results-wrap');
+    const submitBtn = document.getElementById('ms-submit-btn');
+
+    const isUrlMode = appState.msMode === 'url';
+    const url = isUrlMode ? String(document.getElementById('ms-url')?.value || '').trim() : '';
+    const query = !isUrlMode ? String(document.getElementById('ms-query')?.value || '').trim() : '';
+    const zone = !isUrlMode ? String(document.getElementById('ms-zone')?.value || '').trim() : '';
+    const count = Number(document.getElementById('ms-count')?.value || 5);
+
+    if (isUrlMode && !url) {
+      showToast('Ingresa una URL para auditar.', 'warn');
+      return;
+    }
+
+    if (loading) loading.hidden = false;
+    if (wrap) wrap.hidden = true;
+    if (submitBtn) submitBtn.disabled = true;
+
+    let results = [];
+    let metaLabel = '';
+
+    try {
+      if (appState.apiAvailable) {
+        const res = await fetch('/api/market-search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ unit: appState.unit, query, zone, url, count }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        results = Array.isArray(data.results) ? data.results : [];
+        if (data.mode === 'url') {
+          metaLabel = 'Auditoría web en vivo';
+        } else {
+          const parts = [];
+          if (data.liveCount) parts.push(`${data.liveCount} en vivo`);
+          if (data.poolCount) parts.push(`${data.poolCount} catálogo verificado`);
+          metaLabel = parts.join(' · ');
+        }
+      } else {
+        throw new Error('static-mode');
+      }
+    } catch {
+      const fb = buildStaticMarketFallback({ unit: appState.unit, query, zone, url, count });
+      results = fb.results;
+      metaLabel = fb.metaLabel;
+    } finally {
+      if (loading) loading.hidden = true;
+      if (submitBtn) submitBtn.disabled = false;
+    }
+
+    appState.msResults = results;
+    appState.msSelected = new Set(results.map((_, i) => i));
+    renderMsResults(metaLabel);
+  }
+
+  async function addSelectedMarketResults() {
+    const selected = appState.msResults.filter((_, idx) => appState.msSelected.has(idx));
+    if (!selected.length) return;
+
+    const btn = document.getElementById('ms-add-selected');
+    if (btn) btn.disabled = true;
+
+    const createdList = [];
+    for (const item of selected) {
+      const scripts = item.scripts && item.scripts.wa1 ? { ...item.scripts } : generateScriptsForNewLead({ ...item, unit: appState.unit });
+      if (!scripts.linkedinNote && scripts.linkedin) scripts.linkedinNote = scripts.linkedin;
+      const draft = {
+        ...item,
+        unit: appState.unit,
+        badge: 'NUEVO HOY',
+        status: 'Por contactar',
+        isCustom: true,
+        scripts,
+      };
+      delete draft.id;
+
+      let created = { ...draft, id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}` };
+      if (appState.apiAvailable) {
+        try {
+          const res = await fetch('/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(draft),
+          });
+          if (res.ok) {
+            const payload = await res.json();
+            if (payload?.lead) created = { ...created, ...payload.lead, badge: 'NUEVO HOY', isCustom: true };
+          }
+        } catch {
+          // Conserva en local
+        }
+      }
+      createdList.push(created);
+    }
+
+    appState.customLeads = [...createdList, ...appState.customLeads];
+    saveLocalOverlay();
+    document.getElementById('market-search-dialog')?.close();
+    renderAll();
+    switchView('view-leads');
+    showToast(`${createdList.length} ${createdList.length === 1 ? 'nuevo prospecto agregado' : 'nuevos prospectos agregados'} a tu cartera.`, 'ok');
+  }
+
+  /* --------------------------------------------------------------------------
      Eventos globales y fallback Safari <dialog closedby="any">
      -------------------------------------------------------------------------- */
   function bindEvents() {
@@ -1473,6 +1832,37 @@
     document.querySelectorAll('[data-goto-view]').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.dataset.gotoView));
     });
+
+    // Abrir buscador de mercado en vivo
+    document.querySelectorAll('#btn-market-search, [data-open-market-search]').forEach((btn) => {
+      btn.addEventListener('click', openMarketSearchDialog);
+    });
+    document.querySelectorAll('[data-ms-mode]').forEach((tab) => {
+      tab.addEventListener('click', () => setMarketSearchMode(tab.dataset.msMode));
+    });
+    document.getElementById('market-search-dialog')?.addEventListener('click', (e) => {
+      const qChip = e.target.closest('[data-ms-query]');
+      if (qChip) {
+        const input = document.getElementById('ms-query');
+        if (input) input.value = qChip.dataset.msQuery;
+        return;
+      }
+      const zChip = e.target.closest('[data-ms-zone]');
+      if (zChip) {
+        const input = document.getElementById('ms-zone');
+        if (input) input.value = zChip.dataset.msZone;
+      }
+    });
+    document.getElementById('market-search-form')?.addEventListener('submit', handleMarketSearchSubmit);
+    document.getElementById('ms-select-all')?.addEventListener('click', () => {
+      appState.msSelected = new Set(appState.msResults.map((_, i) => i));
+      renderMsResults();
+    });
+    document.getElementById('ms-select-none')?.addEventListener('click', () => {
+      appState.msSelected = new Set();
+      renderMsResults();
+    });
+    document.getElementById('ms-add-selected')?.addEventListener('click', addSelectedMarketResults);
 
     const toggleBtn = document.getElementById('sidebar-toggle-btn');
     const sidebar = document.getElementById('sidebar');

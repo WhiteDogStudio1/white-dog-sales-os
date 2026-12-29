@@ -151,6 +151,15 @@
             <span class="unit-pill-dot" aria-hidden="true"></span>
             <span id="unit-indicator-text">Studio · Gastronomía</span>
           </span>
+          <button type="button" class="btn btn-emerald" id="btn-market-search" data-open-market-search="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+            <span>Buscar Nuevos Clientes Hoy</span>
+          </button>
           <button type="button" class="btn btn-ghost" id="btn-client-mode" aria-pressed="false" title="Oculta notas internas para compartir pantalla en reuniones">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -181,7 +190,7 @@
         <!-- Franja de indicadores ejecutivos -->
         <section id="kpi-strip" class="kpi-strip" aria-label="Indicadores clave">
           <article class="kpi-card">
-            <span class="kpi-label">Total Prospectos</span>
+            <span class="kpi-label">Prospectos</span>
             <strong class="kpi-value" id="kpi-total">0</strong>
             <span class="kpi-meta" id="kpi-total-meta">Activos en cartera</span>
           </article>
@@ -196,7 +205,7 @@
             <span class="kpi-meta" id="kpi-pending-meta">Sin primer mensaje</span>
           </article>
           <article class="kpi-card kpi-card-warn">
-            <span class="kpi-label">Seguimientos Hoy</span>
+            <span class="kpi-label">Para Hoy</span>
             <strong class="kpi-value kpi-warn" id="kpi-due">0</strong>
             <span class="kpi-meta" id="kpi-due-meta">Vencidos y del día</span>
           </article>
@@ -211,7 +220,7 @@
             <span class="kpi-meta" id="kpi-score-meta">Nivel de oportunidad</span>
           </article>
           <article class="kpi-card kpi-card-potential">
-            <span class="kpi-label">Potencial de Cartera</span>
+            <span class="kpi-label">Potencial CLP</span>
             <strong class="kpi-value kpi-potential" id="kpi-potential">—</strong>
             <span class="kpi-meta" id="kpi-potential-meta">Estimación mensual CLP</span>
           </article>
@@ -263,7 +272,16 @@
               <h1 id="leads-heading" class="view-title">Cartera de Prospectos</h1>
               <p class="view-desc" id="leads-desc">Búsqueda instantánea, filtros comerciales y contacto directo en un clic: WhatsApp, Correo, LinkedIn y Presentación.</p>
             </div>
-            <div class="section-actions">
+            <div class="section-actions section-actions-row">
+              <button type="button" class="btn btn-emerald btn-sm" data-open-market-search="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                  <path d="M16 16h5v5"></path>
+                </svg>
+                <span>Buscar Nuevos Clientes Hoy</span>
+              </button>
               <span class="results-pill" id="leads-results-count">0 resultados</span>
             </div>
           </div>
@@ -548,6 +566,128 @@
         <button type="submit" class="btn btn-primary" id="new-lead-submit">Guardar y Generar Mensajes</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- DIÁLOGO 4: Nueva Búsqueda de Mercado -->
+  <dialog id="market-search-dialog" class="modal modal-lg" closedby="any" aria-labelledby="market-search-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-badges">
+            <span class="badge badge-new-today">Motor en vivo + catálogo verificado</span>
+          </div>
+          <h2 id="market-search-title" class="modal-title">Nueva Búsqueda de Mercado</h2>
+          <p id="ms-subtitle" class="modal-subtitle">Detecta nuevas oportunidades reales en Chile, desduplica contra tu cartera y genera mensajes listos para contactar.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog="market-search-dialog" aria-label="Cerrar búsqueda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body ms-body">
+        <form id="market-search-form" class="ms-form">
+          <div class="ms-mode-tabs" role="tablist" aria-label="Modo de búsqueda">
+            <button type="button" class="ms-mode-tab is-active" data-ms-mode="market" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Búsqueda por Mercado</span>
+            </button>
+            <button type="button" class="ms-mode-tab" data-ms-mode="url" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+              <span>Auditar URL Puntual</span>
+            </button>
+          </div>
+
+          <div id="ms-market-fields" class="ms-fields">
+            <div class="ms-grid-3">
+              <label class="field field-span-query">
+                <span class="field-label">Rubro o palabra clave</span>
+                <input type="text" id="ms-query" class="input" placeholder="Ej: restaurante, cafetería, clínica dental…">
+              </label>
+
+              <label class="field">
+                <span class="field-label">Comuna o ciudad</span>
+                <input type="text" id="ms-zone" class="input" placeholder="Ej: Providencia, Viña del Mar…">
+              </label>
+
+              <label class="field">
+                <span class="field-label">Cantidad</span>
+                <select id="ms-count" class="select">
+                  <option value="5" selected>5 prospectos</option>
+                  <option value="10">10 prospectos</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="ms-chips-row">
+              <span class="ms-chips-label">Rubros sugeridos:</span>
+              <div id="ms-query-chips" class="ms-chips"></div>
+            </div>
+
+            <div class="ms-chips-row">
+              <span class="ms-chips-label">Zonas frecuentes:</span>
+              <div class="ms-chips" id="ms-zone-chips">
+                <button type="button" class="ms-chip" data-ms-zone="Providencia">Providencia</button>
+                <button type="button" class="ms-chip" data-ms-zone="Ñuñoa">Ñuñoa</button>
+                <button type="button" class="ms-chip" data-ms-zone="Las Condes">Las Condes</button>
+                <button type="button" class="ms-chip" data-ms-zone="Vitacura">Vitacura</button>
+                <button type="button" class="ms-chip" data-ms-zone="Viña del Mar">Viña del Mar</button>
+                <button type="button" class="ms-chip" data-ms-zone="Rancagua">Rancagua</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ms-url-fields" class="ms-fields" hidden>
+            <label class="field">
+              <span class="field-label">Sitio web a auditar en vivo</span>
+              <input type="text" id="ms-url" class="input" placeholder="https://ejemplo.cl" autocomplete="off">
+            </label>
+            <p class="ms-helper">El motor revisa HTTPS, respuesta del servidor, presentación en buscadores, botón de WhatsApp y datos de contacto públicos para armar 3 hallazgos reales.</p>
+          </div>
+
+          <div class="ms-submit-row">
+            <button type="submit" class="btn btn-emerald" id="ms-submit-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Iniciar Búsqueda</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Estado de escaneo -->
+        <div id="ms-loading" class="ms-loading" hidden>
+          <div class="ms-scan-bar"><div class="ms-scan-fill"></div></div>
+          <p class="ms-loading-text">Analizando mercado y desduplicando cartera…</p>
+        </div>
+
+        <!-- Resultados -->
+        <div id="ms-results-wrap" class="ms-results-wrap" hidden>
+          <div class="ms-results-header">
+            <span id="ms-results-summary" class="ms-results-summary">0 nuevos prospectos detectados</span>
+            <div class="ms-results-bulk">
+              <button type="button" class="btn btn-xs btn-ghost" id="ms-select-all">Marcar todos</button>
+              <button type="button" class="btn btn-xs btn-ghost" id="ms-select-none">Limpiar</button>
+            </div>
+          </div>
+          <div id="ms-results-list" class="ms-results-list"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer ms-footer">
+        <button type="button" class="btn btn-ghost" data-close-dialog="market-search-dialog">Cerrar</button>
+        <button type="button" class="btn btn-emerald" id="ms-add-selected" disabled>Agregar seleccionados a mi cartera (0)</button>
+      </div>
+    </div>
   </dialog>
 
   <!-- Notificaciones flotantes -->
