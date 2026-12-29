@@ -1,0 +1,584 @@
+{
+  "unit": "labs",
+  "meta": {
+    "title": "White Dog Labs · IA, Automatización & Software B2B",
+    "subtitle": "10 empresas chilenas reales de alto ticket verificadas · Reunión ejecutiva de 20 minutos",
+    "web": "https://labs.whitedogstudio.cl",
+    "updatedAt": "2026-12-29",
+    "playbook": {
+      "valueProposition": "Ayudamos a empresas B2B y servicios de alto ticket en Chile a dejar de perder prospectos por respuesta lenta o procesos manuales, instalando sistemas propios de IA 24/7, reputación en Google, web/software a medida y automatización CRM.",
+      "icp": [
+        "Clínicas & Salud (dental, médica privada, laboratorios)",
+        "Estética & Wellness (dermatología, medicina estética, láser)",
+        "Inmobiliarias / Constructoras",
+        "Automotriz (seminuevos, concesionarios, postventa)",
+        "Logística / Industria B2B",
+        "Servicios B2B (estudios jurídicos, consultoras, ingeniería)"
+      ],
+      "solutions": [
+        {
+          "name": "Chatbot IA 24/7",
+          "desc": "Atención, calificación y agendamiento instantáneo en WhatsApp e Instagram con derivación humana."
+        },
+        {
+          "name": "Sistema de Reputación Google",
+          "desc": "Solicitud automática de reseñas post-servicio y alerta temprana ante feedback negativo."
+        },
+        {
+          "name": "Web / Software a medida",
+          "desc": "Sitios rápidos orientados a conversión, cotizadores B2B, portales de clientes y paneles internos."
+        },
+        {
+          "name": "Automatización CRM",
+          "desc": "Pipelines sin fugas: seguimiento automático de cotizaciones, reactivación de clientes y reportes."
+        }
+      ],
+      "objections": [
+        {
+          "objection": "Ya tenemos CRM o equipo de recepción",
+          "response": "Excelente: no reemplazamos a su equipo ni su CRM, lo potenciamos. El asistente IA absorbe consultas repetitivas y fuera de horario, y entrega los prospectos calificados directo al pipeline para que su equipo se enfoque en cerrar.",
+          "tip": "Habla de ROI operativo y velocidad de respuesta (<1 min)."
+        },
+        {
+          "objection": "Nos preocupa que la IA suene robótica",
+          "response": "Entrenamos el asistente con el tono, servicios, precios referenciales y reglas reales de su empresa. Además escala a una persona apenas detecta un caso complejo o una solicitud de cierre.",
+          "tip": "Ofrece mostrar un flujo real en la reunión de 20 minutos."
+        },
+        {
+          "objection": "No es prioridad este trimestre",
+          "response": "Lo entiendo. Igual les dejo el diagnóstico con los 3 puntos donde hoy se escapan consultas o tiempo administrativo. Si partimos con un piloto acotado (ej. solo WhatsApp IA o Reputación Google), se valida en pocas semanas sin frenar la operación.",
+          "tip": "Propón agenda de seguimiento a 30 días o piloto de 1 solo flujo."
+        }
+      ],
+      "script": [
+        {
+          "stage": "1. Contexto (1 min)",
+          "say": "Gracias por los 20 minutos. Revisamos cómo llega hoy un cliente potencial a su empresa por Google, web y WhatsApp, y encontramos 3 oportunidades claras de ahorro de tiempo y conversión.",
+          "tip": "Directo al grano: los tomadores B2B valoran concisión ejecutiva."
+        },
+        {
+          "stage": "2. Diagnóstico real (4 min)",
+          "say": "Muestro los 3 hallazgos concretos: dónde se enfría el lead, qué tareas repetitivas consume el equipo y qué brecha existe frente a competidores digitales.",
+          "tip": "Usa ejemplos reales de su web/WhatsApp."
+        },
+        {
+          "stage": "3. Impacto económico (3 min)",
+          "say": "¿Cuántas consultas o cotizaciones reciben al mes y qué valor promedio tiene un cliente cerrado? Con recuperar apenas 2 o 3 cierres al mes, el sistema se paga solo.",
+          "tip": "Ancla el precio al ticket promedio del cliente."
+        },
+        {
+          "stage": "4. Solución modular (4 min)",
+          "say": "Proponemos implementar por etapas: Fase 1 (IA 24/7 + captura), Fase 2 (CRM y seguimientos), Fase 3 (Reputación y software a medida).",
+          "tip": "Evita abrumar con jerga técnica; enfócate en resultado."
+        },
+        {
+          "stage": "5. Próximo paso (2 min)",
+          "say": "¿Te parece si enviamos la propuesta con alcance y plazos en 48 h y fijamos una revisión de 20 minutos para definir si partimos con el piloto?",
+          "tip": "Sal siempre con fecha y hora agendadas."
+        }
+      ]
+    }
+  },
+  "leads": [
+    {
+      "id": "labs-01",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 93,
+      "name": "Clínica Dental Dr. Vladimir Glasinovic & Asociados",
+      "category": "Clínicas & Salud (Dental)",
+      "address": "San Sebastián 2812, Of. 608, Las Condes",
+      "comuna": "Las Condes, Región Metropolitana",
+      "decisionMaker": "Dr. Vladimir Glasinovic / Dirección Clínica",
+      "phone": "WhatsApp: +56 9 9872 8889 · Fijo: +56 2 2333 7938",
+      "whatsappDigits": "56998728889",
+      "email": "dentistaurgencia@endodoncia.cl",
+      "website": "https://clinicadentalsantiago.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Dental+Dr.+Vladimir+Glasinovic+%26+Asociados+San+Sebasti%C3%A1n+2812%2C+Of.+608%2C+Las+Condes+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Cl%C3%ADnica+Dental+Dr.+Vladimir+Glasinovic+%26+Asociados+Chile",
+      "googleRating": "Clínica consolidada en El Bosque Norte (alta demanda de urgencias e implantes)",
+      "ticketLabel": "CLP $890.000 – $1.600.000 + mantención",
+      "badge": "Urgencias 24/7",
+      "findings": [
+        {
+          "title": "Fuga de pacientes de urgencia fuera de horario",
+          "detail": "Manejan urgencias dentales e implantes, pero dependen de respuesta humana por WhatsApp/teléfono; un paciente con dolor agenda con quien responda primero."
+        },
+        {
+          "title": "Sin filtro automático de calificación clínica",
+          "detail": "No se ve un flujo guiado que separe urgencias, ortodoncia e implantes antes de pasar al equipo de recepción, saturando horas administrativas."
+        },
+        {
+          "title": "Oportunidad de reputación y reactivación",
+          "detail": "Los tratamientos de alto ticket (implantes/endodoncia) se deciden por reseñas recientes en Google y seguimiento automático de controles semestrales."
+        }
+      ],
+      "weakness": "Atención manual en un nicho donde la velocidad de respuesta define quién cierra el paciente de urgencia o implantes.",
+      "salesAngle": "Implementar triaje y agendamiento 24/7 por WhatsApp + Sistema de Reputación Google para captar más implantes y urgencias sin sumar recepcionistas.",
+      "solution": "Chatbot IA 24/7 de triaje y agendamiento + Automatización CRM de presupuestos y controles + Sistema de Reputación Google.",
+      "photoSources": "Investigación web verificada (sin demo gráfica requerida — enfoque IA & software B2B)",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Estuvimos revisando Clínica Dental Dr. Vladimir Glasinovic & Asociados (Clínicas & Salud (Dental), Las Condes) y detectamos 3 fugas concretas de leads y tiempo que se resuelven con chatbot ia 24/7 de triaje y agendamiento. ¿Te puedo compartir el diagnóstico breve o lo vemos en 20 minutos esta semana?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Clínica Dental Dr. Vladimir Glasinovic & Asociados*:\n\n*1. Fuga de pacientes de urgencia fuera de horario:* Manejan urgencias dentales e implantes, pero dependen de respuesta humana por WhatsApp/teléfono; un paciente con dolor agenda con quien responda primero.\n\n*2. Sin filtro automático de calificación clínica:* No se ve un flujo guiado que separe urgencias, ortodoncia e implantes antes de pasar al equipo de recepción, saturando horas administrativas.\n\n*3. Oportunidad de reputación y reactivación:* Los tratamientos de alto ticket (implantes/endodoncia) se deciden por reseñas recientes en Google y seguimiento automático de controles semestrales.\n\n*Solución propuesta White Dog Labs:*\nChatbot IA 24/7 de triaje y agendamiento + Automatización CRM de presupuestos y controles + Sistema de Reputación Google.\n\n¿Te parece si lo aterrizamos en una reunión de 20 minutos esta semana y te muestro un flujo funcionando?",
+        "waDay3": "Hola de nuevo, un punto rápido sobre Clínica Dental Dr. Vladimir Glasinovic & Asociados: en Clínicas & Salud (Dental), responder después de 5 minutos o depender de seguimientos manuales hace que los prospectos de alto valor coticen en la competencia. Con chatbot ia 24/7 de triaje y agendamiento automatizamos captura, calificación y agenda 24/7. ¿Lo revisamos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no incomodar. Les dejo igual el resumen: en Clínica Dental Dr. Vladimir Glasinovic & Asociados hay una oportunidad directa en fuga de pacientes de urgencia fuera de horario y sin filtro automático de calificación clínica. Si más adelante quieren evaluar automatización o software a medida, me encuentran en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de automatización e IA para Clínica Dental Dr. Vladimir Glasinovic & Asociados",
+        "emailBody": "Hola equipo de Clínica Dental Dr. Vladimir Glasinovic & Asociados,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad especializada en Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nRevisamos la operación digital pública de Clínica Dental Dr. Vladimir Glasinovic & Asociados en Las Condes y detectamos 3 brechas concretas:\n\n1. Fuga de pacientes de urgencia fuera de horario: Manejan urgencias dentales e implantes, pero dependen de respuesta humana por WhatsApp/teléfono; un paciente con dolor agenda con quien responda primero.\n2. Sin filtro automático de calificación clínica: No se ve un flujo guiado que separe urgencias, ortodoncia e implantes antes de pasar al equipo de recepción, saturando horas administrativas.\n3. Oportunidad de reputación y reactivación: Los tratamientos de alto ticket (implantes/endodoncia) se deciden por reseñas recientes en Google y seguimiento automático de controles semestrales.\n\nCómo lo resolvemos:\nChatbot IA 24/7 de triaje y agendamiento + Automatización CRM de presupuestos y controles + Sistema de Reputación Google.\n\nInversión estimada referencial: CLP $890.000 – $1.600.000 + mantención (según alcance e integraciones).\n\n¿Tienen disponibilidad para una reunión ejecutiva de 20 minutos esta semana y revisar el flujo aplicado a su negocio?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Clínica Dental Dr. Vladimir Glasinovic & Asociados (Las Condes) y vimos 3 oportunidades en fuga de pacientes de urgencia fuera de horario y captación digital. Trabajamos con IA 24/7 y automatización CRM. ¿Lo conversamos en 20 minutos?"
+      }
+    },
+    {
+      "id": "labs-02",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 91,
+      "name": "Smile Care Clínica Dental",
+      "category": "Clínicas & Salud (Dental)",
+      "address": "Marchant Pereira 150, Of. 309, Providencia",
+      "comuna": "Providencia, Región Metropolitana",
+      "decisionMaker": "Dirección Médica / Administración Smile Care",
+      "phone": "WhatsApp / Tel: +56 9 5216 2200",
+      "whatsappDigits": "56952162200",
+      "email": "contacto@clinicasmileprovi.com",
+      "website": "https://clinicasmileprovi.com",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Smile+Care+Cl%C3%ADnica+Dental+Marchant+Pereira+150%2C+Of.+309%2C+Providencia+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Smile+Care+Cl%C3%ADnica+Dental+Chile",
+      "googleRating": "Especialistas en ortodoncia, implantes y estética dental en Providencia",
+      "ticketLabel": "CLP $790.000 – $1.400.000 + mantención",
+      "badge": "Alto ticket dental",
+      "findings": [
+        {
+          "title": "Seguimiento manual de presupuestos de alto ticket",
+          "detail": "Ortodoncia e implantes requieren múltiples toques de decisión; sin automatización CRM muchos pacientes evalúan y no vuelven a responder."
+        },
+        {
+          "title": "Atención reactiva en WhatsApp e Instagram",
+          "detail": "Centralizan consultas en una sola línea móvil (+56 9 5216 2200); en horas peak los mensajes quedan en espera y baja la tasa de reserva."
+        },
+        {
+          "title": "Potencial subaprovechado en Google Maps",
+          "detail": "Con automatización post-cita para pedir reseñas a pacientes satisfechos, pueden dominar búsquedas locales de 'ortodoncia Providencia'."
+        }
+      ],
+      "weakness": "Dependencia de gestión manual para convertir cotizaciones de estética dental y ortodoncia.",
+      "salesAngle": "Mostrar cómo un asistente IA 24/7 + seguimiento automático de presupuestos recupera pacientes perdidos y ordena la agenda.",
+      "solution": "Chatbot IA 24/7 + Automatización CRM para seguimiento de presupuestos dentales + Sistema de Reputación Google.",
+      "photoSources": "Investigación web verificada (sin demo gráfica requerida — enfoque IA & software B2B)",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Estuvimos revisando Smile Care Clínica Dental (Clínicas & Salud (Dental), Providencia) y detectamos 3 fugas concretas de leads y tiempo que se resuelven con chatbot ia 24/7. ¿Te puedo compartir el diagnóstico breve o lo vemos en 20 minutos esta semana?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Smile Care Clínica Dental*:\n\n*1. Seguimiento manual de presupuestos de alto ticket:* Ortodoncia e implantes requieren múltiples toques de decisión; sin automatización CRM muchos pacientes evalúan y no vuelven a responder.\n\n*2. Atención reactiva en WhatsApp e Instagram:* Centralizan consultas en una sola línea móvil (+56 9 5216 2200); en horas peak los mensajes quedan en espera y baja la tasa de reserva.\n\n*3. Potencial subaprovechado en Google Maps:* Con automatización post-cita para pedir reseñas a pacientes satisfechos, pueden dominar búsquedas locales de 'ortodoncia Providencia'.\n\n*Solución propuesta White Dog Labs:*\nChatbot IA 24/7 + Automatización CRM para seguimiento de presupuestos dentales + Sistema de Reputación Google.\n\n¿Te parece si lo aterrizamos en una reunión de 20 minutos esta semana y te muestro un flujo funcionando?",
+        "waDay3": "Hola de nuevo, un punto rápido sobre Smile Care Clínica Dental: en Clínicas & Salud (Dental), responder después de 5 minutos o depender de seguimientos manuales hace que los prospectos de alto valor coticen en la competencia. Con chatbot ia 24/7 automatizamos captura, calificación y agenda 24/7. ¿Lo revisamos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no incomodar. Les dejo igual el resumen: en Smile Care Clínica Dental hay una oportunidad directa en seguimiento manual de presupuestos de alto ticket y atención reactiva en whatsapp e instagram. Si más adelante quieren evaluar automatización o software a medida, me encuentran en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de automatización e IA para Smile Care Clínica Dental",
+        "emailBody": "Hola equipo de Smile Care Clínica Dental,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad especializada en Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nRevisamos la operación digital pública de Smile Care Clínica Dental en Providencia y detectamos 3 brechas concretas:\n\n1. Seguimiento manual de presupuestos de alto ticket: Ortodoncia e implantes requieren múltiples toques de decisión; sin automatización CRM muchos pacientes evalúan y no vuelven a responder.\n2. Atención reactiva en WhatsApp e Instagram: Centralizan consultas en una sola línea móvil (+56 9 5216 2200); en horas peak los mensajes quedan en espera y baja la tasa de reserva.\n3. Potencial subaprovechado en Google Maps: Con automatización post-cita para pedir reseñas a pacientes satisfechos, pueden dominar búsquedas locales de 'ortodoncia Providencia'.\n\nCómo lo resolvemos:\nChatbot IA 24/7 + Automatización CRM para seguimiento de presupuestos dentales + Sistema de Reputación Google.\n\nInversión estimada referencial: CLP $790.000 – $1.400.000 + mantención (según alcance e integraciones).\n\n¿Tienen disponibilidad para una reunión ejecutiva de 20 minutos esta semana y revisar el flujo aplicado a su negocio?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Smile Care Clínica Dental (Providencia) y vimos 3 oportunidades en seguimiento manual de presupuestos de alto ticket y captación digital. Trabajamos con IA 24/7 y automatización CRM. ¿Lo conversamos en 20 minutos?"
+      }
+    },
+    {
+      "id": "labs-03",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 95,
+      "name": "SkinMed Clínica Dermatológica & Estética",
+      "category": "Estética & Wellness",
+      "address": "Del Inca 4446, Of. 301 y 305, Las Condes",
+      "comuna": "Las Condes, Región Metropolitana",
+      "decisionMaker": "Dr. Walter Gubelin / Gerencia Comercial SkinMed",
+      "phone": "WhatsApp: +56 9 9509 3495 · Fijo: +56 2 3274 6600",
+      "whatsappDigits": "56995093495",
+      "email": "agenda@skinmed.cl",
+      "website": "https://skinmed.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=SkinMed+Cl%C3%ADnica+Dermatol%C3%B3gica+%26+Est%C3%A9tica+Del+Inca+4446%2C+Of.+301+y+305%2C+Las+Condes+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=SkinMed+Cl%C3%ADnica+Dermatol%C3%B3gica+%26+Est%C3%A9tica+Chile",
+      "googleRating": "Clínica consolidada con dermatología láser y tienda online propia",
+      "ticketLabel": "CLP $1.200.000 – $2.400.000 + mantención",
+      "badge": "Top Estética",
+      "findings": [
+        {
+          "title": "Doble operación: agenda clínica + tienda online",
+          "detail": "Atienden consultas médicas de alto valor y ventas e-commerce; sin asistente IA unificado hay fricción al recomendar productos o cerrar horas."
+        },
+        {
+          "title": "Preguntas repetitivas en láser y estética",
+          "detail": "Pacientes preguntan precios, contraindicaciones y preparación por WhatsApp/IG antes de agendar; automatizar eso libera al equipo comercial."
+        },
+        {
+          "title": "Fidelización y recompra automatizada",
+          "detail": "Procedimientos faciales y dermoestéticos son recurrentes cada 3–6 meses; un flujo CRM dispara recordatorios personalizados sin esfuerzo manual."
+        }
+      ],
+      "weakness": "Alto volumen de consultas repetitivas y potencial de recompra no automatizado entre clínica y tienda.",
+      "salesAngle": "Posicionar White Dog Labs como socio tecnológico para unificar captación, triaje estético con IA y retención de pacientes.",
+      "solution": "Chatbot IA 24/7 omnicanal (WhatsApp + Instagram) + Automatización CRM de recompra + Sistema de Reputación Google.",
+      "photoSources": "Investigación web verificada (sin demo gráfica requerida — enfoque IA & software B2B)",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Estuvimos revisando SkinMed Clínica Dermatológica & Estética (Estética & Wellness, Las Condes) y detectamos 3 fugas concretas de leads y tiempo que se resuelven con chatbot ia 24/7 omnicanal (whatsapp. ¿Te puedo compartir el diagnóstico breve o lo vemos en 20 minutos esta semana?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *SkinMed Clínica Dermatológica & Estética*:\n\n*1. Doble operación: agenda clínica + tienda online:* Atienden consultas médicas de alto valor y ventas e-commerce; sin asistente IA unificado hay fricción al recomendar productos o cerrar horas.\n\n*2. Preguntas repetitivas en láser y estética:* Pacientes preguntan precios, contraindicaciones y preparación por WhatsApp/IG antes de agendar; automatizar eso libera al equipo comercial.\n\n*3. Fidelización y recompra automatizada:* Procedimientos faciales y dermoestéticos son recurrentes cada 3–6 meses; un flujo CRM dispara recordatorios personalizados sin esfuerzo manual.\n\n*Solución propuesta White Dog Labs:*\nChatbot IA 24/7 omnicanal (WhatsApp + Instagram) + Automatización CRM de recompra + Sistema de Reputación Google.\n\n¿Te parece si lo aterrizamos en una reunión de 20 minutos esta semana y te muestro un flujo funcionando?",
+        "waDay3": "Hola de nuevo, un punto rápido sobre SkinMed Clínica Dermatológica & Estética: en Estética & Wellness, responder después de 5 minutos o depender de seguimientos manuales hace que los prospectos de alto valor coticen en la competencia. Con chatbot ia 24/7 omnicanal (whatsapp automatizamos captura, calificación y agenda 24/7. ¿Lo revisamos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no incomodar. Les dejo igual el resumen: en SkinMed Clínica Dermatológica & Estética hay una oportunidad directa en doble operación: agenda clínica + tienda online y preguntas repetitivas en láser y estética. Si más adelante quieren evaluar automatización o software a medida, me encuentran en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de automatización e IA para SkinMed Clínica Dermatológica & Estética",
+        "emailBody": "Hola equipo de SkinMed Clínica Dermatológica & Estética,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad especializada en Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nRevisamos la operación digital pública de SkinMed Clínica Dermatológica & Estética en Las Condes y detectamos 3 brechas concretas:\n\n1. Doble operación: agenda clínica + tienda online: Atienden consultas médicas de alto valor y ventas e-commerce; sin asistente IA unificado hay fricción al recomendar productos o cerrar horas.\n2. Preguntas repetitivas en láser y estética: Pacientes preguntan precios, contraindicaciones y preparación por WhatsApp/IG antes de agendar; automatizar eso libera al equipo comercial.\n3. Fidelización y recompra automatizada: Procedimientos faciales y dermoestéticos son recurrentes cada 3–6 meses; un flujo CRM dispara recordatorios personalizados sin esfuerzo manual.\n\nCómo lo resolvemos:\nChatbot IA 24/7 omnicanal (WhatsApp + Instagram) + Automatización CRM de recompra + Sistema de Reputación Google.\n\nInversión estimada referencial: CLP $1.200.000 – $2.400.000 + mantención (según alcance e integraciones).\n\n¿Tienen disponibilidad para una reunión ejecutiva de 20 minutos esta semana y revisar el flujo aplicado a su negocio?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos SkinMed Clínica Dermatológica & Estética (Las Condes) y vimos 3 oportunidades en doble operación: agenda clínica + tienda online y captación digital. Trabajamos con IA 24/7 y automatización CRM. ¿Lo conversamos en 20 minutos?"
+      }
+    },
+    {
+      "id": "labs-04",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 92,
+      "name": "Dermatología Estoril",
+      "category": "Estética & Wellness",
+      "address": "Lo Fontecilla 101, Of. 708/716, Torre A, Las Condes",
+      "comuna": "Las Condes, Región Metropolitana",
+      "decisionMaker": "Dirección Médica / Gerencia Operaciones",
+      "phone": "WhatsApp: +56 9 7409 7995 · Fijo: +56 2 2666 5977",
+      "whatsappDigits": "56974097995",
+      "email": "contacto@dermatologiaestoril.cl",
+      "website": "https://dermatologiaestoril.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Dermatolog%C3%ADa+Estoril+Lo+Fontecilla+101%2C+Of.+708%2F716%2C+Torre+A%2C+Las+Condes+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Dermatolog%C3%ADa+Estoril+Chile",
+      "googleRating": "4,9★ (+2.000 pacientes referenciados en plataformas del rubro)",
+      "ticketLabel": "CLP $1.100.000 – $2.200.000 + mantención",
+      "badge": "Alta reputación",
+      "findings": [
+        {
+          "title": "Escala de atención con cuello de botella en WhatsApp",
+          "detail": "Con más de 2.000 pacientes y alta demanda en Las Condes, responder uno a uno por WhatsApp frena el agendamiento de evaluaciones rápidas."
+        },
+        {
+          "title": "No aprovechan la automatización de no-shows",
+          "detail": "Recordatorios inteligentes con confirmación y reprogramación en 1 clic reducen drásticamente horas vacías en box de láser y dermatología."
+        },
+        {
+          "title": "Seguimiento post-tratamiento sistematizable",
+          "detail": "Conectar la ficha comercial a un CRM automatizado permite hacer check-in post-procedimiento, blindar su reputación y vender mantenciones."
+        }
+      ],
+      "weakness": "Gran reputación clínica pero oportunidades claras de automatizar confirmación, agendamiento y recompra.",
+      "salesAngle": "Acompañar su reputación 4,9★ con un ecosistema IA que proteja la agenda y aumente la tasa de segunda visita.",
+      "solution": "Chatbot IA 24/7 con confirmación y anti no-show + Automatización CRM de pacientes recurrentes + Panel de reputación.",
+      "photoSources": "Investigación web verificada (sin demo gráfica requerida — enfoque IA & software B2B)",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Estuvimos revisando Dermatología Estoril (Estética & Wellness, Las Condes) y detectamos 3 fugas concretas de leads y tiempo que se resuelven con chatbot ia 24/7 con confirmación y anti no-show. ¿Te puedo compartir el diagnóstico breve o lo vemos en 20 minutos esta semana?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Dermatología Estoril*:\n\n*1. Escala de atención con cuello de botella en WhatsApp:* Con más de 2.000 pacientes y alta demanda en Las Condes, responder uno a uno por WhatsApp frena el agendamiento de evaluaciones rápidas.\n\n*2. No aprovechan la automatización de no-shows:* Recordatorios inteligentes con confirmación y reprogramación en 1 clic reducen drásticamente horas vacías en box de láser y dermatología.\n\n*3. Seguimiento post-tratamiento sistematizable:* Conectar la ficha comercial a un CRM automatizado permite hacer check-in post-procedimiento, blindar su reputación y vender mantenciones.\n\n*Solución propuesta White Dog Labs:*\nChatbot IA 24/7 con confirmación y anti no-show + Automatización CRM de pacientes recurrentes + Panel de reputación.\n\n¿Te parece si lo aterrizamos en una reunión de 20 minutos esta semana y te muestro un flujo funcionando?",
+        "waDay3": "Hola de nuevo, un punto rápido sobre Dermatología Estoril: en Estética & Wellness, responder después de 5 minutos o depender de seguimientos manuales hace que los prospectos de alto valor coticen en la competencia. Con chatbot ia 24/7 con confirmación y anti no-show automatizamos captura, calificación y agenda 24/7. ¿Lo revisamos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no incomodar. Les dejo igual el resumen: en Dermatología Estoril hay una oportunidad directa en escala de atención con cuello de botella en whatsapp y no aprovechan la automatización de no-shows. Si más adelante quieren evaluar automatización o software a medida, me encuentran en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de automatización e IA para Dermatología Estoril",
+        "emailBody": "Hola equipo de Dermatología Estoril,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad especializada en Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nRevisamos la operación digital pública de Dermatología Estoril en Las Condes y detectamos 3 brechas concretas:\n\n1. Escala de atención con cuello de botella en WhatsApp: Con más de 2.000 pacientes y alta demanda en Las Condes, responder uno a uno por WhatsApp frena el agendamiento de evaluaciones rápidas.\n2. No aprovechan la automatización de no-shows: Recordatorios inteligentes con confirmación y reprogramación en 1 clic reducen drásticamente horas vacías en box de láser y dermatología.\n3. Seguimiento post-tratamiento sistematizable: Conectar la ficha comercial a un CRM automatizado permite hacer check-in post-procedimiento, blindar su reputación y vender mantenciones.\n\nCómo lo resolvemos:\nChatbot IA 24/7 con confirmación y anti no-show + Automatización CRM de pacientes recurrentes + Panel de reputación.\n\nInversión estimada referencial: CLP $1.100.000 – $2.200.000 + mantención (según alcance e integraciones).\n\n¿Tienen disponibilidad para una reunión ejecutiva de 20 minutos esta semana y revisar el flujo aplicado a su negocio?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Dermatología Estoril (Las Condes) y vimos 3 oportunidades en escala de atención con cuello de botella en whatsapp y captación digital. Trabajamos con IA 24/7 y automatización CRM. ¿Lo conversamos en 20 minutos?"
+      }
+    },
+    {
+      "id": "labs-05",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 89,
+      "name": "Altura Gestión Inmobiliaria",
+      "category": "Inmobiliarias / Constructoras",
+      "address": "Alonso de Córdova 4355, Of. 702, Vitacura (proyectos en Providencia)",
+      "comuna": "Vitacura / Providencia, Región Metropolitana",
+      "decisionMaker": "Gerencia Comercial / Marketing Altura",
+      "phone": "Contacto vía formulario web (sin WhatsApp público visible)",
+      "whatsappDigits": "",
+      "email": "contacto@ialtura.cl",
+      "website": "https://www.ialtura.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Altura+Gesti%C3%B3n+Inmobiliaria+Alonso+de+C%C3%B3rdova+4355%2C+Of.+702%2C+Vitacura+%28proyectos+en+Providencia%29+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Altura+Gesti%C3%B3n+Inmobiliaria+Chile",
+      "googleRating": "Desarrolladora con proyectos activos en Santiago, Temuco, Valdivia y Osorno",
+      "ticketLabel": "CLP $1.800.000 – $3.500.000 + mantención",
+      "badge": "Multi-proyecto",
+      "findings": [
+        {
+          "title": "Sin WhatsApp inmediato en primera pantalla",
+          "detail": "Derivan la cotización a formularios web antes de abrir conversación por WhatsApp; en inmobiliaria cada minuto extra enfría al comprador."
+        },
+        {
+          "title": "Calificación manual por proyecto y ciudad",
+          "detail": "Manejan proyectos simultáneos en Santiago y sur de Chile; un asistente IA califica comuna, presupuesto, pie y crédito antes de derivar al ejecutivo."
+        },
+        {
+          "title": "Nutrición CRM de leads de ciclo largo",
+          "detail": "El comprador de departamento decide en 60–180 días; sin secuencias automáticas en CRM se pierden oportunidades frente a otras inmobiliarias."
+        }
+      ],
+      "weakness": "Fricción en el primer contacto (solo formulario) y alta carga de precalificación multi-proyecto.",
+      "salesAngle": "Aumentar la velocidad de respuesta a menos de 1 minuto con IA calificadora por proyecto conectada directo al CRM comercial.",
+      "solution": "Chatbot IA 24/7 calificador inmobiliario + Automatización CRM por proyecto + Landings rápidas a medida.",
+      "photoSources": "Investigación web verificada (sin demo gráfica requerida — enfoque IA & software B2B)",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Estuvimos revisando Altura Gestión Inmobiliaria (Inmobiliarias / Constructoras, Vitacura / Providencia) y detectamos 3 fugas concretas de leads y tiempo que se resuelven con chatbot ia 24/7 calificador inmobiliario. ¿Te puedo compartir el diagnóstico breve o lo vemos en 20 minutos esta semana?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Altura Gestión Inmobiliaria*:\n\n*1. Sin WhatsApp inmediato en primera pantalla:* Derivan la cotización a formularios web antes de abrir conversación por WhatsApp; en inmobiliaria cada minuto extra enfría al comprador.\n\n*2. Calificación manual por proyecto y ciudad:* Manejan proyectos simultáneos en Santiago y sur de Chile; un asistente IA califica comuna, presupuesto, pie y crédito antes de derivar al ejecutivo.\n\n*3. Nutrición CRM de leads de ciclo largo:* El comprador de departamento decide en 60–180 días; sin secuencias automáticas en CRM se pierden oportunidades frente a otras inmobiliarias.\n\n*Solución propuesta White Dog Labs:*\nChatbot IA 24/7 calificador inmobiliario + Automatización CRM por proyecto + Landings rápidas a medida.\n\n¿Te parece si lo aterrizamos en una reunión de 20 minutos esta semana y te muestro un flujo funcionando?",
+        "waDay3": "Hola de nuevo, un punto rápido sobre Altura Gestión Inmobiliaria: en Inmobiliarias / Constructoras, responder después de 5 minutos o depender de seguimientos manuales hace que los prospectos de alto valor coticen en la competencia. Con chatbot ia 24/7 calificador inmobiliario automatizamos captura, calificación y agenda 24/7. ¿Lo revisamos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no incomodar. Les dejo igual el resumen: en Altura Gestión Inmobiliaria hay una oportunidad directa en sin whatsapp inmediato en primera pantalla y calificación manual por proyecto y ciudad. Si más adelante quieren evaluar automatización o software a medida, me encuentran en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de automatización e IA para Altura Gestión Inmobiliaria",
+        "emailBody": "Hola equipo de Altura Gestión Inmobiliaria,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad especializada en Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nRevisamos la operación digital pública de Altura Gestión Inmobiliaria en Vitacura / Providencia y detectamos 3 brechas concretas:\n\n1. Sin WhatsApp inmediato en primera pantalla: Derivan la cotización a formularios web antes de abrir conversación por WhatsApp; en inmobiliaria cada minuto extra enfría al comprador.\n2. Calificación manual por proyecto y ciudad: Manejan proyectos simultáneos en Santiago y sur de Chile; un asistente IA califica comuna, presupuesto, pie y crédito antes de derivar al ejecutivo.\n3. Nutrición CRM de leads de ciclo largo: El comprador de departamento decide en 60–180 días; sin secuencias automáticas en CRM se pierden oportunidades frente a otras inmobiliarias.\n\nCómo lo resolvemos:\nChatbot IA 24/7 calificador inmobiliario + Automatización CRM por proyecto + Landings rápidas a medida.\n\nInversión estimada referencial: CLP $1.800.000 – $3.500.000 + mantención (según alcance e integraciones).\n\n¿Tienen disponibilidad para una reunión ejecutiva de 20 minutos esta semana y revisar el flujo aplicado a su negocio?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Altura Gestión Inmobiliaria (Vitacura / Providencia) y vimos 3 oportunidades en sin whatsapp inmediato en primera pantalla y captación digital. Trabajamos con IA 24/7 y automatización CRM. ¿Lo conversamos en 20 minutos?"
+      }
+    },
+    {
+      "id": "labs-06",
+      "unit": "labs",
+      "priority": "Media",
+      "score": 82,
+      "name": "BSC Constructora e Inmobiliaria",
+      "category": "Inmobiliarias / Constructoras",
+      "address": "Av. Providencia 1208, Of. 1403, Providencia",
+      "comuna": "Providencia, Región Metropolitana",
+      "decisionMaker": "Gerencia General / Desarrollo de Negocios",
+      "phone": "Fijo: +56 2 2236 2283",
+      "whatsappDigits": "",
+      "email": "contacto@grupobsc.cl",
+      "website": "https://grupobsc.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=BSC+Constructora+e+Inmobiliaria+Av.+Providencia+1208%2C+Of.+1403%2C+Providencia+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=BSC+Constructora+e+Inmobiliaria+Chile",
+      "googleRating": "Constructora e inmobiliaria con +20 años de trayectoria",
+      "ticketLabel": "CLP $1.500.000 – $2.800.000",
+      "badge": "Constructora B2B",
+      "findings": [
+        {
+          "title": "Sitio corporativo sin embudo digital de licitaciones",
+          "detail": "No se observa un canal guiado para filtrar solicitudes de obras privadas, habilitaciones comerciales y proyectos residenciales."
+        },
+        {
+          "title": "Falta de canal WhatsApp comercial B2B",
+          "detail": "Solo exponen teléfono fijo y correo; mandantes y brokers valoran contacto ágil y trazabilidad inmediata."
+        },
+        {
+          "title": "Oportunidad de portal/CRM de cotizaciones",
+          "detail": "Centralizar requerimientos técnicos y estado de propuestas en un pipeline digital evita correos perdidos y acelera cierres."
+        }
+      ],
+      "weakness": "Presencia digital tradicional sin automatización ni filtro de oportunidades B2B.",
+      "salesAngle": "Modernizar la captación de mandantes y automatizar la gestión de cotizaciones con web corporativa y CRM a medida.",
+      "solution": "Web/Software a medida para captación de obras + Automatización CRM de licitaciones y cotizaciones.",
+      "photoSources": "Investigación web verificada (sin demo gráfica requerida — enfoque IA & software B2B)",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Estuvimos revisando BSC Constructora e Inmobiliaria (Inmobiliarias / Constructoras, Providencia) y detectamos 3 fugas concretas de leads y tiempo que se resuelven con web/software a medida para captación de obras. ¿Te puedo compartir el diagnóstico breve o lo vemos en 20 minutos esta semana?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *BSC Constructora e Inmobiliaria*:\n\n*1. Sitio corporativo sin embudo digital de licitaciones:* No se observa un canal guiado para filtrar solicitudes de obras privadas, habilitaciones comerciales y proyectos residenciales.\n\n*2. Falta de canal WhatsApp comercial B2B:* Solo exponen teléfono fijo y correo; mandantes y brokers valoran contacto ágil y trazabilidad inmediata.\n\n*3. Oportunidad de portal/CRM de cotizaciones:* Centralizar requerimientos técnicos y estado de propuestas en un pipeline digital evita correos perdidos y acelera cierres.\n\n*Solución propuesta White Dog Labs:*\nWeb/Software a medida para captación de obras + Automatización CRM de licitaciones y cotizaciones.\n\n¿Te parece si lo aterrizamos en una reunión de 20 minutos esta semana y te muestro un flujo funcionando?",
+        "waDay3": "Hola de nuevo, un punto rápido sobre BSC Constructora e Inmobiliaria: en Inmobiliarias / Constructoras, responder después de 5 minutos o depender de seguimientos manuales hace que los prospectos de alto valor coticen en la competencia. Con web/software a medida para captación de obras automatizamos captura, calificación y agenda 24/7. ¿Lo revisamos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no incomodar. Les dejo igual el resumen: en BSC Constructora e Inmobiliaria hay una oportunidad directa en sitio corporativo sin embudo digital de licitaciones y falta de canal whatsapp comercial b2b. Si más adelante quieren evaluar automatización o software a medida, me encuentran en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de automatización e IA para BSC Constructora e Inmobiliaria",
+        "emailBody": "Hola equipo de BSC Constructora e Inmobiliaria,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad especializada en Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nRevisamos la operación digital pública de BSC Constructora e Inmobiliaria en Providencia y detectamos 3 brechas concretas:\n\n1. Sitio corporativo sin embudo digital de licitaciones: No se observa un canal guiado para filtrar solicitudes de obras privadas, habilitaciones comerciales y proyectos residenciales.\n2. Falta de canal WhatsApp comercial B2B: Solo exponen teléfono fijo y correo; mandantes y brokers valoran contacto ágil y trazabilidad inmediata.\n3. Oportunidad de portal/CRM de cotizaciones: Centralizar requerimientos técnicos y estado de propuestas en un pipeline digital evita correos perdidos y acelera cierres.\n\nCómo lo resolvemos:\nWeb/Software a medida para captación de obras + Automatización CRM de licitaciones y cotizaciones.\n\nInversión estimada referencial: CLP $1.500.000 – $2.800.000 (según alcance e integraciones).\n\n¿Tienen disponibilidad para una reunión ejecutiva de 20 minutos esta semana y revisar el flujo aplicado a su negocio?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos BSC Constructora e Inmobiliaria (Providencia) y vimos 3 oportunidades en sitio corporativo sin embudo digital de licitaciones y captación digital. Trabajamos con IA 24/7 y automatización CRM. ¿Lo conversamos en 20 minutos?"
+      }
+    },
+    {
+      "id": "labs-07",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 90,
+      "name": "Automotriz Las Condes",
+      "category": "Automotriz",
+      "address": "Av. Vitacura 5373, Vitacura",
+      "comuna": "Vitacura, Región Metropolitana",
+      "decisionMaker": "Gerencia de Ventas / Socio Director",
+      "phone": "WhatsApp: +56 9 7648 6897 · Fijo: +56 2 2229 1919",
+      "whatsappDigits": "56976486897",
+      "email": "ventas@automotrizlascondes.cl",
+      "website": "https://automotrizlascondes.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Automotriz+Las+Condes+Av.+Vitacura+5373%2C+Vitacura+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Automotriz+Las+Condes+Chile",
+      "googleRating": "Automotora de seminuevos gama media-alta en eje Av. Vitacura",
+      "ticketLabel": "CLP $950.000 – $1.800.000 + mantención",
+      "badge": "Seminuevos",
+      "findings": [
+        {
+          "title": "Consultas de stock y financiamiento 24/7",
+          "detail": "Compradores revisan autos de noche y fines de semana; si no reciben respuesta inmediata sobre disponibilidad, pie y retoma, saltan al siguiente portal."
+        },
+        {
+          "title": "Seguimiento comercial disperso en WhatsApp",
+          "detail": "Sin integración a CRM automatizado, leads que pidieron crédito o tasación se enfrían cuando los vendedores están en sala."
+        },
+        {
+          "title": "Reputación Google clave para confianza",
+          "detail": "En seminuevos la confianza define la visita; automatizar solicitudes de reseña tras cada entrega multiplica cierres orgánicos."
+        }
+      ],
+      "weakness": "Dependencia de velocidad manual para responder disponibilidad, crédito y consignaciones.",
+      "salesAngle": "Conectar stock y financiamiento a un asistente IA en WhatsApp que agende pruebas de manejo y alimente el CRM.",
+      "solution": "Chatbot IA 24/7 de inventario y financiamiento + Automatización CRM de seguimientos + Sistema de Reputación Google.",
+      "photoSources": "Investigación web verificada (sin demo gráfica requerida — enfoque IA & software B2B)",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Estuvimos revisando Automotriz Las Condes (Automotriz, Vitacura) y detectamos 3 fugas concretas de leads y tiempo que se resuelven con chatbot ia 24/7 de inventario y financiamiento. ¿Te puedo compartir el diagnóstico breve o lo vemos en 20 minutos esta semana?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Automotriz Las Condes*:\n\n*1. Consultas de stock y financiamiento 24/7:* Compradores revisan autos de noche y fines de semana; si no reciben respuesta inmediata sobre disponibilidad, pie y retoma, saltan al siguiente portal.\n\n*2. Seguimiento comercial disperso en WhatsApp:* Sin integración a CRM automatizado, leads que pidieron crédito o tasación se enfrían cuando los vendedores están en sala.\n\n*3. Reputación Google clave para confianza:* En seminuevos la confianza define la visita; automatizar solicitudes de reseña tras cada entrega multiplica cierres orgánicos.\n\n*Solución propuesta White Dog Labs:*\nChatbot IA 24/7 de inventario y financiamiento + Automatización CRM de seguimientos + Sistema de Reputación Google.\n\n¿Te parece si lo aterrizamos en una reunión de 20 minutos esta semana y te muestro un flujo funcionando?",
+        "waDay3": "Hola de nuevo, un punto rápido sobre Automotriz Las Condes: en Automotriz, responder después de 5 minutos o depender de seguimientos manuales hace que los prospectos de alto valor coticen en la competencia. Con chatbot ia 24/7 de inventario y financiamiento automatizamos captura, calificación y agenda 24/7. ¿Lo revisamos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no incomodar. Les dejo igual el resumen: en Automotriz Las Condes hay una oportunidad directa en consultas de stock y financiamiento 24/7 y seguimiento comercial disperso en whatsapp. Si más adelante quieren evaluar automatización o software a medida, me encuentran en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de automatización e IA para Automotriz Las Condes",
+        "emailBody": "Hola equipo de Automotriz Las Condes,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad especializada en Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nRevisamos la operación digital pública de Automotriz Las Condes en Vitacura y detectamos 3 brechas concretas:\n\n1. Consultas de stock y financiamiento 24/7: Compradores revisan autos de noche y fines de semana; si no reciben respuesta inmediata sobre disponibilidad, pie y retoma, saltan al siguiente portal.\n2. Seguimiento comercial disperso en WhatsApp: Sin integración a CRM automatizado, leads que pidieron crédito o tasación se enfrían cuando los vendedores están en sala.\n3. Reputación Google clave para confianza: En seminuevos la confianza define la visita; automatizar solicitudes de reseña tras cada entrega multiplica cierres orgánicos.\n\nCómo lo resolvemos:\nChatbot IA 24/7 de inventario y financiamiento + Automatización CRM de seguimientos + Sistema de Reputación Google.\n\nInversión estimada referencial: CLP $950.000 – $1.800.000 + mantención (según alcance e integraciones).\n\n¿Tienen disponibilidad para una reunión ejecutiva de 20 minutos esta semana y revisar el flujo aplicado a su negocio?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Automotriz Las Condes (Vitacura) y vimos 3 oportunidades en consultas de stock y financiamiento 24/7 y captación digital. Trabajamos con IA 24/7 y automatización CRM. ¿Lo conversamos en 20 minutos?"
+      }
+    },
+    {
+      "id": "labs-08",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 94,
+      "name": "Klassik Car Plus (Vitacura)",
+      "category": "Automotriz",
+      "address": "Av. Vitacura 9160, Vitacura",
+      "comuna": "Vitacura, Región Metropolitana",
+      "decisionMaker": "Gerencia Comercial / Postventa Klassik Car",
+      "phone": "WhatsApp: +56 9 9654 6264 · +56 9 7649 1454",
+      "whatsappDigits": "56996546264",
+      "email": "contacto@klassikcar.cl",
+      "website": "https://klassikcar.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Klassik+Car+Plus+%28Vitacura%29+Av.+Vitacura+9160%2C+Vitacura+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Klassik+Car+Plus+%28Vitacura%29+Chile",
+      "googleRating": "4,6★ – 4,7★ en plataformas automotrices (Audi / Volkswagen)",
+      "ticketLabel": "CLP $1.500.000 – $3.000.000 + mantención",
+      "badge": "Alta gama",
+      "findings": [
+        {
+          "title": "Brecha de comunicación en postventa y taller",
+          "detail": "Las reseñas mixtas aisladas en concesionarios suelen concentrarse en tiempos de espera y seguimiento de entregas; automatizar avisos mejora la experiencia."
+        },
+        {
+          "title": "Atención paralela en múltiples líneas WhatsApp",
+          "detail": "Operan distintos números de venta y sucursales; un hub IA centralizado asegura respuesta uniforme, calificación y registro en CRM."
+        },
+        {
+          "title": "Reactivación de clientes de taller y renovación",
+          "detail": "Recordatorios automáticos de mantención por kilometraje/fecha y campañas de renovación convierten clientes existentes sin costo de adquisición."
+        }
+      ],
+      "weakness": "Oportunidad de estandarizar atención comercial y seguimiento de postventa a nivel de marca alemana.",
+      "salesAngle": "Automatizar seguimiento de taller, avisos proactivos y calificación de seminuevos para elevar conversión y NPS.",
+      "solution": "Chatbot IA 24/7 ventas & postventa + Automatización CRM de renovaciones + Sistema de Reputación Google.",
+      "photoSources": "Investigación web verificada (sin demo gráfica requerida — enfoque IA & software B2B)",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Estuvimos revisando Klassik Car Plus (Vitacura) (Automotriz, Vitacura) y detectamos 3 fugas concretas de leads y tiempo que se resuelven con chatbot ia 24/7 ventas & postventa. ¿Te puedo compartir el diagnóstico breve o lo vemos en 20 minutos esta semana?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Klassik Car Plus (Vitacura)*:\n\n*1. Brecha de comunicación en postventa y taller:* Las reseñas mixtas aisladas en concesionarios suelen concentrarse en tiempos de espera y seguimiento de entregas; automatizar avisos mejora la experiencia.\n\n*2. Atención paralela en múltiples líneas WhatsApp:* Operan distintos números de venta y sucursales; un hub IA centralizado asegura respuesta uniforme, calificación y registro en CRM.\n\n*3. Reactivación de clientes de taller y renovación:* Recordatorios automáticos de mantención por kilometraje/fecha y campañas de renovación convierten clientes existentes sin costo de adquisición.\n\n*Solución propuesta White Dog Labs:*\nChatbot IA 24/7 ventas & postventa + Automatización CRM de renovaciones + Sistema de Reputación Google.\n\n¿Te parece si lo aterrizamos en una reunión de 20 minutos esta semana y te muestro un flujo funcionando?",
+        "waDay3": "Hola de nuevo, un punto rápido sobre Klassik Car Plus (Vitacura): en Automotriz, responder después de 5 minutos o depender de seguimientos manuales hace que los prospectos de alto valor coticen en la competencia. Con chatbot ia 24/7 ventas & postventa automatizamos captura, calificación y agenda 24/7. ¿Lo revisamos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no incomodar. Les dejo igual el resumen: en Klassik Car Plus (Vitacura) hay una oportunidad directa en brecha de comunicación en postventa y taller y atención paralela en múltiples líneas whatsapp. Si más adelante quieren evaluar automatización o software a medida, me encuentran en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de automatización e IA para Klassik Car Plus (Vitacura)",
+        "emailBody": "Hola equipo de Klassik Car Plus (Vitacura),\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad especializada en Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nRevisamos la operación digital pública de Klassik Car Plus (Vitacura) en Vitacura y detectamos 3 brechas concretas:\n\n1. Brecha de comunicación en postventa y taller: Las reseñas mixtas aisladas en concesionarios suelen concentrarse en tiempos de espera y seguimiento de entregas; automatizar avisos mejora la experiencia.\n2. Atención paralela en múltiples líneas WhatsApp: Operan distintos números de venta y sucursales; un hub IA centralizado asegura respuesta uniforme, calificación y registro en CRM.\n3. Reactivación de clientes de taller y renovación: Recordatorios automáticos de mantención por kilometraje/fecha y campañas de renovación convierten clientes existentes sin costo de adquisición.\n\nCómo lo resolvemos:\nChatbot IA 24/7 ventas & postventa + Automatización CRM de renovaciones + Sistema de Reputación Google.\n\nInversión estimada referencial: CLP $1.500.000 – $3.000.000 + mantención (según alcance e integraciones).\n\n¿Tienen disponibilidad para una reunión ejecutiva de 20 minutos esta semana y revisar el flujo aplicado a su negocio?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Klassik Car Plus (Vitacura) (Vitacura) y vimos 3 oportunidades en brecha de comunicación en postventa y taller y captación digital. Trabajamos con IA 24/7 y automatización CRM. ¿Lo conversamos en 20 minutos?"
+      }
+    },
+    {
+      "id": "labs-09",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 88,
+      "name": "SILO Logística",
+      "category": "Logística / Industria",
+      "address": "Av. Kennedy 5735, Of. 507, Las Condes",
+      "comuna": "Las Condes, Región Metropolitana",
+      "decisionMaker": "Gerencia Comercial / Operaciones",
+      "phone": "WhatsApp: +56 9 4294 8926 · Fijo: +56 2 2432 1926",
+      "whatsappDigits": "56942948926",
+      "email": "contacto@silo-logistica.cl",
+      "website": "https://silo-logistica.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=SILO+Log%C3%ADstica+Av.+Kennedy+5735%2C+Of.+507%2C+Las+Condes+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=SILO+Log%C3%ADstica+Chile",
+      "googleRating": "Operador logístico industrial con +15 años en comex y almacenaje",
+      "ticketLabel": "CLP $1.400.000 – $3.200.000",
+      "badge": "B2B Industrial",
+      "findings": [
+        {
+          "title": "Cotización industrial lenta y por correo",
+          "detail": "Empresas que buscan bodegaje, transporte de puerto o comex esperan respuestas rápidas con alcance técnico y tarifas referenciales."
+        },
+        {
+          "title": "Falta de portal de pre-calificación de carga",
+          "detail": "Capturar volumen, origen/destino, tipo de carga y frecuencia desde un flujo guiado ahorra horas de ida y vuelta por email."
+        },
+        {
+          "title": "Seguimiento de cuentas B2B sin CRM visible",
+          "detail": "En contratos recurrentes de logística, perder el seguimiento de una cotización cuesta millones en facturación anual."
+        }
+      ],
+      "weakness": "Proceso de cotización B2B tradicional que alarga el ciclo comercial y sobrecarga al equipo.",
+      "salesAngle": "Construir un cotizador/asistente IA B2B conectado a CRM que filtre cuentas de alto volumen y acelere cierres.",
+      "solution": "Web/Software a medida (cotizador B2B de carga y almacenaje) + Automatización CRM comercial + Asistente IA 24/7.",
+      "photoSources": "Investigación web verificada (sin demo gráfica requerida — enfoque IA & software B2B)",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Estuvimos revisando SILO Logística (Logística / Industria, Las Condes) y detectamos 3 fugas concretas de leads y tiempo que se resuelven con web/software a medida (cotizador b2b de carga y almacenaje). ¿Te puedo compartir el diagnóstico breve o lo vemos en 20 minutos esta semana?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *SILO Logística*:\n\n*1. Cotización industrial lenta y por correo:* Empresas que buscan bodegaje, transporte de puerto o comex esperan respuestas rápidas con alcance técnico y tarifas referenciales.\n\n*2. Falta de portal de pre-calificación de carga:* Capturar volumen, origen/destino, tipo de carga y frecuencia desde un flujo guiado ahorra horas de ida y vuelta por email.\n\n*3. Seguimiento de cuentas B2B sin CRM visible:* En contratos recurrentes de logística, perder el seguimiento de una cotización cuesta millones en facturación anual.\n\n*Solución propuesta White Dog Labs:*\nWeb/Software a medida (cotizador B2B de carga y almacenaje) + Automatización CRM comercial + Asistente IA 24/7.\n\n¿Te parece si lo aterrizamos en una reunión de 20 minutos esta semana y te muestro un flujo funcionando?",
+        "waDay3": "Hola de nuevo, un punto rápido sobre SILO Logística: en Logística / Industria, responder después de 5 minutos o depender de seguimientos manuales hace que los prospectos de alto valor coticen en la competencia. Con web/software a medida (cotizador b2b de carga y almacenaje) automatizamos captura, calificación y agenda 24/7. ¿Lo revisamos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no incomodar. Les dejo igual el resumen: en SILO Logística hay una oportunidad directa en cotización industrial lenta y por correo y falta de portal de pre-calificación de carga. Si más adelante quieren evaluar automatización o software a medida, me encuentran en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de automatización e IA para SILO Logística",
+        "emailBody": "Hola equipo de SILO Logística,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad especializada en Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nRevisamos la operación digital pública de SILO Logística en Las Condes y detectamos 3 brechas concretas:\n\n1. Cotización industrial lenta y por correo: Empresas que buscan bodegaje, transporte de puerto o comex esperan respuestas rápidas con alcance técnico y tarifas referenciales.\n2. Falta de portal de pre-calificación de carga: Capturar volumen, origen/destino, tipo de carga y frecuencia desde un flujo guiado ahorra horas de ida y vuelta por email.\n3. Seguimiento de cuentas B2B sin CRM visible: En contratos recurrentes de logística, perder el seguimiento de una cotización cuesta millones en facturación anual.\n\nCómo lo resolvemos:\nWeb/Software a medida (cotizador B2B de carga y almacenaje) + Automatización CRM comercial + Asistente IA 24/7.\n\nInversión estimada referencial: CLP $1.400.000 – $3.200.000 (según alcance e integraciones).\n\n¿Tienen disponibilidad para una reunión ejecutiva de 20 minutos esta semana y revisar el flujo aplicado a su negocio?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos SILO Logística (Las Condes) y vimos 3 oportunidades en cotización industrial lenta y por correo y captación digital. Trabajamos con IA 24/7 y automatización CRM. ¿Lo conversamos en 20 minutos?"
+      }
+    },
+    {
+      "id": "labs-10",
+      "unit": "labs",
+      "priority": "Media",
+      "score": 84,
+      "name": "AND Legal",
+      "category": "Servicios B2B",
+      "address": "Rosario Norte 615, Of. 2102, Las Condes",
+      "comuna": "Las Condes, Región Metropolitana",
+      "decisionMaker": "Socios / Dirección de Desarrollo de Negocios",
+      "phone": "Fijo: +56 2 2245 7054",
+      "whatsappDigits": "",
+      "email": "contacto@andlegal.cl",
+      "website": "https://andlegal.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=AND+Legal+Rosario+Norte+615%2C+Of.+2102%2C+Las+Condes+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=AND+Legal+Chile",
+      "googleRating": "Estudio jurídico corporativo en eje Rosario Norte / El Golf",
+      "ticketLabel": "CLP $1.200.000 – $2.600.000",
+      "badge": "Corporativo",
+      "findings": [
+        {
+          "title": "Captura digital limitada a correo y teléfono fijo",
+          "detail": "En asesoría corporativa, inversionistas y gerentes extranjeros o locales valoran un canal ágil de intake inicial que derive al socio correcto."
+        },
+        {
+          "title": "Triaje manual por área de práctica",
+          "detail": "Cubren corporativo, financiero, inmobiliario, laboral, litigios, PI y compliance; automatizar la clasificación acelera el tiempo de primera respuesta."
+        },
+        {
+          "title": "Flujo de seguimiento a propuestas de honorarios",
+          "detail": "Un pipeline CRM con recordatorios discretos mejora la conversión de reuniones diagnósticas en igualas y proyectos cerrados."
+        }
+      ],
+      "weakness": "Sin intake digital inteligente ni automatización de seguimiento comercial por área de práctica.",
+      "salesAngle": "Elevar la experiencia de primer contacto corporativo con intake automatizado, agenda ejecutiva y CRM a medida.",
+      "solution": "Web/Software a medida (intake por área de práctica) + Automatización CRM comercial + Chatbot IA corporativo.",
+      "photoSources": "Investigación web verificada (sin demo gráfica requerida — enfoque IA & software B2B)",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Estuvimos revisando AND Legal (Servicios B2B, Las Condes) y detectamos 3 fugas concretas de leads y tiempo que se resuelven con web/software a medida (intake por área de práctica). ¿Te puedo compartir el diagnóstico breve o lo vemos en 20 minutos esta semana?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *AND Legal*:\n\n*1. Captura digital limitada a correo y teléfono fijo:* En asesoría corporativa, inversionistas y gerentes extranjeros o locales valoran un canal ágil de intake inicial que derive al socio correcto.\n\n*2. Triaje manual por área de práctica:* Cubren corporativo, financiero, inmobiliario, laboral, litigios, PI y compliance; automatizar la clasificación acelera el tiempo de primera respuesta.\n\n*3. Flujo de seguimiento a propuestas de honorarios:* Un pipeline CRM con recordatorios discretos mejora la conversión de reuniones diagnósticas en igualas y proyectos cerrados.\n\n*Solución propuesta White Dog Labs:*\nWeb/Software a medida (intake por área de práctica) + Automatización CRM comercial + Chatbot IA corporativo.\n\n¿Te parece si lo aterrizamos en una reunión de 20 minutos esta semana y te muestro un flujo funcionando?",
+        "waDay3": "Hola de nuevo, un punto rápido sobre AND Legal: en Servicios B2B, responder después de 5 minutos o depender de seguimientos manuales hace que los prospectos de alto valor coticen en la competencia. Con web/software a medida (intake por área de práctica) automatizamos captura, calificación y agenda 24/7. ¿Lo revisamos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no incomodar. Les dejo igual el resumen: en AND Legal hay una oportunidad directa en captura digital limitada a correo y teléfono fijo y triaje manual por área de práctica. Si más adelante quieren evaluar automatización o software a medida, me encuentran en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de automatización e IA para AND Legal",
+        "emailBody": "Hola equipo de AND Legal,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad especializada en Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nRevisamos la operación digital pública de AND Legal en Las Condes y detectamos 3 brechas concretas:\n\n1. Captura digital limitada a correo y teléfono fijo: En asesoría corporativa, inversionistas y gerentes extranjeros o locales valoran un canal ágil de intake inicial que derive al socio correcto.\n2. Triaje manual por área de práctica: Cubren corporativo, financiero, inmobiliario, laboral, litigios, PI y compliance; automatizar la clasificación acelera el tiempo de primera respuesta.\n3. Flujo de seguimiento a propuestas de honorarios: Un pipeline CRM con recordatorios discretos mejora la conversión de reuniones diagnósticas en igualas y proyectos cerrados.\n\nCómo lo resolvemos:\nWeb/Software a medida (intake por área de práctica) + Automatización CRM comercial + Chatbot IA corporativo.\n\nInversión estimada referencial: CLP $1.200.000 – $2.600.000 (según alcance e integraciones).\n\n¿Tienen disponibilidad para una reunión ejecutiva de 20 minutos esta semana y revisar el flujo aplicado a su negocio?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos AND Legal (Las Condes) y vimos 3 oportunidades en captura digital limitada a correo y teléfono fijo y captación digital. Trabajamos con IA 24/7 y automatización CRM. ¿Lo conversamos en 20 minutos?"
+      }
+    }
+  ]
+}
