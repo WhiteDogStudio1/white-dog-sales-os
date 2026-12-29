@@ -3,18 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>White Dog Sales OS — Centro Comercial</title>
-  <meta name="description" content="Command Center comercial para White Dog Studio (Gastronomía) y White Dog Labs (IA & Soluciones B2B).">
+  <title>White Dog · Plataforma Comercial — Studio &amp; Labs</title>
+  <meta name="description" content="Plataforma Comercial Inteligente para White Dog Studio (Gastronomía) y White Dog Labs (IA & Soluciones B2B).">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="./brand/logo-labs.png">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body data-unit="studio">
+  <!-- Banner visible únicamente en Modo Demo Cliente -->
+  <div id="client-mode-banner" class="client-mode-banner" role="region" aria-label="Banner de presentación comercial">
+    <div class="client-banner-inner">
+      <span class="client-banner-dot" aria-hidden="true"></span>
+      <span class="client-banner-text"><strong>Sistema Comercial Inteligente</strong> · Desarrollado por White Dog Labs</span>
+    </div>
+    <button type="button" class="btn btn-xs btn-ghost" id="btn-exit-client-mode">Salir de demo</button>
+  </div>
+
   <div id="app-shell" class="app-shell">
-    <!-- Mobile sidebar backdrop -->
+    <!-- Fondo oscuro móvil -->
     <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
 
-    <!-- Left Sidebar -->
+    <!-- Barra lateral -->
     <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
       <div class="sidebar-brand">
         <div class="brand-logo-wrap">
@@ -24,10 +33,10 @@
             <span class="brand-labs-sub">LABS · IA &amp; B2B</span>
           </div>
         </div>
-        <span class="os-tag">SALES OS</span>
+        <span class="os-tag">SISTEMA COMERCIAL</span>
       </div>
 
-      <!-- Prominent Unit Switcher -->
+      <!-- Selector de unidad de negocio -->
       <div class="unit-switcher" role="group" aria-label="Selector de unidad de negocio">
         <span class="sidebar-section-label">Unidad de negocio</span>
         <button type="button" class="unit-btn is-active" data-unit-switch="studio" id="switch-unit-studio" aria-pressed="true">
@@ -46,7 +55,7 @@
         </button>
       </div>
 
-      <!-- Navigation -->
+      <!-- Navegación -->
       <nav class="sidebar-nav" aria-label="Secciones">
         <span class="sidebar-section-label">Operación</span>
         <button type="button" class="nav-item is-active" data-view="view-overview" id="nav-overview">
@@ -66,7 +75,7 @@
             <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
             <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
           </svg>
-          <span class="nav-label">Leads</span>
+          <span class="nav-label">Prospectos</span>
           <span class="nav-badge" id="badge-leads-count">0</span>
         </button>
 
@@ -85,7 +94,7 @@
             <rect x="10" y="4" width="5" height="11" rx="1"></rect>
             <rect x="17" y="4" width="4" height="7" rx="1"></rect>
           </svg>
-          <span class="nav-label">Pipeline Comercial</span>
+          <span class="nav-label">Embudo de Ventas</span>
         </button>
 
         <span class="sidebar-section-label sidebar-section-spaced">Estrategia</span>
@@ -94,7 +103,7 @@
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
           </svg>
-          <span class="nav-label">Rutas &amp; Playbook</span>
+          <span class="nav-label" id="nav-playbook-label">Rutas y Guion</span>
         </button>
 
         <button type="button" class="nav-item" data-view="view-decks" id="nav-decks">
@@ -117,9 +126,9 @@
       </div>
     </aside>
 
-    <!-- Main Workspace -->
+    <!-- Área de trabajo principal -->
     <div class="workspace">
-      <!-- Top Bar -->
+      <!-- Barra superior -->
       <header class="topbar">
         <div class="topbar-left">
           <button type="button" class="icon-btn mobile-only" id="sidebar-toggle-btn" aria-label="Abrir menú">
@@ -133,7 +142,7 @@
               <span class="breadcrumb-sep" aria-hidden="true">/</span>
               <span class="breadcrumb-current" id="breadcrumb-view">Resumen</span>
             </div>
-            <p class="topbar-subtitle" id="topbar-subtitle">Centro de prospección y cierre ejecutivo · Gastronomía Santiago</p>
+            <p class="topbar-subtitle" id="topbar-subtitle">Plataforma comercial ejecutiva · Gastronomía Santiago</p>
           </div>
         </div>
 
@@ -142,69 +151,81 @@
             <span class="unit-pill-dot" aria-hidden="true"></span>
             <span id="unit-indicator-text">Studio · Gastronomía</span>
           </span>
+          <button type="button" class="btn btn-ghost" id="btn-client-mode" aria-pressed="false" title="Oculta notas internas para compartir pantalla en reuniones">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Modo Demo Cliente</span>
+          </button>
           <button type="button" class="btn btn-secondary" id="btn-export-csv">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            <span>Exportar CSV</span>
+            <span>Descargar Planilla</span>
           </button>
           <button type="button" class="btn btn-primary" id="btn-new-lead">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
-            <span>Nuevo Lead</span>
+            <span>Nuevo Prospecto</span>
           </button>
         </div>
       </header>
 
-      <!-- Main Views -->
+      <!-- Contenido principal -->
       <main id="main-content" class="main-content">
-        <!-- Global KPI Strip -->
+        <!-- Franja de indicadores ejecutivos -->
         <section id="kpi-strip" class="kpi-strip" aria-label="Indicadores clave">
           <article class="kpi-card">
-            <span class="kpi-label">Total Leads</span>
+            <span class="kpi-label">Total Prospectos</span>
             <strong class="kpi-value" id="kpi-total">0</strong>
             <span class="kpi-meta" id="kpi-total-meta">Activos en cartera</span>
           </article>
-          <article class="kpi-card">
+          <article class="kpi-card kpi-card-accent">
             <span class="kpi-label">Prioridad Alta</span>
             <strong class="kpi-value kpi-accent" id="kpi-high">0</strong>
-            <span class="kpi-meta" id="kpi-high-meta">Listos para outreach</span>
+            <span class="kpi-meta" id="kpi-high-meta">Listos para contacto</span>
           </article>
           <article class="kpi-card">
             <span class="kpi-label">Por Contactar</span>
             <strong class="kpi-value" id="kpi-pending">0</strong>
-            <span class="kpi-meta" id="kpi-pending-meta">Sin primer toque</span>
+            <span class="kpi-meta" id="kpi-pending-meta">Sin primer mensaje</span>
           </article>
-          <article class="kpi-card">
+          <article class="kpi-card kpi-card-warn">
             <span class="kpi-label">Seguimientos Hoy</span>
             <strong class="kpi-value kpi-warn" id="kpi-due">0</strong>
-            <span class="kpi-meta" id="kpi-due-meta">Vencidos + hoy</span>
+            <span class="kpi-meta" id="kpi-due-meta">Vencidos y del día</span>
           </article>
-          <article class="kpi-card">
+          <article class="kpi-card kpi-card-ok">
             <span class="kpi-label">En Conversación</span>
             <strong class="kpi-value kpi-ok" id="kpi-active">0</strong>
-            <span class="kpi-meta" id="kpi-active-meta">Contactado / Reunión</span>
+            <span class="kpi-meta" id="kpi-active-meta">Contactado o reunión</span>
           </article>
           <article class="kpi-card">
-            <span class="kpi-label">Score Promedio</span>
+            <span class="kpi-label">Índice Promedio</span>
             <strong class="kpi-value" id="kpi-score">0</strong>
-            <span class="kpi-meta" id="kpi-score-meta">Índice de oportunidad</span>
+            <span class="kpi-meta" id="kpi-score-meta">Nivel de oportunidad</span>
+          </article>
+          <article class="kpi-card kpi-card-potential">
+            <span class="kpi-label">Potencial de Cartera</span>
+            <strong class="kpi-value kpi-potential" id="kpi-potential">—</strong>
+            <span class="kpi-meta" id="kpi-potential-meta">Estimación mensual CLP</span>
           </article>
         </section>
 
-        <!-- VIEW 1: OVERVIEW -->
+        <!-- VISTA 1: RESUMEN -->
         <section id="view-overview" class="view-section is-active" aria-labelledby="overview-heading">
           <div class="section-header">
             <div>
               <h1 id="overview-heading" class="view-title">Resumen Ejecutivo</h1>
-              <p class="view-desc" id="overview-desc">Prioridades inmediatas, salud del pipeline y acceso rápido a presentaciones 16:9.</p>
+              <p class="view-desc" id="overview-desc">Prioridades inmediatas, salud del embudo y acceso rápido a presentaciones 16:9.</p>
             </div>
             <div class="section-actions">
-              <button type="button" class="btn btn-ghost" data-goto-view="view-leads">Ver todos los leads →</button>
+              <button type="button" class="btn btn-ghost" data-goto-view="view-leads">Ver cartera de prospectos →</button>
             </div>
           </div>
 
@@ -219,8 +240,8 @@
 
             <div class="panel">
               <div class="panel-header">
-                <h2 class="panel-title">Distribución del Pipeline</h2>
-                <button type="button" class="btn-link" data-goto-view="view-pipeline">Abrir Kanban</button>
+                <h2 class="panel-title">Distribución del Embudo</h2>
+                <button type="button" class="btn-link" data-goto-view="view-pipeline">Abrir tablero</button>
               </div>
               <div id="overview-pipeline-bars" class="pipeline-bars"></div>
             </div>
@@ -228,33 +249,33 @@
             <div class="panel panel-span-2">
               <div class="panel-header">
                 <h2 class="panel-title">Actividad Reciente</h2>
-                <span class="panel-meta" id="overview-touches-count">0 toques registrados</span>
+                <span class="panel-meta" id="overview-touches-count">0 gestiones registradas</span>
               </div>
               <div id="overview-recent-touches" class="recent-touches"></div>
             </div>
           </div>
         </section>
 
-        <!-- VIEW 2: LEADS TABLE -->
+        <!-- VISTA 2: CARTERA DE PROSPECTOS (5 COLUMNAS LIMPIAS) -->
         <section id="view-leads" class="view-section" hidden aria-labelledby="leads-heading">
           <div class="section-header">
             <div>
-              <h1 id="leads-heading" class="view-title">Base de Leads</h1>
-              <p class="view-desc" id="leads-desc">Búsqueda instantánea, filtros comerciales y outreach en 1 clic (WhatsApp, Correo, LinkedIn y Deck).</p>
+              <h1 id="leads-heading" class="view-title">Cartera de Prospectos</h1>
+              <p class="view-desc" id="leads-desc">Búsqueda instantánea, filtros comerciales y contacto directo en un clic: WhatsApp, Correo, LinkedIn y Presentación.</p>
             </div>
             <div class="section-actions">
               <span class="results-pill" id="leads-results-count">0 resultados</span>
             </div>
           </div>
 
-          <!-- Filters Toolbar -->
+          <!-- Barra de filtros -->
           <div class="toolbar">
             <div class="search-field">
               <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input type="search" id="search-input" class="input search-input" placeholder="Buscar lead, comuna o decisor…" autocomplete="off">
+              <input type="search" id="search-input" class="input search-input" placeholder="Buscar negocio, comuna o decisor…" autocomplete="off">
             </div>
 
             <div class="filter-group">
@@ -264,8 +285,8 @@
                 <option value="Media">Media</option>
               </select>
 
-              <select id="filter-status" class="select" aria-label="Filtrar por estado">
-                <option value="">Estado: Todos</option>
+              <select id="filter-status" class="select" aria-label="Filtrar por etapa">
+                <option value="">Etapa: Todas</option>
                 <option value="Por contactar">Por contactar</option>
                 <option value="Contactado">Contactado</option>
                 <option value="Diagnóstico enviado">Diagnóstico enviado</option>
@@ -275,17 +296,17 @@
                 <option value="Descartado">Descartado</option>
               </select>
 
-              <select id="filter-channel" class="select" aria-label="Filtrar por canal o demo">
-                <option value="">Canal / Demo: Todos</option>
-                <option value="whatsapp">Con WhatsApp (569)</option>
+              <select id="filter-channel" class="select" aria-label="Filtrar por canal o muestra">
+                <option value="">Canal: Todos</option>
+                <option value="whatsapp">Con WhatsApp</option>
                 <option value="email">Con Correo</option>
-                <option value="demo">Con Demo Web</option>
+                <option value="demo">Con Muestra Web</option>
                 <option value="instagram">Con Instagram</option>
                 <option value="linkedin">Con LinkedIn</option>
               </select>
 
-              <select id="filter-sort" class="select" aria-label="Ordenar leads">
-                <option value="score-desc">Orden: Score ↓</option>
+              <select id="filter-sort" class="select" aria-label="Ordenar prospectos">
+                <option value="score-desc">Orden: Mayor oportunidad ↓</option>
                 <option value="priority">Orden: Prioridad</option>
                 <option value="name-asc">Orden: Nombre A–Z</option>
                 <option value="followup">Orden: Próximo seguimiento</option>
@@ -295,36 +316,33 @@
             </div>
           </div>
 
-          <!-- Responsive Table Container (@container stacking) -->
+          <!-- Tabla ejecutiva de 5 columnas (@container stacking en móvil) -->
           <div class="table-container" id="leads-table-container">
             <table class="leads-table" id="leads-table">
               <thead>
                 <tr>
-                  <th scope="col">Lead / Decisor</th>
-                  <th scope="col">Score</th>
-                  <th scope="col">Prioridad</th>
-                  <th scope="col">Estado</th>
-                  <th scope="col">Ubicación / Rubro</th>
-                  <th scope="col">Ticket / Rating</th>
-                  <th scope="col">Hallazgo Clave</th>
-                  <th scope="col" class="col-actions">Acciones 1-Clic</th>
+                  <th scope="col" class="col-negocio">Negocio y Decisor</th>
+                  <th scope="col" class="col-diagnostico">Diagnóstico y Solución</th>
+                  <th scope="col" class="col-oportunidad">Oportunidad y Etapa</th>
+                  <th scope="col" class="col-contacto">Contacto en 1 Clic</th>
+                  <th scope="col" class="col-propuesta">Propuesta</th>
                 </tr>
               </thead>
               <tbody id="leads-tbody"></tbody>
             </table>
           </div>
           <div id="leads-empty-state" class="empty-state" hidden>
-            <p>No se encontraron leads con los filtros actuales.</p>
+            <p>No se encontraron prospectos con los filtros seleccionados.</p>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-empty-reset">Restablecer filtros</button>
           </div>
         </section>
 
-        <!-- VIEW 3: TODAY / FOLLOW-UPS -->
+        <!-- VISTA 3: HOY Y SEGUIMIENTOS -->
         <section id="view-today" class="view-section" hidden aria-labelledby="today-heading">
           <div class="section-header">
             <div>
-              <h1 id="today-heading" class="view-title">Hoy &amp; Seguimientos</h1>
-              <p class="view-desc">Cola accionable: seguimientos vencidos, pendientes para hoy y leads de alta prioridad sin contactar.</p>
+              <h1 id="today-heading" class="view-title">Hoy y Seguimientos</h1>
+              <p class="view-desc">Cola accionable: seguimientos vencidos, pendientes del día y prospectos de alta prioridad sin contactar.</p>
             </div>
             <div class="section-actions">
               <span class="results-pill" id="today-summary-pill">0 acciones pendientes</span>
@@ -333,34 +351,34 @@
           <div id="today-queue" class="today-queue"></div>
         </section>
 
-        <!-- VIEW 4: PIPELINE KANBAN -->
+        <!-- VISTA 4: EMBUDO DE VENTAS -->
         <section id="view-pipeline" class="view-section" hidden aria-labelledby="pipeline-heading">
           <div class="section-header">
             <div>
-              <h1 id="pipeline-heading" class="view-title">Pipeline Comercial</h1>
-              <p class="view-desc">Vista Kanban por etapa. Cambia el estado de cualquier lead desde su tarjeta o su ficha de detalle.</p>
+              <h1 id="pipeline-heading" class="view-title">Embudo de Ventas</h1>
+              <p class="view-desc">Seguimiento visual por etapa comercial. Actualiza la etapa desde cualquier tarjeta o su ficha de detalle.</p>
             </div>
           </div>
-          <div id="pipeline-board" class="pipeline-board" aria-label="Tablero Kanban de pipeline"></div>
+          <div id="pipeline-board" class="pipeline-board" aria-label="Tablero del embudo de ventas"></div>
         </section>
 
-        <!-- VIEW 5: ROUTES & PLAYBOOK -->
+        <!-- VISTA 5: RUTAS Y GUION / ESTRATEGIA B2B -->
         <section id="view-playbook" class="view-section" hidden aria-labelledby="playbook-heading">
           <div class="section-header">
             <div>
-              <h1 id="playbook-heading" class="view-title">Rutas &amp; Playbook Comercial</h1>
-              <p class="view-desc" id="playbook-desc">Guion de conversación, manejo de objeciones y rutas tácticas de visita o prospección.</p>
+              <h1 id="playbook-heading" class="view-title">Rutas y Guion Comercial</h1>
+              <p class="view-desc" id="playbook-desc">Guion de conversación, respuesta a objeciones y rutas tácticas de visita o prospección.</p>
             </div>
           </div>
           <div id="playbook-content" class="playbook-content"></div>
         </section>
 
-        <!-- VIEW 6: PRESENTATIONS GALLERY -->
+        <!-- VISTA 6: PRESENTACIONES 16:9 -->
         <section id="view-decks" class="view-section" hidden aria-labelledby="decks-heading">
           <div class="section-header">
             <div>
               <h1 id="decks-heading" class="view-title">Presentaciones Ejecutivas 16:9</h1>
-              <p class="view-desc">Generador automático de 6 slides personalizadas por lead. Listas para pantalla completa, PDF o descarga HTML.</p>
+              <p class="view-desc">Diagnóstico automático de 6 láminas personalizadas por negocio. Listas para pantalla completa, PDF o descarga HTML.</p>
             </div>
           </div>
           <div id="decks-grid" class="decks-grid"></div>
@@ -369,13 +387,13 @@
     </div>
   </div>
 
-  <!-- DIALOG 1: Lead Detail / Quick Outreach Drawer -->
+  <!-- DIÁLOGO 1: Ficha de Prospecto y Contacto Directo -->
   <dialog id="lead-dialog" class="modal modal-drawer" closedby="any" aria-labelledby="lead-dialog-title">
     <div class="modal-shell">
       <div class="modal-header">
         <div class="modal-title-group">
           <div class="modal-badges" id="lead-dialog-badges"></div>
-          <h2 id="lead-dialog-title" class="modal-title">Detalle del Lead</h2>
+          <h2 id="lead-dialog-title" class="modal-title">Ficha del Prospecto</h2>
           <p id="lead-dialog-subtitle" class="modal-subtitle"></p>
         </div>
         <button type="button" class="icon-btn" data-close-dialog="lead-dialog" aria-label="Cerrar ficha">
@@ -390,7 +408,7 @@
     </div>
   </dialog>
 
-  <!-- DIALOG 2: Automatic 6-Slide Presentation Viewer -->
+  <!-- DIÁLOGO 2: Visor de Presentación 16:9 (Estilo Keynote) -->
   <dialog id="deck-dialog" class="modal modal-deck" closedby="any" aria-labelledby="deck-dialog-title">
     <div class="deck-shell">
       <div class="deck-toolbar no-print">
@@ -399,8 +417,8 @@
           <span id="deck-slide-counter" class="deck-counter">1 / 6</span>
         </div>
         <div class="deck-toolbar-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="deck-prev-btn" aria-label="Slide anterior">← Anterior</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="deck-next-btn" aria-label="Siguiente slide">Siguiente →</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="deck-prev-btn" aria-label="Lámina anterior">← Anterior</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="deck-next-btn" aria-label="Lámina siguiente">Siguiente →</button>
           <button type="button" class="btn btn-secondary btn-sm" id="deck-fullscreen-btn">Pantalla completa</button>
           <button type="button" class="btn btn-secondary btn-sm" id="deck-download-btn">Descargar HTML</button>
           <button type="button" class="btn btn-primary btn-sm" id="deck-print-btn">Exportar PDF</button>
@@ -417,17 +435,17 @@
         <div id="deck-slides" class="deck-slides" aria-live="polite"></div>
       </div>
 
-      <div class="deck-dots no-print" id="deck-dots" aria-label="Navegación por slides"></div>
+      <div class="deck-dots no-print" id="deck-dots" aria-label="Navegación por láminas"></div>
     </div>
   </dialog>
 
-  <!-- DIALOG 3: New Lead Form -->
+  <!-- DIÁLOGO 3: Formulario de Nuevo Prospecto -->
   <dialog id="new-lead-dialog" class="modal modal-form" closedby="any" aria-labelledby="new-lead-title">
     <form id="new-lead-form" class="modal-shell" method="dialog">
       <div class="modal-header">
         <div class="modal-title-group">
-          <h2 id="new-lead-title" class="modal-title">Nuevo Lead</h2>
-          <p class="modal-subtitle">Se generan automáticamente los scripts (WA ×4, Correo, LinkedIn) y la presentación de 6 slides.</p>
+          <h2 id="new-lead-title" class="modal-title">Nuevo Prospecto</h2>
+          <p class="modal-subtitle">Se generan automáticamente los mensajes (WhatsApp ×4, Correo, LinkedIn) y la presentación de 6 láminas.</p>
         </div>
         <button type="button" class="icon-btn" data-close-dialog="new-lead-dialog" aria-label="Cerrar formulario">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -455,22 +473,22 @@
         </label>
 
         <label class="field field-span-2">
-          <span class="field-label">Nombre de la empresa / local *</span>
+          <span class="field-label">Nombre de la empresa o local *</span>
           <input type="text" name="name" id="new-lead-name" class="input" required placeholder="Ej: Restaurante Casa Sur / Clínica Dental Norte">
         </label>
 
         <label class="field">
-          <span class="field-label">Rubro / Categoría</span>
+          <span class="field-label">Rubro o categoría</span>
           <input type="text" name="category" id="new-lead-category" class="input" placeholder="Ej: Cocina de autor / Clínica estética">
         </label>
 
         <label class="field">
-          <span class="field-label">Comuna / Ciudad</span>
+          <span class="field-label">Comuna o ciudad</span>
           <input type="text" name="comuna" id="new-lead-comuna" class="input" placeholder="Ej: Providencia, Santiago">
         </label>
 
         <label class="field">
-          <span class="field-label">Decisor / Cargo</span>
+          <span class="field-label">Decisor o cargo</span>
           <input type="text" name="decisionMaker" id="new-lead-decision-maker" class="input" placeholder="Ej: Gerente General / Dueño">
         </label>
 
@@ -500,23 +518,23 @@
         </label>
 
         <label class="field">
-          <span class="field-label">Ticket estimado (CLP)</span>
+          <span class="field-label">Potencial estimado (CLP)</span>
           <input type="text" name="ticketLabel" id="new-lead-ticket" class="input" placeholder="Ej: $450.000 - $900.000">
         </label>
 
         <label class="field">
-          <span class="field-label">Score (0–100)</span>
+          <span class="field-label">Índice de oportunidad (0–100)</span>
           <input type="number" name="score" id="new-lead-score" class="input" min="0" max="100" value="82">
         </label>
 
         <label class="field field-span-2">
-          <span class="field-label">Debilidad principal detectada</span>
-          <input type="text" name="weakness" id="new-lead-weakness" class="input" placeholder="Ej: Sin respuesta rápida fuera de horario / Web lenta sin reservas directas">
+          <span class="field-label">Brecha principal detectada</span>
+          <input type="text" name="weakness" id="new-lead-weakness" class="input" placeholder="Ej: Sin respuesta rápida fuera de horario / Sitio sin reservas directas">
         </label>
 
         <label class="field field-span-2">
           <span class="field-label">Solución recomendada</span>
-          <input type="text" name="solution" id="new-lead-solution" class="input" placeholder="Ej: Motor de Ventas 4 flujos / Chatbot IA 24/7 + Reputación Google">
+          <input type="text" name="solution" id="new-lead-solution" class="input" placeholder="Ej: Motor de Ventas 4 flujos / Asistente IA 24/7 + Reputación Google">
         </label>
 
         <label class="field field-span-2">
@@ -527,12 +545,12 @@
 
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" data-close-dialog="new-lead-dialog">Cancelar</button>
-        <button type="submit" class="btn btn-primary" id="new-lead-submit">Crear Lead y Generar Scripts</button>
+        <button type="submit" class="btn btn-primary" id="new-lead-submit">Guardar y Generar Mensajes</button>
       </div>
     </form>
   </dialog>
 
-  <!-- Toast Notifications -->
+  <!-- Notificaciones flotantes -->
   <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Scripts -->
