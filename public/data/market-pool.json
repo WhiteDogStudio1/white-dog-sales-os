@@ -1,0 +1,1306 @@
+{
+  "studio": [
+    {
+      "id": "pool-studio-01",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 90,
+      "name": "Beppo Bistró",
+      "category": "Bistró / Cocina mediterránea",
+      "address": "Av. Luis Thayer Ojeda 424, Providencia",
+      "comuna": "Providencia",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Administración / Socios Beppo Bistró",
+      "phone": "WhatsApp: +56 9 5638 0316",
+      "whatsappDigits": "56956380316",
+      "email": "",
+      "website": "https://www.beppo.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Beppo+Bistr%C3%B3+Av.+Luis+Thayer+Ojeda+424%2C+Providencia+Chile",
+      "instagramUrl": "https://www.instagram.com/explore/tags/beppobistro/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Beppo+Bistr%C3%B3+Providencia+Chile",
+      "googleRating": "Bistró y coctelería en eje Luis Thayer Ojeda",
+      "ticketLabel": "CLP $590.000 – $890.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Flujo entre semana subaprovechado",
+          "detail": "En el eje Thayer Ojeda hay alto flujo de oficinas que decide almuerzos y after-office en Instagram y Google."
+        },
+        {
+          "title": "Sin automatización de reservas en WhatsApp",
+          "detail": "Atender mesas y brunch por WhatsApp manual genera demoras en horarios de alta demanda."
+        },
+        {
+          "title": "Reputación Google mejorable",
+          "detail": "Sistematizar la solicitud de reseñas en mesa fortalece su posicionamiento frente a restaurantes vecinos."
+        }
+      ],
+      "weakness": "Potencial de brunch, coctelería y almuerzos ejecutivos sin sistema digital automatizado.",
+      "salesAngle": "Aumentar mesas entre semana con contenido audiovisual editorial, anuncios locales en Providencia y Chatbot de reservas.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Beppo Bistró en Providencia y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Beppo Bistró*:\n\n*1. Flujo entre semana subaprovechado:* En el eje Thayer Ojeda hay alto flujo de oficinas que decide almuerzos y after-office en Instagram y Google.\n\n*2. Sin automatización de reservas en WhatsApp:* Atender mesas y brunch por WhatsApp manual genera demoras en horarios de alta demanda.\n\n*3. Reputación Google mejorable:* Sistematizar la solicitud de reseñas en mesa fortalece su posicionamiento frente a restaurantes vecinos.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Beppo Bistró: en Providencia gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Beppo Bistró hay una oportunidad directa en flujo entre semana subaprovechado y sin automatización de reservas en whatsapp. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Beppo Bistró",
+        "emailBody": "Hola equipo de Beppo Bistró,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Beppo Bistró en Providencia y preparamos un breve diagnóstico de 3 puntos:\n\n1. Flujo entre semana subaprovechado: En el eje Thayer Ojeda hay alto flujo de oficinas que decide almuerzos y after-office en Instagram y Google.\n2. Sin automatización de reservas en WhatsApp: Atender mesas y brunch por WhatsApp manual genera demoras en horarios de alta demanda.\n3. Reputación Google mejorable: Sistematizar la solicitud de reseñas en mesa fortalece su posicionamiento frente a restaurantes vecinos.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Beppo Bistró (Providencia) y vimos 3 oportunidades en flujo entre semana subaprovechado y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Beppo Bistró (Providencia) y vimos 3 oportunidades en flujo entre semana subaprovechado y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-02",
+      "unit": "studio",
+      "priority": "Media",
+      "score": 78,
+      "name": "Café Black Mamba",
+      "category": "Cafetería de especialidad",
+      "address": "Av. Eliodoro Yáñez, Providencia",
+      "comuna": "Providencia",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Dueño / Encargado Café Black Mamba",
+      "phone": "Atención vía Instagram DM",
+      "whatsappDigits": "",
+      "email": "",
+      "website": "",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Black+Mamba+Av.+Eliodoro+Y%C3%A1%C3%B1ez%2C+Providencia+Chile",
+      "instagramUrl": "https://www.instagram.com/blackmamba_cl/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Caf%C3%A9+Black+Mamba+Providencia+Chile",
+      "googleRating": "Cafetería de especialidad y repostería artesanal en Providencia",
+      "ticketLabel": "CLP $490.000 – $720.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Dependencia exclusiva de Instagram",
+          "detail": "Sin web propia ni carta rápida digital pierden visibilidad orgánica frente a búsquedas de café de especialidad."
+        },
+        {
+          "title": "Sin canal directo de pedidos y encargos",
+          "detail": "Ofrecer retiros programados y combos de oficina por WhatsApp automatizado eleva el ticket promedio."
+        },
+        {
+          "title": "Escasa sistematización de reseñas",
+          "detail": "Convertir clientes habituales en reseñas constantes impulsa el tráfico peatonal nuevo."
+        }
+      ],
+      "weakness": "Gran producto cafetero sin sitio propio ni sistema de captación local recurrente.",
+      "salesAngle": "Posicionar la cafetería con Reels de extracción y pastelería + pauta hiperlocal en Providencia y reseñas automáticas.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Café Black Mamba en Providencia y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Café Black Mamba*:\n\n*1. Dependencia exclusiva de Instagram:* Sin web propia ni carta rápida digital pierden visibilidad orgánica frente a búsquedas de café de especialidad.\n\n*2. Sin canal directo de pedidos y encargos:* Ofrecer retiros programados y combos de oficina por WhatsApp automatizado eleva el ticket promedio.\n\n*3. Escasa sistematización de reseñas:* Convertir clientes habituales en reseñas constantes impulsa el tráfico peatonal nuevo.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Café Black Mamba: en Providencia gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Café Black Mamba hay una oportunidad directa en dependencia exclusiva de instagram y sin canal directo de pedidos y encargos. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Café Black Mamba",
+        "emailBody": "Hola equipo de Café Black Mamba,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Café Black Mamba en Providencia y preparamos un breve diagnóstico de 3 puntos:\n\n1. Dependencia exclusiva de Instagram: Sin web propia ni carta rápida digital pierden visibilidad orgánica frente a búsquedas de café de especialidad.\n2. Sin canal directo de pedidos y encargos: Ofrecer retiros programados y combos de oficina por WhatsApp automatizado eleva el ticket promedio.\n3. Escasa sistematización de reseñas: Convertir clientes habituales en reseñas constantes impulsa el tráfico peatonal nuevo.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Café Black Mamba (Providencia) y vimos 3 oportunidades en dependencia exclusiva de instagram y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Café Black Mamba (Providencia) y vimos 3 oportunidades en dependencia exclusiva de instagram y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-03",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 84,
+      "name": "Casacien Café",
+      "category": "Cafetería de especialidad & Brunch",
+      "address": "Eliecer Parada 2439, Ñuñoa",
+      "comuna": "Ñuñoa",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Fundadores / Administración Casacien",
+      "phone": "Atención vía Instagram DM",
+      "whatsappDigits": "",
+      "email": "",
+      "website": "",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Casacien+Caf%C3%A9+Eliecer+Parada+2439%2C+%C3%91u%C3%B1oa+Chile",
+      "instagramUrl": "https://www.instagram.com/casaciencafe/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Casacien+Caf%C3%A9+%C3%91u%C3%B1oa+Chile",
+      "googleRating": "Brunch y café de especialidad en sector residencial de Ñuñoa",
+      "ticketLabel": "CLP $490.000 – $750.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Alto atractivo visual sin pauta local",
+          "detail": "Sus huevos benedictinos, brunch y opciones keto tienen gran potencial en anuncios segmentados para vecinos de Ñuñoa."
+        },
+        {
+          "title": "Sin web propia para menú y horarios",
+          "detail": "Un sitio rápido y carta visual mejora la conversión de quienes los descubren desde Google Maps."
+        },
+        {
+          "title": "Fidelización de clientes de barrio",
+          "detail": "Un flujo automático de WhatsApp y reseñas convierte visitantes de fin de semana en clientes semanales."
+        }
+      ],
+      "weakness": "Producto muy fotogénico pero sin infraestructura digital para escalar visitas entre semana.",
+      "salesAngle": "Motor de Ventas con Reels de brunch, pauta hiperlocal en Ñuñoa y Sistema de Reputación Automático.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Casacien Café en Ñuñoa y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Casacien Café*:\n\n*1. Alto atractivo visual sin pauta local:* Sus huevos benedictinos, brunch y opciones keto tienen gran potencial en anuncios segmentados para vecinos de Ñuñoa.\n\n*2. Sin web propia para menú y horarios:* Un sitio rápido y carta visual mejora la conversión de quienes los descubren desde Google Maps.\n\n*3. Fidelización de clientes de barrio:* Un flujo automático de WhatsApp y reseñas convierte visitantes de fin de semana en clientes semanales.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Casacien Café: en Ñuñoa gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Casacien Café hay una oportunidad directa en alto atractivo visual sin pauta local y sin web propia para menú y horarios. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Casacien Café",
+        "emailBody": "Hola equipo de Casacien Café,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Casacien Café en Ñuñoa y preparamos un breve diagnóstico de 3 puntos:\n\n1. Alto atractivo visual sin pauta local: Sus huevos benedictinos, brunch y opciones keto tienen gran potencial en anuncios segmentados para vecinos de Ñuñoa.\n2. Sin web propia para menú y horarios: Un sitio rápido y carta visual mejora la conversión de quienes los descubren desde Google Maps.\n3. Fidelización de clientes de barrio: Un flujo automático de WhatsApp y reseñas convierte visitantes de fin de semana en clientes semanales.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Casacien Café (Ñuñoa) y vimos 3 oportunidades en alto atractivo visual sin pauta local y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Casacien Café (Ñuñoa) y vimos 3 oportunidades en alto atractivo visual sin pauta local y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-04",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 88,
+      "name": "Bar La Providencia",
+      "category": "Restaurante / Bar & Coctelería",
+      "address": "Isabel La Católica 4208, Las Condes",
+      "comuna": "Las Condes",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Gerencia / Socios Bar La Providencia",
+      "phone": "Reservas vía web / Instagram",
+      "whatsappDigits": "",
+      "email": "",
+      "website": "https://www.barlaprovidencia.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bar+La+Providencia+Isabel+La+Cat%C3%B3lica+4208%2C+Las+Condes+Chile",
+      "instagramUrl": "https://www.instagram.com/explore/tags/barlaprovidencia/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Bar+La+Providencia+Las+Condes+Chile",
+      "googleRating": "Bar y cocina urbana consolidada en Las Condes",
+      "ticketLabel": "CLP $650.000 – $950.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Competencia intensa por after-office",
+          "detail": "En Las Condes la diferenciación visual en Reels y coctelería de autor define qué mesa se llena de martes a viernes."
+        },
+        {
+          "title": "Fricción en reservas de grupos y cumpleaños",
+          "detail": "Un Chatbot 24/7 para reservas y eventos privados acelera cierres de mesas grandes."
+        },
+        {
+          "title": "Potencial de recompra y reputación",
+          "detail": "Activar reseñas en salón eleva su nota y posicionamiento en Google Maps."
+        }
+      ],
+      "weakness": "Alto ticket grupal pero sin canal ágil automatizado para reservas y eventos corporativos.",
+      "salesAngle": "Elevar imagen audiovisual de coctelería y picoteos + Chatbot de grupos y pauta local en Las Condes.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Bar La Providencia en Las Condes y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Bar La Providencia*:\n\n*1. Competencia intensa por after-office:* En Las Condes la diferenciación visual en Reels y coctelería de autor define qué mesa se llena de martes a viernes.\n\n*2. Fricción en reservas de grupos y cumpleaños:* Un Chatbot 24/7 para reservas y eventos privados acelera cierres de mesas grandes.\n\n*3. Potencial de recompra y reputación:* Activar reseñas en salón eleva su nota y posicionamiento en Google Maps.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Bar La Providencia: en Las Condes gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Bar La Providencia hay una oportunidad directa en competencia intensa por after-office y fricción en reservas de grupos y cumpleaños. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Bar La Providencia",
+        "emailBody": "Hola equipo de Bar La Providencia,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Bar La Providencia en Las Condes y preparamos un breve diagnóstico de 3 puntos:\n\n1. Competencia intensa por after-office: En Las Condes la diferenciación visual en Reels y coctelería de autor define qué mesa se llena de martes a viernes.\n2. Fricción en reservas de grupos y cumpleaños: Un Chatbot 24/7 para reservas y eventos privados acelera cierres de mesas grandes.\n3. Potencial de recompra y reputación: Activar reseñas en salón eleva su nota y posicionamiento en Google Maps.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Bar La Providencia (Las Condes) y vimos 3 oportunidades en competencia intensa por after-office y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Bar La Providencia (Las Condes) y vimos 3 oportunidades en competencia intensa por after-office y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-05",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 87,
+      "name": "Puelo Coffee Roasters",
+      "category": "Tostaduría & Café de especialidad",
+      "address": "Av. Vitacura 3535, Vitacura",
+      "comuna": "Vitacura",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Dirección Comercial Puelo Coffee",
+      "phone": "Contacto vía web / Instagram",
+      "whatsappDigits": "",
+      "email": "",
+      "website": "",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Puelo+Coffee+Roasters+Av.+Vitacura+3535%2C+Vitacura+Chile",
+      "instagramUrl": "https://www.instagram.com/puelocafe/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Puelo+Coffee+Roasters+Vitacura+Chile",
+      "googleRating": "Cafetería de especialidad y tueste propio en Vitacura",
+      "ticketLabel": "CLP $650.000 – $920.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Marca con historia poco explotada en video",
+          "detail": "El proceso de tueste y sus bebidas de autor inspiran Reels de altísima retención en Vitacura y Las Condes."
+        },
+        {
+          "title": "Oportunidad en venta de café en grano",
+          "detail": "Conectar la cafetería con pedidos directos de café en grano por WhatsApp sube el ticket mensual por cliente."
+        },
+        {
+          "title": "Sin sistema automático de reseñas",
+          "detail": "Más reseñas recientes refuerzan el liderazgo en búsquedas de cafetería de especialidad en el sector oriente."
+        }
+      ],
+      "weakness": "Gran identidad de marca con margen para escalar tráfico de salón y recompra de grano.",
+      "salesAngle": "Producción audiovisual cinematográfica de tueste y barra + pauta hiperlocal y automatización de pedidos.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Puelo Coffee Roasters en Vitacura y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Puelo Coffee Roasters*:\n\n*1. Marca con historia poco explotada en video:* El proceso de tueste y sus bebidas de autor inspiran Reels de altísima retención en Vitacura y Las Condes.\n\n*2. Oportunidad en venta de café en grano:* Conectar la cafetería con pedidos directos de café en grano por WhatsApp sube el ticket mensual por cliente.\n\n*3. Sin sistema automático de reseñas:* Más reseñas recientes refuerzan el liderazgo en búsquedas de cafetería de especialidad en el sector oriente.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Puelo Coffee Roasters: en Vitacura gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Puelo Coffee Roasters hay una oportunidad directa en marca con historia poco explotada en video y oportunidad en venta de café en grano. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Puelo Coffee Roasters",
+        "emailBody": "Hola equipo de Puelo Coffee Roasters,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Puelo Coffee Roasters en Vitacura y preparamos un breve diagnóstico de 3 puntos:\n\n1. Marca con historia poco explotada en video: El proceso de tueste y sus bebidas de autor inspiran Reels de altísima retención en Vitacura y Las Condes.\n2. Oportunidad en venta de café en grano: Conectar la cafetería con pedidos directos de café en grano por WhatsApp sube el ticket mensual por cliente.\n3. Sin sistema automático de reseñas: Más reseñas recientes refuerzan el liderazgo en búsquedas de cafetería de especialidad en el sector oriente.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Puelo Coffee Roasters (Vitacura) y vimos 3 oportunidades en marca con historia poco explotada en video y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Puelo Coffee Roasters (Vitacura) y vimos 3 oportunidades en marca con historia poco explotada en video y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-06",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 86,
+      "name": "Metissage Boulangerie",
+      "category": "Panadería & Pastelería francesa",
+      "address": "Av. Vitacura 3187, Vitacura",
+      "comuna": "Vitacura",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Administración Metissage Vitacura",
+      "phone": "Contacto vía Instagram / local",
+      "whatsappDigits": "",
+      "email": "",
+      "website": "",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Metissage+Boulangerie+Av.+Vitacura+3187%2C+Vitacura+Chile",
+      "instagramUrl": "https://www.instagram.com/metissage_vitacura/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Metissage+Boulangerie+Vitacura+Chile",
+      "googleRating": "Boulangerie artesanal y brunch francés en Vitacura",
+      "ticketLabel": "CLP $650.000 – $950.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Encargos y desayunos corporativos sin canal rápido",
+          "detail": "Un flujo directo por WhatsApp para cajas de bollería y brunchs de empresa multiplica ventas de lunes a viernes."
+        },
+        {
+          "title": "Alto potencial visual de horneado artesanal",
+          "detail": "Videos cortos del laminado y vitrina generan deseo inmediato en vecinos de Vitacura y Las Condes."
+        },
+        {
+          "title": "Presencia web limitada",
+          "detail": "Una carta digital elegante con botón de pedido directo ordena la demanda en horas peak."
+        }
+      ],
+      "weakness": "Producto premium sin canal digital automatizado para encargos y tráfico semanal.",
+      "salesAngle": "Producción audiovisual de alta factura + Chatbot de encargos y Sistema de Reputación en Google.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Metissage Boulangerie en Vitacura y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Metissage Boulangerie*:\n\n*1. Encargos y desayunos corporativos sin canal rápido:* Un flujo directo por WhatsApp para cajas de bollería y brunchs de empresa multiplica ventas de lunes a viernes.\n\n*2. Alto potencial visual de horneado artesanal:* Videos cortos del laminado y vitrina generan deseo inmediato en vecinos de Vitacura y Las Condes.\n\n*3. Presencia web limitada:* Una carta digital elegante con botón de pedido directo ordena la demanda en horas peak.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Metissage Boulangerie: en Vitacura gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Metissage Boulangerie hay una oportunidad directa en encargos y desayunos corporativos sin canal rápido y alto potencial visual de horneado artesanal. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Metissage Boulangerie",
+        "emailBody": "Hola equipo de Metissage Boulangerie,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Metissage Boulangerie en Vitacura y preparamos un breve diagnóstico de 3 puntos:\n\n1. Encargos y desayunos corporativos sin canal rápido: Un flujo directo por WhatsApp para cajas de bollería y brunchs de empresa multiplica ventas de lunes a viernes.\n2. Alto potencial visual de horneado artesanal: Videos cortos del laminado y vitrina generan deseo inmediato en vecinos de Vitacura y Las Condes.\n3. Presencia web limitada: Una carta digital elegante con botón de pedido directo ordena la demanda en horas peak.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Metissage Boulangerie (Vitacura) y vimos 3 oportunidades en encargos y desayunos corporativos sin canal rápido y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Metissage Boulangerie (Vitacura) y vimos 3 oportunidades en encargos y desayunos corporativos sin canal rápido y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-07",
+      "unit": "studio",
+      "priority": "Media",
+      "score": 79,
+      "name": "Nolia Café & Brunch",
+      "category": "Cafetería / Brunch & Cocina de autor",
+      "address": "Nilo Azul 1737, La Reina",
+      "comuna": "La Reina",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Dueña / Administración Nolia",
+      "phone": "Contacto vía Instagram DM",
+      "whatsappDigits": "",
+      "email": "",
+      "website": "",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Nolia+Caf%C3%A9+%26+Brunch+Nilo+Azul+1737%2C+La+Reina+Chile",
+      "instagramUrl": "https://www.instagram.com/nolia_cl/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Nolia+Caf%C3%A9+%26+Brunch+La+Reina+Chile",
+      "googleRating": "Brunch y pastelería en barrio residencial de La Reina",
+      "ticketLabel": "CLP $490.000 – $720.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Demanda concentrada en fines de semana",
+          "detail": "La Reina tiene público familiar y teletrabajadores ideales para llenar mesas de martes a viernes."
+        },
+        {
+          "title": "Sin sitio web propio ni carta rápida",
+          "detail": "Centralizar menú, horarios y ubicación en una web rápida evita perder visitas desde Google Maps."
+        },
+        {
+          "title": "Poca visibilidad de reseñas positivas",
+          "detail": "Automatizar reseñas tras la visita consolida la confianza de clientes nuevos del sector."
+        }
+      ],
+      "weakness": "Gran propuesta de barrio sin sistema continuo para llenar días hábiles.",
+      "salesAngle": "Reels de brunch y café + pauta hiperlocal en La Reina y flujo automático de reseñas.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Nolia Café & Brunch en La Reina y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Nolia Café & Brunch*:\n\n*1. Demanda concentrada en fines de semana:* La Reina tiene público familiar y teletrabajadores ideales para llenar mesas de martes a viernes.\n\n*2. Sin sitio web propio ni carta rápida:* Centralizar menú, horarios y ubicación en una web rápida evita perder visitas desde Google Maps.\n\n*3. Poca visibilidad de reseñas positivas:* Automatizar reseñas tras la visita consolida la confianza de clientes nuevos del sector.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Nolia Café & Brunch: en La Reina gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Nolia Café & Brunch hay una oportunidad directa en demanda concentrada en fines de semana y sin sitio web propio ni carta rápida. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Nolia Café & Brunch",
+        "emailBody": "Hola equipo de Nolia Café & Brunch,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Nolia Café & Brunch en La Reina y preparamos un breve diagnóstico de 3 puntos:\n\n1. Demanda concentrada en fines de semana: La Reina tiene público familiar y teletrabajadores ideales para llenar mesas de martes a viernes.\n2. Sin sitio web propio ni carta rápida: Centralizar menú, horarios y ubicación en una web rápida evita perder visitas desde Google Maps.\n3. Poca visibilidad de reseñas positivas: Automatizar reseñas tras la visita consolida la confianza de clientes nuevos del sector.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Nolia Café & Brunch (La Reina) y vimos 3 oportunidades en demanda concentrada en fines de semana y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Nolia Café & Brunch (La Reina) y vimos 3 oportunidades en demanda concentrada en fines de semana y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-08",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 94,
+      "name": "Bocanáriz",
+      "category": "Wine Bar & Restaurante",
+      "address": "José Victorino Lastarria 276, Santiago Centro",
+      "comuna": "Santiago Centro",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Gerencia General / Sommelier Jefe",
+      "phone": "WhatsApp: +56 9 3911 0332 · Fijo: +56 2 2585 6910",
+      "whatsappDigits": "56939110332",
+      "email": "",
+      "website": "https://www.bocanariz.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bocan%C3%A1riz+Jos%C3%A9+Victorino+Lastarria+276%2C+Santiago+Centro+Chile",
+      "instagramUrl": "https://www.instagram.com/bocanariz_lastarria/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Bocan%C3%A1riz+Santiago+Centro+Chile",
+      "googleRating": "Wine bar icónico de Barrio Lastarria (alta afluencia turística y local)",
+      "ticketLabel": "CLP $750.000 – $1.100.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Atención bilingüe de alto volumen en WhatsApp",
+          "detail": "Reciben turistas y público local que consulta degustaciones y reservas a toda hora; un Chatbot 24/7 ordena y cierra mesas."
+        },
+        {
+          "title": "Potencial en catas y eventos corporativos",
+          "detail": "Segmentar contenido audiovisual para empresas y grupos privados eleva la ocupación de lunes a miércoles."
+        },
+        {
+          "title": "Blindaje de reputación internacional",
+          "detail": "Sistematizar reseñas post-experiencia mantiene liderazgo indiscutido en búsquedas de wine bars en Santiago."
+        }
+      ],
+      "weakness": "Marca de alto prestigio con oportunidad de automatizar reservas bilingües y venta de catas privadas.",
+      "salesAngle": "Audiovisual de maridajes de autor + Chatbot 24/7 de degustaciones y Sistema de Reputación en Google.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Bocanáriz en Santiago Centro y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Bocanáriz*:\n\n*1. Atención bilingüe de alto volumen en WhatsApp:* Reciben turistas y público local que consulta degustaciones y reservas a toda hora; un Chatbot 24/7 ordena y cierra mesas.\n\n*2. Potencial en catas y eventos corporativos:* Segmentar contenido audiovisual para empresas y grupos privados eleva la ocupación de lunes a miércoles.\n\n*3. Blindaje de reputación internacional:* Sistematizar reseñas post-experiencia mantiene liderazgo indiscutido en búsquedas de wine bars en Santiago.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Bocanáriz: en Santiago Centro gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Bocanáriz hay una oportunidad directa en atención bilingüe de alto volumen en whatsapp y potencial en catas y eventos corporativos. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Bocanáriz",
+        "emailBody": "Hola equipo de Bocanáriz,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Bocanáriz en Santiago Centro y preparamos un breve diagnóstico de 3 puntos:\n\n1. Atención bilingüe de alto volumen en WhatsApp: Reciben turistas y público local que consulta degustaciones y reservas a toda hora; un Chatbot 24/7 ordena y cierra mesas.\n2. Potencial en catas y eventos corporativos: Segmentar contenido audiovisual para empresas y grupos privados eleva la ocupación de lunes a miércoles.\n3. Blindaje de reputación internacional: Sistematizar reseñas post-experiencia mantiene liderazgo indiscutido en búsquedas de wine bars en Santiago.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Bocanáriz (Santiago Centro) y vimos 3 oportunidades en atención bilingüe de alto volumen en whatsapp y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Bocanáriz (Santiago Centro) y vimos 3 oportunidades en atención bilingüe de alto volumen en whatsapp y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-09",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 85,
+      "name": "Le Bistrot Lastarria",
+      "category": "Bistró / Cocina francesa",
+      "address": "Padre Luis de Valdivia 327, Santiago Centro",
+      "comuna": "Santiago Centro",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Chef / Administración Le Bistrot",
+      "phone": "Fijo: +56 2 3345 7491",
+      "whatsappDigits": "",
+      "email": "",
+      "website": "https://lebistrot-lastarria.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Le+Bistrot+Lastarria+Padre+Luis+de+Valdivia+327%2C+Santiago+Centro+Chile",
+      "instagramUrl": "https://www.instagram.com/explore/tags/lebistrotlastarria/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Le+Bistrot+Lastarria+Santiago+Centro+Chile",
+      "googleRating": "Cocina francesa artesanal en Barrio Lastarria",
+      "ticketLabel": "CLP $590.000 – $850.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Sin línea WhatsApp pública visible para reservas",
+          "detail": "Los comensales y turistas prefieren confirmar por WhatsApp rápido en lugar de llamar a teléfono fijo."
+        },
+        {
+          "title": "Potencial editorial sin explotar en Reels",
+          "detail": "Platos de larga cocción y ambiente íntimo de bistró son oro visual para atraer cenas románticas y turistas."
+        },
+        {
+          "title": "Falta de captación constante entre semana",
+          "detail": "Anuncios hiperlocales en radio Santiago Centro / Providencia estabilizan mesas martes a jueves."
+        }
+      ],
+      "weakness": "Propuesta gastronómica sobresaliente frenada por contacto telefónico tradicional y baja difusión audiovisual.",
+      "salesAngle": "Modernizar experiencia visual de marca + Chatbot de reservas y pauta en el eje Lastarria–Providencia.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Le Bistrot Lastarria en Santiago Centro y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Le Bistrot Lastarria*:\n\n*1. Sin línea WhatsApp pública visible para reservas:* Los comensales y turistas prefieren confirmar por WhatsApp rápido en lugar de llamar a teléfono fijo.\n\n*2. Potencial editorial sin explotar en Reels:* Platos de larga cocción y ambiente íntimo de bistró son oro visual para atraer cenas románticas y turistas.\n\n*3. Falta de captación constante entre semana:* Anuncios hiperlocales en radio Santiago Centro / Providencia estabilizan mesas martes a jueves.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Le Bistrot Lastarria: en Santiago Centro gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Le Bistrot Lastarria hay una oportunidad directa en sin línea whatsapp pública visible para reservas y potencial editorial sin explotar en reels. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Le Bistrot Lastarria",
+        "emailBody": "Hola equipo de Le Bistrot Lastarria,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Le Bistrot Lastarria en Santiago Centro y preparamos un breve diagnóstico de 3 puntos:\n\n1. Sin línea WhatsApp pública visible para reservas: Los comensales y turistas prefieren confirmar por WhatsApp rápido en lugar de llamar a teléfono fijo.\n2. Potencial editorial sin explotar en Reels: Platos de larga cocción y ambiente íntimo de bistró son oro visual para atraer cenas románticas y turistas.\n3. Falta de captación constante entre semana: Anuncios hiperlocales en radio Santiago Centro / Providencia estabilizan mesas martes a jueves.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Le Bistrot Lastarria (Santiago Centro) y vimos 3 oportunidades en sin línea whatsapp pública visible para reservas y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Le Bistrot Lastarria (Santiago Centro) y vimos 3 oportunidades en sin línea whatsapp pública visible para reservas y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-10",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 92,
+      "name": "Divino Pecado",
+      "category": "Bistró, pastas & carnes",
+      "address": "San Martín 180, esq. 3 Norte, Viña del Mar",
+      "comuna": "Viña del Mar",
+      "region": "Región de Valparaíso",
+      "decisionMaker": "Administración / Socios Divino Pecado",
+      "phone": "WhatsApp: +56 9 7792 2591 · Fijo: +56 32 297 5790",
+      "whatsappDigits": "56977922591",
+      "email": "",
+      "website": "https://divinopecadovina.com",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Divino+Pecado+San+Mart%C3%ADn+180%2C+esq.+3+Norte%2C+Vi%C3%B1a+del+Mar+Chile",
+      "instagramUrl": "https://www.instagram.com/divinopecadovina/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Divino+Pecado+Vi%C3%B1a+del+Mar+Chile",
+      "googleRating": "Restaurante consolidado en Viña del Mar con sucursal en Reñaca",
+      "ticketLabel": "CLP $650.000 – $980.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Doble sucursal requiere centralizar reservas",
+          "detail": "Operan Viña y Reñaca; un Chatbot 24/7 deriva reservas al local correcto sin perder consultas en fin de semana."
+        },
+        {
+          "title": "Estacionalidad turística en la costa",
+          "detail": "Campañas hiperlocales para residentes de Viña, Concón y Reñaca sostienen mesas fuera de temporada alta."
+        },
+        {
+          "title": "Gestión activa de reseñas por sucursal",
+          "detail": "Separar flujos de reputación en Google para ambos locales eleva el promedio general y atrae turistas."
+        }
+      ],
+      "weakness": "Operación multi-sucursal que pierde eficiencia en reservas manuales y varía según temporada.",
+      "salesAngle": "Motor de Ventas multi-sucursal con audiovisual de pastas y carnes, Chatbot 24/7 y Reputación Automática.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Divino Pecado en Viña del Mar y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Divino Pecado*:\n\n*1. Doble sucursal requiere centralizar reservas:* Operan Viña y Reñaca; un Chatbot 24/7 deriva reservas al local correcto sin perder consultas en fin de semana.\n\n*2. Estacionalidad turística en la costa:* Campañas hiperlocales para residentes de Viña, Concón y Reñaca sostienen mesas fuera de temporada alta.\n\n*3. Gestión activa de reseñas por sucursal:* Separar flujos de reputación en Google para ambos locales eleva el promedio general y atrae turistas.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Divino Pecado: en Viña del Mar gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Divino Pecado hay una oportunidad directa en doble sucursal requiere centralizar reservas y estacionalidad turística en la costa. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Divino Pecado",
+        "emailBody": "Hola equipo de Divino Pecado,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Divino Pecado en Viña del Mar y preparamos un breve diagnóstico de 3 puntos:\n\n1. Doble sucursal requiere centralizar reservas: Operan Viña y Reñaca; un Chatbot 24/7 deriva reservas al local correcto sin perder consultas en fin de semana.\n2. Estacionalidad turística en la costa: Campañas hiperlocales para residentes de Viña, Concón y Reñaca sostienen mesas fuera de temporada alta.\n3. Gestión activa de reseñas por sucursal: Separar flujos de reputación en Google para ambos locales eleva el promedio general y atrae turistas.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Divino Pecado (Viña del Mar) y vimos 3 oportunidades en doble sucursal requiere centralizar reservas y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Divino Pecado (Viña del Mar) y vimos 3 oportunidades en doble sucursal requiere centralizar reservas y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-11",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 89,
+      "name": "Nogaró Food Drinks & Coffee",
+      "category": "Restaurante, coctelería & café",
+      "address": "Av. Perú 100, Viña del Mar",
+      "comuna": "Viña del Mar",
+      "region": "Región de Valparaíso",
+      "decisionMaker": "Gerencia / Encargado Nogaró Viña",
+      "phone": "WhatsApp: +56 9 3193 2936",
+      "whatsappDigits": "56931932936",
+      "email": "",
+      "website": "https://www.nogaro.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Nogar%C3%B3+Food+Drinks+%26+Coffee+Av.+Per%C3%BA+100%2C+Vi%C3%B1a+del+Mar+Chile",
+      "instagramUrl": "https://www.instagram.com/nogarovina/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Nogar%C3%B3+Food+Drinks+%26+Coffee+Vi%C3%B1a+del+Mar+Chile",
+      "googleRating": "Ubicación privilegiada frente al mar en Av. Perú",
+      "ticketLabel": "CLP $650.000 – $950.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Ubicación icónica con demanda de atardecer",
+          "detail": "El frente al mar en Av. Perú es un diferenciador visual brutal para Reels de desayunos, café y sunset."
+        },
+        {
+          "title": "Consultas repetitivas de carta y horarios",
+          "detail": "Un Chatbot 24/7 responde carta, reservas de terraza y eventos sin saturar al equipo de salón."
+        },
+        {
+          "title": "Oportunidad en reseñas frente a turistas",
+          "detail": "Automatizar la solicitud de opiniones consolida su posición como parada obligada en Viña del Mar."
+        }
+      ],
+      "weakness": "Enorme potencial de locación que puede monetizarse mejor todo el año con sistema digital propio.",
+      "salesAngle": "Audiovisual lifestyle frente al mar + pauta regional para residentes y Chatbot de reservas.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Nogaró Food Drinks & Coffee en Viña del Mar y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Nogaró Food Drinks & Coffee*:\n\n*1. Ubicación icónica con demanda de atardecer:* El frente al mar en Av. Perú es un diferenciador visual brutal para Reels de desayunos, café y sunset.\n\n*2. Consultas repetitivas de carta y horarios:* Un Chatbot 24/7 responde carta, reservas de terraza y eventos sin saturar al equipo de salón.\n\n*3. Oportunidad en reseñas frente a turistas:* Automatizar la solicitud de opiniones consolida su posición como parada obligada en Viña del Mar.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Nogaró Food Drinks & Coffee: en Viña del Mar gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Nogaró Food Drinks & Coffee hay una oportunidad directa en ubicación icónica con demanda de atardecer y consultas repetitivas de carta y horarios. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Nogaró Food Drinks & Coffee",
+        "emailBody": "Hola equipo de Nogaró Food Drinks & Coffee,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Nogaró Food Drinks & Coffee en Viña del Mar y preparamos un breve diagnóstico de 3 puntos:\n\n1. Ubicación icónica con demanda de atardecer: El frente al mar en Av. Perú es un diferenciador visual brutal para Reels de desayunos, café y sunset.\n2. Consultas repetitivas de carta y horarios: Un Chatbot 24/7 responde carta, reservas de terraza y eventos sin saturar al equipo de salón.\n3. Oportunidad en reseñas frente a turistas: Automatizar la solicitud de opiniones consolida su posición como parada obligada en Viña del Mar.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Nogaró Food Drinks & Coffee (Viña del Mar) y vimos 3 oportunidades en ubicación icónica con demanda de atardecer y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Nogaró Food Drinks & Coffee (Viña del Mar) y vimos 3 oportunidades en ubicación icónica con demanda de atardecer y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-12",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 91,
+      "name": "Tres Peces",
+      "category": "Cocina marina & pesca responsable",
+      "address": "Concepción 261, Cerro Concepción, Valparaíso",
+      "comuna": "Valparaíso",
+      "region": "Región de Valparaíso",
+      "decisionMaker": "Dirección / Socios Tres Peces",
+      "phone": "WhatsApp: +56 9 3952 4873",
+      "whatsappDigits": "56939524873",
+      "email": "",
+      "website": "https://trespeces.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Tres+Peces+Concepci%C3%B3n+261%2C+Cerro+Concepci%C3%B3n%2C+Valpara%C3%ADso+Chile",
+      "instagramUrl": "https://www.instagram.com/trespecesvalparaiso/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Tres+Peces+Valpara%C3%ADso+Chile",
+      "googleRating": "Referente gastronómico de pesca responsable en Cerro Concepción",
+      "ticketLabel": "CLP $620.000 – $900.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Alto flujo turístico nacional e internacional",
+          "detail": "Un asistente automático en WhatsApp facilita reservas y consultas de carta en horarios fuera de turno."
+        },
+        {
+          "title": "Historia de marca con alto poder de retención",
+          "detail": "La pesca artesanal responsable merece piezas audiovisuales periódicas que eleven valor percibido y ticket."
+        },
+        {
+          "title": "Conversión de visitantes de un día en promotores",
+          "detail": "El sistema automático de reseñas multiplica su visibilidad orgánica en Google Maps."
+        }
+      ],
+      "weakness": "Marca referente en cocina marina con margen para automatizar reservas y potenciar storytelling visual.",
+      "salesAngle": "Producción audiovisual documental de cocina marina + Chatbot de reservas y gestión de reputación.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Tres Peces en Valparaíso y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Tres Peces*:\n\n*1. Alto flujo turístico nacional e internacional:* Un asistente automático en WhatsApp facilita reservas y consultas de carta en horarios fuera de turno.\n\n*2. Historia de marca con alto poder de retención:* La pesca artesanal responsable merece piezas audiovisuales periódicas que eleven valor percibido y ticket.\n\n*3. Conversión de visitantes de un día en promotores:* El sistema automático de reseñas multiplica su visibilidad orgánica en Google Maps.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Tres Peces: en Valparaíso gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Tres Peces hay una oportunidad directa en alto flujo turístico nacional e internacional y historia de marca con alto poder de retención. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Tres Peces",
+        "emailBody": "Hola equipo de Tres Peces,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Tres Peces en Valparaíso y preparamos un breve diagnóstico de 3 puntos:\n\n1. Alto flujo turístico nacional e internacional: Un asistente automático en WhatsApp facilita reservas y consultas de carta en horarios fuera de turno.\n2. Historia de marca con alto poder de retención: La pesca artesanal responsable merece piezas audiovisuales periódicas que eleven valor percibido y ticket.\n3. Conversión de visitantes de un día en promotores: El sistema automático de reseñas multiplica su visibilidad orgánica en Google Maps.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Tres Peces (Valparaíso) y vimos 3 oportunidades en alto flujo turístico nacional e internacional y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Tres Peces (Valparaíso) y vimos 3 oportunidades en alto flujo turístico nacional e internacional y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-13",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 88,
+      "name": "Portofino Restaurant",
+      "category": "Cocina italiana & productos del mar",
+      "address": "Bellamar 301, Cerro Esperanza, Valparaíso",
+      "comuna": "Valparaíso",
+      "region": "Región de Valparaíso",
+      "decisionMaker": "Administración / Gerencia Portofino",
+      "phone": "WhatsApp: +56 9 8571 2427 · Fijo: +56 32 262 7897",
+      "whatsappDigits": "56985712427",
+      "email": "",
+      "website": "https://portofino.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Portofino+Restaurant+Bellamar+301%2C+Cerro+Esperanza%2C+Valpara%C3%ADso+Chile",
+      "instagramUrl": "https://www.instagram.com/restaurant.portofino/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Portofino+Restaurant+Valpara%C3%ADso+Chile",
+      "googleRating": "Restaurante tradicional frente al mar en Cerro Esperanza",
+      "ticketLabel": "CLP $650.000 – $950.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Fuerte demanda de celebraciones y eventos",
+          "detail": "Un embudo por WhatsApp/Chatbot para reservas de cumpleaños, matrimonios y empresas cierra cotizaciones más rápido."
+        },
+        {
+          "title": "Imagen digital por debajo de su vista panorámica",
+          "detail": "Renovar fotografía y Reels desde el mes 1 eleva de inmediato el valor percibido para público de Santiago y Viña."
+        },
+        {
+          "title": "Brecha de captación digital semanal",
+          "detail": "Anuncios hiperlocales en el Gran Valparaíso ayudan a equilibrar almuerzos y cenas entre semana."
+        }
+      ],
+      "weakness": "Trayectoria y vista privilegiada con oportunidad de modernizar imagen y automatizar reservas de eventos.",
+      "salesAngle": "Elevación de marca mes 1 + pauta local en Gran Valparaíso y Chatbot 24/7 para reservas y celebraciones.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Portofino Restaurant en Valparaíso y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Portofino Restaurant*:\n\n*1. Fuerte demanda de celebraciones y eventos:* Un embudo por WhatsApp/Chatbot para reservas de cumpleaños, matrimonios y empresas cierra cotizaciones más rápido.\n\n*2. Imagen digital por debajo de su vista panorámica:* Renovar fotografía y Reels desde el mes 1 eleva de inmediato el valor percibido para público de Santiago y Viña.\n\n*3. Brecha de captación digital semanal:* Anuncios hiperlocales en el Gran Valparaíso ayudan a equilibrar almuerzos y cenas entre semana.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Portofino Restaurant: en Valparaíso gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Portofino Restaurant hay una oportunidad directa en fuerte demanda de celebraciones y eventos y imagen digital por debajo de su vista panorámica. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Portofino Restaurant",
+        "emailBody": "Hola equipo de Portofino Restaurant,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Portofino Restaurant en Valparaíso y preparamos un breve diagnóstico de 3 puntos:\n\n1. Fuerte demanda de celebraciones y eventos: Un embudo por WhatsApp/Chatbot para reservas de cumpleaños, matrimonios y empresas cierra cotizaciones más rápido.\n2. Imagen digital por debajo de su vista panorámica: Renovar fotografía y Reels desde el mes 1 eleva de inmediato el valor percibido para público de Santiago y Viña.\n3. Brecha de captación digital semanal: Anuncios hiperlocales en el Gran Valparaíso ayudan a equilibrar almuerzos y cenas entre semana.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Portofino Restaurant (Valparaíso) y vimos 3 oportunidades en fuerte demanda de celebraciones y eventos y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Portofino Restaurant (Valparaíso) y vimos 3 oportunidades en fuerte demanda de celebraciones y eventos y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-14",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 90,
+      "name": "Magari Restaurant",
+      "category": "Cocina fusión, sushi de autor & coctelería",
+      "address": "Campos 544, Rancagua",
+      "comuna": "Rancagua",
+      "region": "Región de O'Higgins",
+      "decisionMaker": "Socios / Administración Magari",
+      "phone": "WhatsApp: +56 9 8360 0689 · Fijo: +56 72 277 3929",
+      "whatsappDigits": "56983600689",
+      "email": "",
+      "website": "https://magari.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Magari+Restaurant+Campos+544%2C+Rancagua+Chile",
+      "instagramUrl": "https://www.instagram.com/magari_rancagua/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Magari+Restaurant+Rancagua+Chile",
+      "googleRating": "Cocina fusión y coctelería de autor en centro de Rancagua",
+      "ticketLabel": "CLP $590.000 – $880.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Liderazgo visual disponible en Rancagua",
+          "detail": "Con menor saturación publicitaria que Santiago, audiovisual de alto nivel los posiciona como el referente local."
+        },
+        {
+          "title": "Pedidos y reservas simultáneos en WhatsApp",
+          "detail": "Automatizar atención de mesas y pedidos directos con Chatbot reduce demoras en viernes y sábado."
+        },
+        {
+          "title": "Reputación Google como ventaja local",
+          "detail": "Un flujo automático de reseñas consolida confianza para cenas de empresa y celebraciones."
+        }
+      ],
+      "weakness": "Gran oferta gastronómica en un mercado regional donde un sistema profesional genera ventaja inmediata.",
+      "salesAngle": "Audiovisual de sushi y coctelería + pauta local en Rancagua y Machalí + Chatbot de reservas y pedidos.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Magari Restaurant en Rancagua y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Magari Restaurant*:\n\n*1. Liderazgo visual disponible en Rancagua:* Con menor saturación publicitaria que Santiago, audiovisual de alto nivel los posiciona como el referente local.\n\n*2. Pedidos y reservas simultáneos en WhatsApp:* Automatizar atención de mesas y pedidos directos con Chatbot reduce demoras en viernes y sábado.\n\n*3. Reputación Google como ventaja local:* Un flujo automático de reseñas consolida confianza para cenas de empresa y celebraciones.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Magari Restaurant: en Rancagua gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Magari Restaurant hay una oportunidad directa en liderazgo visual disponible en rancagua y pedidos y reservas simultáneos en whatsapp. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Magari Restaurant",
+        "emailBody": "Hola equipo de Magari Restaurant,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Magari Restaurant en Rancagua y preparamos un breve diagnóstico de 3 puntos:\n\n1. Liderazgo visual disponible en Rancagua: Con menor saturación publicitaria que Santiago, audiovisual de alto nivel los posiciona como el referente local.\n2. Pedidos y reservas simultáneos en WhatsApp: Automatizar atención de mesas y pedidos directos con Chatbot reduce demoras en viernes y sábado.\n3. Reputación Google como ventaja local: Un flujo automático de reseñas consolida confianza para cenas de empresa y celebraciones.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Magari Restaurant (Rancagua) y vimos 3 oportunidades en liderazgo visual disponible en rancagua y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Magari Restaurant (Rancagua) y vimos 3 oportunidades en liderazgo visual disponible en rancagua y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-studio-15",
+      "unit": "studio",
+      "priority": "Alta",
+      "score": 86,
+      "name": "Alma Cocina & Bar",
+      "category": "Cocina de bar, carnes & coctelería",
+      "address": "Diego de Almagro 440, Barrio El Tenis, Rancagua",
+      "comuna": "Rancagua",
+      "region": "Región de O'Higgins",
+      "decisionMaker": "Gerencia / Dueños Alma Cocina & Bar",
+      "phone": "Fijo: +56 72 236 3640",
+      "whatsappDigits": "",
+      "email": "",
+      "website": "https://www.almacocinaybar.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Alma+Cocina+%26+Bar+Diego+de+Almagro+440%2C+Barrio+El+Tenis%2C+Rancagua+Chile",
+      "instagramUrl": "https://www.instagram.com/almacocinabar/",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/all/?keywords=Alma+Cocina+%26+Bar+Rancagua+Chile",
+      "googleRating": "Restobar contemporáneo en Barrio El Tenis, Rancagua",
+      "ticketLabel": "CLP $590.000 – $880.000/mes",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Sin WhatsApp directo visible en resultados clave",
+          "detail": "Quienes buscan dónde cenar en Barrio El Tenis prefieren reservar por WhatsApp sin llamar a red fija."
+        },
+        {
+          "title": "Potencial en after-office corporativo",
+          "detail": "Anuncios locales segmentados a profesionales de Rancagua y Machalí impulsan consumo entre semana."
+        },
+        {
+          "title": "Sistematización de reseñas en Google",
+          "detail": "Aumentar opiniones recientes mejora el ranking frente a otros restobares del sector."
+        }
+      ],
+      "weakness": "Excelente ubicación en Barrio El Tenis sin canal ágil de reservas automáticas ni captación semanal.",
+      "salesAngle": "Motor de Ventas completo para Rancagua/Machalí: imagen mes 1, pauta hiperlocal, Chatbot y reseñas.",
+      "solution": "Motor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Studio, agencia especializada en marketing gastronómico. Estuvimos revisando Alma Cocina & Bar en Rancagua y vimos 3 oportunidades concretas en su presencia digital para atraer más clientes entre semana. ¿Se las comparto o lo conversamos en 20 minutos?",
+        "waDiag": "¡Genial! Aquí tienes el diagnóstico rápido para *Alma Cocina & Bar*:\n\n*1. Sin WhatsApp directo visible en resultados clave:* Quienes buscan dónde cenar en Barrio El Tenis prefieren reservar por WhatsApp sin llamar a red fija.\n\n*2. Potencial en after-office corporativo:* Anuncios locales segmentados a profesionales de Rancagua y Machalí impulsan consumo entre semana.\n\n*3. Sistematización de reseñas en Google:* Aumentar opiniones recientes mejora el ranking frente a otros restobares del sector.\n\n*¿Cómo lo resolvemos en White Dog Studio?*\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Te tinca que lo revisemos en una reunión corta de 20 minutos esta semana?",
+        "waDay3": "Hola de nuevo. Un dato clave sobre Alma Cocina & Bar: en Rancagua gran parte de las reservas y salidas del fin de semana se deciden durante la semana mirando Instagram y Google. Con audiovisual profesional desde el mes 1, pauta hiperlocal y reseñas automáticas el salto en mesas se nota rápido. ¿Lo vemos en 20 minutos?",
+        "waDay7": "Hola, último mensaje para no molestar. Igual les dejo el resumen: en Alma Cocina & Bar hay una oportunidad directa en sin whatsapp directo visible en resultados clave y potencial en after-office corporativo. Si más adelante quieren revisar un Motor de Ventas gastronómico, aquí quedo disponible (@whitedogstudio.cl). ¡Saludos!",
+        "emailSubject": "Diagnóstico rápido de 3 puntos para Alma Cocina & Bar",
+        "emailBody": "Hola equipo de Alma Cocina & Bar,\n\nSoy Jason Sazo, de White Dog Studio, agencia especializada en marketing gastronómico en Chile.\n\nRevisamos la presencia digital de Alma Cocina & Bar en Rancagua y preparamos un breve diagnóstico de 3 puntos:\n\n1. Sin WhatsApp directo visible en resultados clave: Quienes buscan dónde cenar en Barrio El Tenis prefieren reservar por WhatsApp sin llamar a red fija.\n2. Potencial en after-office corporativo: Anuncios locales segmentados a profesionales de Rancagua y Machalí impulsan consumo entre semana.\n3. Sistematización de reseñas en Google: Aumentar opiniones recientes mejora el ranking frente a otros restobares del sector.\n\nCómo lo resolvemos:\nMotor de Ventas Gastronómico (Descubrimiento → Decisión → Regreso → Expansión): producción audiovisual desde el mes 1, pauta hiperlocal, Chatbot 24/7 y Sistema Automático de Reputación en Google.\n\n¿Les tinca que lo revisemos en una reunión de 20 minutos esta semana?\n\nUn abrazo,\nJason Sazo Vera\nWhite Dog Studio\nWhatsApp: +56 9 8222 6253\nhttps://whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Studio. Revisamos Alma Cocina & Bar (Rancagua) y vimos 3 oportunidades en sin whatsapp directo visible en resultados clave y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Studio. Revisamos Alma Cocina & Bar (Rancagua) y vimos 3 oportunidades en sin whatsapp directo visible en resultados clave y captación entre semana. ¿Te comparto el diagnóstico o lo vemos en 20 minutos?"
+      }
+    }
+  ],
+  "labs": [
+    {
+      "id": "pool-labs-01",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 92,
+      "name": "Clínica Piel",
+      "category": "Estética & Wellness",
+      "address": "Av. Vitacura 5250, Of. 201, Vitacura",
+      "comuna": "Vitacura",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Dirección Médica / Gerencia Clínica Piel",
+      "phone": "WhatsApp: +56 9 3409 5082 · Fijo: +56 44 328 2116",
+      "whatsappDigits": "56934095082",
+      "email": "contacto@cpiel.cl",
+      "website": "https://cpiel.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Piel+Av.+Vitacura+5250%2C+Of.+201%2C+Vitacura+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Cl%C3%ADnica+Piel+Chile",
+      "googleRating": "Dermatología, tricología y estética láser en Vitacura",
+      "ticketLabel": "CLP $1.100.000 – $2.200.000 + mantención",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Consultas repetitivas de tratamientos láser",
+          "detail": "Evaluaciones, contraindicaciones y precios saturan recepción; un asistente IA precalifica y agenda 24/7."
+        },
+        {
+          "title": "Reactivación de pacientes capilares y estéticos",
+          "detail": "Tratamientos de tricología y estética requieren seguimiento periódico automatizado en CRM."
+        },
+        {
+          "title": "Reputación digital post-procedimiento",
+          "detail": "Automatizar solicitudes de reseña en Google blinda la confianza de pacientes nuevos de Vitacura."
+        }
+      ],
+      "weakness": "Atención manual en un servicio de alto ticket con fuerte componente de recurrencia.",
+      "salesAngle": "Triaje estético IA 24/7 por WhatsApp + automatización CRM de controles y reputación Google.",
+      "solution": "Chatbot IA 24/7 de triaje y agendamiento + Automatización CRM de controles + Sistema de Reputación Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Revisamos Clínica Piel (Estética & Wellness, Vitacura) y detectamos 3 oportunidades concretas para automatizar captación y ahorrar tiempo comercial. ¿Te envío el diagnóstico o lo revisamos en 20 minutos?",
+        "waDiag": "¡Perfecto! Diagnóstico breve para *Clínica Piel*:\n\n*1. Consultas repetitivas de tratamientos láser:* Evaluaciones, contraindicaciones y precios saturan recepción; un asistente IA precalifica y agenda 24/7.\n\n*2. Reactivación de pacientes capilares y estéticos:* Tratamientos de tricología y estética requieren seguimiento periódico automatizado en CRM.\n\n*3. Reputación digital post-procedimiento:* Automatizar solicitudes de reseña en Google blinda la confianza de pacientes nuevos de Vitacura.\n\n*Solución White Dog Labs:*\nChatbot IA 24/7 de triaje y agendamiento + Automatización CRM de controles + Sistema de Reputación Google.\n\n¿Agendamos 20 minutos esta semana para mostrarte el flujo aplicado a tu equipo?",
+        "waDay3": "Hola de nuevo. En Estética & Wellness, responder rápido y automatizar el seguimiento de cotizaciones evita que prospectos de alto valor se enfríen. ¿Lo aterrizamos en 20 minutos para Clínica Piel?",
+        "waDay7": "Hola, último mensaje para no interrumpir. Les queda el foco clave para Clínica Piel: consultas repetitivas de tratamientos láser y reactivación de pacientes capilares y estéticos. Cuando quieran evaluarlo, estoy en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de IA y automatización para Clínica Piel",
+        "emailBody": "Hola equipo de Clínica Piel,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad de Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nAnalizamos la presencia digital de Clínica Piel en Vitacura y levantamos 3 brechas clave:\n\n1. Consultas repetitivas de tratamientos láser: Evaluaciones, contraindicaciones y precios saturan recepción; un asistente IA precalifica y agenda 24/7.\n2. Reactivación de pacientes capilares y estéticos: Tratamientos de tricología y estética requieren seguimiento periódico automatizado en CRM.\n3. Reputación digital post-procedimiento: Automatizar solicitudes de reseña en Google blinda la confianza de pacientes nuevos de Vitacura.\n\nSolución recomendada:\nChatbot IA 24/7 de triaje y agendamiento + Automatización CRM de controles + Sistema de Reputación Google.\n\nReferencia de inversión: CLP $1.100.000 – $2.200.000 + mantención.\n\n¿Tienen 20 minutos esta semana para revisarlo juntos?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Labs. Revisamos Clínica Piel (Vitacura) y vimos 3 oportunidades en consultas repetitivas de tratamientos láser. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Clínica Piel (Vitacura) y vimos 3 oportunidades en consultas repetitivas de tratamientos láser. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-labs-02",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 91,
+      "name": "Capilea Chile (Providencia)",
+      "category": "Clínicas & Salud",
+      "address": "Holanda 100, Piso 10, Of. 1004, Providencia",
+      "comuna": "Providencia",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Dirección Comercial Capilea Chile",
+      "phone": "WhatsApp: +56 9 6606 5130",
+      "whatsappDigits": "56966065130",
+      "email": "capileasantiago@capilea.com",
+      "website": "https://capilea.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Capilea+Chile+%28Providencia%29+Holanda+100%2C+Piso+10%2C+Of.+1004%2C+Providencia+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Capilea+Chile+%28Providencia%29+Chile",
+      "googleRating": "Especialistas en implantes capilares FUE y PRP",
+      "ticketLabel": "CLP $1.300.000 – $2.600.000 + mantención",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Alto valor por paciente con ciclo largo",
+          "detail": "Un paciente de implante capilar compara durante semanas; sin nutrición CRM se pierde la inversión en captación."
+        },
+        {
+          "title": "Precalificación fotográfica automatizable",
+          "detail": "Un flujo IA en WhatsApp solicita antecedentes iniciales y agenda evaluación médica sin esperas."
+        },
+        {
+          "title": "Confianza basada en reseñas verificadas",
+          "detail": "Sistematizar testimonios en Google aumenta la conversión de evaluaciones en procedimientos cerrados."
+        }
+      ],
+      "weakness": "Leads de altísimo ticket que dependen de seguimiento humano constante.",
+      "salesAngle": "Automatizar precalificación y seguimiento de evaluaciones capilares para subir cierres sin aumentar equipo.",
+      "solution": "Chatbot IA 24/7 de precalificación + Automatización CRM comercial + Sistema de Reputación Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Revisamos Capilea Chile (Providencia) (Clínicas & Salud, Providencia) y detectamos 3 oportunidades concretas para automatizar captación y ahorrar tiempo comercial. ¿Te envío el diagnóstico o lo revisamos en 20 minutos?",
+        "waDiag": "¡Perfecto! Diagnóstico breve para *Capilea Chile (Providencia)*:\n\n*1. Alto valor por paciente con ciclo largo:* Un paciente de implante capilar compara durante semanas; sin nutrición CRM se pierde la inversión en captación.\n\n*2. Precalificación fotográfica automatizable:* Un flujo IA en WhatsApp solicita antecedentes iniciales y agenda evaluación médica sin esperas.\n\n*3. Confianza basada en reseñas verificadas:* Sistematizar testimonios en Google aumenta la conversión de evaluaciones en procedimientos cerrados.\n\n*Solución White Dog Labs:*\nChatbot IA 24/7 de precalificación + Automatización CRM comercial + Sistema de Reputación Google.\n\n¿Agendamos 20 minutos esta semana para mostrarte el flujo aplicado a tu equipo?",
+        "waDay3": "Hola de nuevo. En Clínicas & Salud, responder rápido y automatizar el seguimiento de cotizaciones evita que prospectos de alto valor se enfríen. ¿Lo aterrizamos en 20 minutos para Capilea Chile (Providencia)?",
+        "waDay7": "Hola, último mensaje para no interrumpir. Les queda el foco clave para Capilea Chile (Providencia): alto valor por paciente con ciclo largo y precalificación fotográfica automatizable. Cuando quieran evaluarlo, estoy en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de IA y automatización para Capilea Chile (Providencia)",
+        "emailBody": "Hola equipo de Capilea Chile (Providencia),\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad de Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nAnalizamos la presencia digital de Capilea Chile (Providencia) en Providencia y levantamos 3 brechas clave:\n\n1. Alto valor por paciente con ciclo largo: Un paciente de implante capilar compara durante semanas; sin nutrición CRM se pierde la inversión en captación.\n2. Precalificación fotográfica automatizable: Un flujo IA en WhatsApp solicita antecedentes iniciales y agenda evaluación médica sin esperas.\n3. Confianza basada en reseñas verificadas: Sistematizar testimonios en Google aumenta la conversión de evaluaciones en procedimientos cerrados.\n\nSolución recomendada:\nChatbot IA 24/7 de precalificación + Automatización CRM comercial + Sistema de Reputación Google.\n\nReferencia de inversión: CLP $1.300.000 – $2.600.000 + mantención.\n\n¿Tienen 20 minutos esta semana para revisarlo juntos?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Labs. Revisamos Capilea Chile (Providencia) (Providencia) y vimos 3 oportunidades en alto valor por paciente con ciclo largo. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Capilea Chile (Providencia) (Providencia) y vimos 3 oportunidades en alto valor por paciente con ciclo largo. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-labs-03",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 89,
+      "name": "Clínica Esthetic PRO",
+      "category": "Estética & Wellness",
+      "address": "Av. Providencia 1650, Of. 402, Providencia",
+      "comuna": "Providencia",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Dirección Comercial Esthetic PRO",
+      "phone": "WhatsApp: +56 9 4038 7584 · Fijo: +56 2 2684 6888",
+      "whatsappDigits": "56940387584",
+      "email": "contacto@estheticpro.cl",
+      "website": "https://estheticpro.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Esthetic+PRO+Av.+Providencia+1650%2C+Of.+402%2C+Providencia+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Cl%C3%ADnica+Esthetic+PRO+Chile",
+      "googleRating": "Medicina estética facial y corporal en Metro Pedro de Valdivia",
+      "ticketLabel": "CLP $950.000 – $1.900.000 + mantención",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Confirmación y control de ausentismo",
+          "detail": "Recordatorios inteligentes con reprogramación en 1 clic protegen las horas de box médico."
+        },
+        {
+          "title": "Venta cruzada y recompra cada 4–6 meses",
+          "detail": "Toxina botulínica y bioestimuladores son recurrentes; un CRM automático reactiva pacientes sin trabajo manual."
+        },
+        {
+          "title": "Velocidad de respuesta en horas peak",
+          "detail": "Responder al instante en WhatsApp e Instagram evita que el paciente cotice en otra clínica del sector."
+        }
+      ],
+      "weakness": "Alto volumen de consultas estéticas y potencial de recompra no automatizado.",
+      "salesAngle": "Asistente IA 24/7 + automatización anti no-show y recordatorios de retoque.",
+      "solution": "Chatbot IA 24/7 omnicanal + Automatización CRM de recompra + Sistema de Reputación Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Revisamos Clínica Esthetic PRO (Estética & Wellness, Providencia) y detectamos 3 oportunidades concretas para automatizar captación y ahorrar tiempo comercial. ¿Te envío el diagnóstico o lo revisamos en 20 minutos?",
+        "waDiag": "¡Perfecto! Diagnóstico breve para *Clínica Esthetic PRO*:\n\n*1. Confirmación y control de ausentismo:* Recordatorios inteligentes con reprogramación en 1 clic protegen las horas de box médico.\n\n*2. Venta cruzada y recompra cada 4–6 meses:* Toxina botulínica y bioestimuladores son recurrentes; un CRM automático reactiva pacientes sin trabajo manual.\n\n*3. Velocidad de respuesta en horas peak:* Responder al instante en WhatsApp e Instagram evita que el paciente cotice en otra clínica del sector.\n\n*Solución White Dog Labs:*\nChatbot IA 24/7 omnicanal + Automatización CRM de recompra + Sistema de Reputación Google.\n\n¿Agendamos 20 minutos esta semana para mostrarte el flujo aplicado a tu equipo?",
+        "waDay3": "Hola de nuevo. En Estética & Wellness, responder rápido y automatizar el seguimiento de cotizaciones evita que prospectos de alto valor se enfríen. ¿Lo aterrizamos en 20 minutos para Clínica Esthetic PRO?",
+        "waDay7": "Hola, último mensaje para no interrumpir. Les queda el foco clave para Clínica Esthetic PRO: confirmación y control de ausentismo y venta cruzada y recompra cada 4–6 meses. Cuando quieran evaluarlo, estoy en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de IA y automatización para Clínica Esthetic PRO",
+        "emailBody": "Hola equipo de Clínica Esthetic PRO,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad de Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nAnalizamos la presencia digital de Clínica Esthetic PRO en Providencia y levantamos 3 brechas clave:\n\n1. Confirmación y control de ausentismo: Recordatorios inteligentes con reprogramación en 1 clic protegen las horas de box médico.\n2. Venta cruzada y recompra cada 4–6 meses: Toxina botulínica y bioestimuladores son recurrentes; un CRM automático reactiva pacientes sin trabajo manual.\n3. Velocidad de respuesta en horas peak: Responder al instante en WhatsApp e Instagram evita que el paciente cotice en otra clínica del sector.\n\nSolución recomendada:\nChatbot IA 24/7 omnicanal + Automatización CRM de recompra + Sistema de Reputación Google.\n\nReferencia de inversión: CLP $950.000 – $1.900.000 + mantención.\n\n¿Tienen 20 minutos esta semana para revisarlo juntos?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Labs. Revisamos Clínica Esthetic PRO (Providencia) y vimos 3 oportunidades en confirmación y control de ausentismo. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Clínica Esthetic PRO (Providencia) y vimos 3 oportunidades en confirmación y control de ausentismo. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-labs-04",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 90,
+      "name": "Clínica Veterinaria 24 Horas Medvet",
+      "category": "Clínicas & Salud",
+      "address": "Av. Ossa 1778, La Reina",
+      "comuna": "La Reina",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Dirección Médica / Administración Medvet",
+      "phone": "WhatsApp: +56 9 4074 5783 · Fijo: +56 2 2905 3536",
+      "whatsappDigits": "56940745783",
+      "email": "contacto@veterinariamedvet.cl",
+      "website": "https://veterinariamedvet.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Veterinaria+24+Horas+Medvet+Av.+Ossa+1778%2C+La+Reina+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Cl%C3%ADnica+Veterinaria+24+Horas+Medvet+Chile",
+      "googleRating": "Urgencias y atención veterinaria 24/7 en La Reina",
+      "ticketLabel": "CLP $850.000 – $1.600.000 + mantención",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Triaje de urgencias nocturnas",
+          "detail": "En urgencias 24/7 la respuesta inmediata en WhatsApp guía al tutor y libera la línea telefónica clínica."
+        },
+        {
+          "title": "Recordatorios automáticos de vacunas y controles",
+          "detail": "Un flujo CRM recurrente aumenta retención anual de mascotas atendidas."
+        },
+        {
+          "title": "Gestión de reputación en urgencias",
+          "detail": "Solicitar feedback automático post-alta protege y mejora su valoración local en Google."
+        }
+      ],
+      "weakness": "Operación 24/7 con alta carga telefónica y consultas repetitivas de urgencia.",
+      "salesAngle": "Instalar asistente IA de triaje veterinario 24/7 + automatización de controles preventivos.",
+      "solution": "Chatbot IA 24/7 de triaje + Automatización CRM de vacunas/controles + Sistema de Reputación Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Revisamos Clínica Veterinaria 24 Horas Medvet (Clínicas & Salud, La Reina) y detectamos 3 oportunidades concretas para automatizar captación y ahorrar tiempo comercial. ¿Te envío el diagnóstico o lo revisamos en 20 minutos?",
+        "waDiag": "¡Perfecto! Diagnóstico breve para *Clínica Veterinaria 24 Horas Medvet*:\n\n*1. Triaje de urgencias nocturnas:* En urgencias 24/7 la respuesta inmediata en WhatsApp guía al tutor y libera la línea telefónica clínica.\n\n*2. Recordatorios automáticos de vacunas y controles:* Un flujo CRM recurrente aumenta retención anual de mascotas atendidas.\n\n*3. Gestión de reputación en urgencias:* Solicitar feedback automático post-alta protege y mejora su valoración local en Google.\n\n*Solución White Dog Labs:*\nChatbot IA 24/7 de triaje + Automatización CRM de vacunas/controles + Sistema de Reputación Google.\n\n¿Agendamos 20 minutos esta semana para mostrarte el flujo aplicado a tu equipo?",
+        "waDay3": "Hola de nuevo. En Clínicas & Salud, responder rápido y automatizar el seguimiento de cotizaciones evita que prospectos de alto valor se enfríen. ¿Lo aterrizamos en 20 minutos para Clínica Veterinaria 24 Horas Medvet?",
+        "waDay7": "Hola, último mensaje para no interrumpir. Les queda el foco clave para Clínica Veterinaria 24 Horas Medvet: triaje de urgencias nocturnas y recordatorios automáticos de vacunas y controles. Cuando quieran evaluarlo, estoy en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de IA y automatización para Clínica Veterinaria 24 Horas Medvet",
+        "emailBody": "Hola equipo de Clínica Veterinaria 24 Horas Medvet,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad de Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nAnalizamos la presencia digital de Clínica Veterinaria 24 Horas Medvet en La Reina y levantamos 3 brechas clave:\n\n1. Triaje de urgencias nocturnas: En urgencias 24/7 la respuesta inmediata en WhatsApp guía al tutor y libera la línea telefónica clínica.\n2. Recordatorios automáticos de vacunas y controles: Un flujo CRM recurrente aumenta retención anual de mascotas atendidas.\n3. Gestión de reputación en urgencias: Solicitar feedback automático post-alta protege y mejora su valoración local en Google.\n\nSolución recomendada:\nChatbot IA 24/7 de triaje + Automatización CRM de vacunas/controles + Sistema de Reputación Google.\n\nReferencia de inversión: CLP $850.000 – $1.600.000 + mantención.\n\n¿Tienen 20 minutos esta semana para revisarlo juntos?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Labs. Revisamos Clínica Veterinaria 24 Horas Medvet (La Reina) y vimos 3 oportunidades en triaje de urgencias nocturnas. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Clínica Veterinaria 24 Horas Medvet (La Reina) y vimos 3 oportunidades en triaje de urgencias nocturnas. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-labs-05",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 89,
+      "name": "ERA Automotora",
+      "category": "Automotriz",
+      "address": "Av. Manquehue Norte 882, Piso -5, Las Condes",
+      "comuna": "Las Condes",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Gerencia Comercial ERA Automotora",
+      "phone": "WhatsApp: +56 9 7519 8691 · Fijo: +56 2 2758 0204",
+      "whatsappDigits": "56975198691",
+      "email": "contacto@erautomotora.com",
+      "website": "https://erautomotora.com",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=ERA+Automotora+Av.+Manquehue+Norte+882%2C+Piso+-5%2C+Las+Condes+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=ERA+Automotora+Chile",
+      "googleRating": "Showroom subterráneo de autos premium y consignaciones",
+      "ticketLabel": "CLP $1.200.000 – $2.400.000 + mantención",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Agendamiento de visitas privadas 24/7",
+          "detail": "Los compradores de autos de alta gama coordinan fuera de horario laboral; la IA agenda y filtra al instante."
+        },
+        {
+          "title": "Embudo de consignaciones poco automatizado",
+          "detail": "Capturar datos del vehículo, kilometraje y tasación en un flujo guiado ahorra horas al equipo comercial."
+        },
+        {
+          "title": "Seguimiento CRM de clientes interesados",
+          "detail": "Alertas automáticas cuando entra un modelo similar reactivan leads históricos."
+        }
+      ],
+      "weakness": "Proceso de visita y consignación de alto ticket apoyado en gestión manual.",
+      "salesAngle": "Conectar stock y consignaciones a un asistente IA que agende visitas privadas en Las Condes.",
+      "solution": "Chatbot IA 24/7 de stock y consignaciones + Automatización CRM + Sistema de Reputación Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Revisamos ERA Automotora (Automotriz, Las Condes) y detectamos 3 oportunidades concretas para automatizar captación y ahorrar tiempo comercial. ¿Te envío el diagnóstico o lo revisamos en 20 minutos?",
+        "waDiag": "¡Perfecto! Diagnóstico breve para *ERA Automotora*:\n\n*1. Agendamiento de visitas privadas 24/7:* Los compradores de autos de alta gama coordinan fuera de horario laboral; la IA agenda y filtra al instante.\n\n*2. Embudo de consignaciones poco automatizado:* Capturar datos del vehículo, kilometraje y tasación en un flujo guiado ahorra horas al equipo comercial.\n\n*3. Seguimiento CRM de clientes interesados:* Alertas automáticas cuando entra un modelo similar reactivan leads históricos.\n\n*Solución White Dog Labs:*\nChatbot IA 24/7 de stock y consignaciones + Automatización CRM + Sistema de Reputación Google.\n\n¿Agendamos 20 minutos esta semana para mostrarte el flujo aplicado a tu equipo?",
+        "waDay3": "Hola de nuevo. En Automotriz, responder rápido y automatizar el seguimiento de cotizaciones evita que prospectos de alto valor se enfríen. ¿Lo aterrizamos en 20 minutos para ERA Automotora?",
+        "waDay7": "Hola, último mensaje para no interrumpir. Les queda el foco clave para ERA Automotora: agendamiento de visitas privadas 24/7 y embudo de consignaciones poco automatizado. Cuando quieran evaluarlo, estoy en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de IA y automatización para ERA Automotora",
+        "emailBody": "Hola equipo de ERA Automotora,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad de Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nAnalizamos la presencia digital de ERA Automotora en Las Condes y levantamos 3 brechas clave:\n\n1. Agendamiento de visitas privadas 24/7: Los compradores de autos de alta gama coordinan fuera de horario laboral; la IA agenda y filtra al instante.\n2. Embudo de consignaciones poco automatizado: Capturar datos del vehículo, kilometraje y tasación en un flujo guiado ahorra horas al equipo comercial.\n3. Seguimiento CRM de clientes interesados: Alertas automáticas cuando entra un modelo similar reactivan leads históricos.\n\nSolución recomendada:\nChatbot IA 24/7 de stock y consignaciones + Automatización CRM + Sistema de Reputación Google.\n\nReferencia de inversión: CLP $1.200.000 – $2.400.000 + mantención.\n\n¿Tienen 20 minutos esta semana para revisarlo juntos?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Labs. Revisamos ERA Automotora (Las Condes) y vimos 3 oportunidades en agendamiento de visitas privadas 24/7. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos ERA Automotora (Las Condes) y vimos 3 oportunidades en agendamiento de visitas privadas 24/7. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-labs-06",
+      "unit": "labs",
+      "priority": "Media",
+      "score": 83,
+      "name": "Constructora BCC",
+      "category": "Inmobiliarias / Constructoras",
+      "address": "Napoleón 3565, Of. 202, Las Condes",
+      "comuna": "Las Condes",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Gerencia de Desarrollo / Comercial BCC",
+      "phone": "Contacto vía correo / sitio web",
+      "whatsappDigits": "",
+      "email": "contacto@grupobcc.cl",
+      "website": "https://grupobcc.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Constructora+BCC+Napole%C3%B3n+3565%2C+Of.+202%2C+Las+Condes+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Constructora+BCC+Chile",
+      "googleRating": "Constructora y desarrolladora en eje El Golf / Las Condes",
+      "ticketLabel": "CLP $1.600.000 – $3.000.000",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Sin canal ágil de intake para proyectos",
+          "detail": "Capturar tipo de obra, comuna, metraje y plazo desde un flujo digital califica mandantes antes de la reunión."
+        },
+        {
+          "title": "Ausencia de WhatsApp comercial visible",
+          "detail": "Clientes comerciales e inversionistas buscan respuesta inmediata para coordinar visitas técnicas."
+        },
+        {
+          "title": "Pipeline de presupuestos automatizable",
+          "detail": "Centralizar cotizaciones en CRM evita correos perdidos en obras de ciclo largo."
+        }
+      ],
+      "weakness": "Captación B2B tradicional sin filtro digital ni trazabilidad de propuestas.",
+      "salesAngle": "Implementar web de captación + flujo calificador B2B conectado al CRM comercial.",
+      "solution": "Web/Software a medida de intake de obras + Automatización CRM de cotizaciones.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Revisamos Constructora BCC (Inmobiliarias / Constructoras, Las Condes) y detectamos 3 oportunidades concretas para automatizar captación y ahorrar tiempo comercial. ¿Te envío el diagnóstico o lo revisamos en 20 minutos?",
+        "waDiag": "¡Perfecto! Diagnóstico breve para *Constructora BCC*:\n\n*1. Sin canal ágil de intake para proyectos:* Capturar tipo de obra, comuna, metraje y plazo desde un flujo digital califica mandantes antes de la reunión.\n\n*2. Ausencia de WhatsApp comercial visible:* Clientes comerciales e inversionistas buscan respuesta inmediata para coordinar visitas técnicas.\n\n*3. Pipeline de presupuestos automatizable:* Centralizar cotizaciones en CRM evita correos perdidos en obras de ciclo largo.\n\n*Solución White Dog Labs:*\nWeb/Software a medida de intake de obras + Automatización CRM de cotizaciones.\n\n¿Agendamos 20 minutos esta semana para mostrarte el flujo aplicado a tu equipo?",
+        "waDay3": "Hola de nuevo. En Inmobiliarias / Constructoras, responder rápido y automatizar el seguimiento de cotizaciones evita que prospectos de alto valor se enfríen. ¿Lo aterrizamos en 20 minutos para Constructora BCC?",
+        "waDay7": "Hola, último mensaje para no interrumpir. Les queda el foco clave para Constructora BCC: sin canal ágil de intake para proyectos y ausencia de whatsapp comercial visible. Cuando quieran evaluarlo, estoy en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de IA y automatización para Constructora BCC",
+        "emailBody": "Hola equipo de Constructora BCC,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad de Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nAnalizamos la presencia digital de Constructora BCC en Las Condes y levantamos 3 brechas clave:\n\n1. Sin canal ágil de intake para proyectos: Capturar tipo de obra, comuna, metraje y plazo desde un flujo digital califica mandantes antes de la reunión.\n2. Ausencia de WhatsApp comercial visible: Clientes comerciales e inversionistas buscan respuesta inmediata para coordinar visitas técnicas.\n3. Pipeline de presupuestos automatizable: Centralizar cotizaciones en CRM evita correos perdidos en obras de ciclo largo.\n\nSolución recomendada:\nWeb/Software a medida de intake de obras + Automatización CRM de cotizaciones.\n\nReferencia de inversión: CLP $1.600.000 – $3.000.000.\n\n¿Tienen 20 minutos esta semana para revisarlo juntos?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Labs. Revisamos Constructora BCC (Las Condes) y vimos 3 oportunidades en sin canal ágil de intake para proyectos. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Constructora BCC (Las Condes) y vimos 3 oportunidades en sin canal ágil de intake para proyectos. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-labs-07",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 88,
+      "name": "3PL Chile Logistics",
+      "category": "Logística / Industria",
+      "address": "Santiago, Región Metropolitana",
+      "comuna": "Santiago",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Gerencia Comercial / Operaciones 3PL Chile",
+      "phone": "WhatsApp: +56 9 9737 9183",
+      "whatsappDigits": "56997379183",
+      "email": "gpalomo@3pl.cl",
+      "website": "https://www.3pl.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=3PL+Chile+Logistics+Santiago%2C+Regi%C3%B3n+Metropolitana+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=3PL+Chile+Logistics+Chile",
+      "googleRating": "Operador 3PL de almacenamiento y distribución B2B/B2C",
+      "ticketLabel": "CLP $1.400.000 – $2.900.000",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Pre-calificación manual de volumen logístico",
+          "detail": "Capturar pallets, SKU, pedidos/mes y cobertura desde un cotizador inteligente ahorra horas de ida y vuelta."
+        },
+        {
+          "title": "Seguimiento de cuentas e-commerce y B2B",
+          "detail": "Un CRM automatizado ordena propuestas abiertas y reactiva leads en temporada alta."
+        },
+        {
+          "title": "Atención inmediata para dudas de clientes actuales",
+          "detail": "Un asistente IA filtra consultas operativas frecuentes y libera tiempo del equipo de operaciones."
+        }
+      ],
+      "weakness": "Cotizaciones complejas gestionadas manualmente por correo y WhatsApp.",
+      "salesAngle": "Construir cotizador 3PL a medida + automatización CRM comercial y soporte IA.",
+      "solution": "Web/Software a medida (cotizador 3PL) + Automatización CRM + Chatbot IA 24/7.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Revisamos 3PL Chile Logistics (Logística / Industria, Santiago) y detectamos 3 oportunidades concretas para automatizar captación y ahorrar tiempo comercial. ¿Te envío el diagnóstico o lo revisamos en 20 minutos?",
+        "waDiag": "¡Perfecto! Diagnóstico breve para *3PL Chile Logistics*:\n\n*1. Pre-calificación manual de volumen logístico:* Capturar pallets, SKU, pedidos/mes y cobertura desde un cotizador inteligente ahorra horas de ida y vuelta.\n\n*2. Seguimiento de cuentas e-commerce y B2B:* Un CRM automatizado ordena propuestas abiertas y reactiva leads en temporada alta.\n\n*3. Atención inmediata para dudas de clientes actuales:* Un asistente IA filtra consultas operativas frecuentes y libera tiempo del equipo de operaciones.\n\n*Solución White Dog Labs:*\nWeb/Software a medida (cotizador 3PL) + Automatización CRM + Chatbot IA 24/7.\n\n¿Agendamos 20 minutos esta semana para mostrarte el flujo aplicado a tu equipo?",
+        "waDay3": "Hola de nuevo. En Logística / Industria, responder rápido y automatizar el seguimiento de cotizaciones evita que prospectos de alto valor se enfríen. ¿Lo aterrizamos en 20 minutos para 3PL Chile Logistics?",
+        "waDay7": "Hola, último mensaje para no interrumpir. Les queda el foco clave para 3PL Chile Logistics: pre-calificación manual de volumen logístico y seguimiento de cuentas e-commerce y b2b. Cuando quieran evaluarlo, estoy en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de IA y automatización para 3PL Chile Logistics",
+        "emailBody": "Hola equipo de 3PL Chile Logistics,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad de Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nAnalizamos la presencia digital de 3PL Chile Logistics en Santiago y levantamos 3 brechas clave:\n\n1. Pre-calificación manual de volumen logístico: Capturar pallets, SKU, pedidos/mes y cobertura desde un cotizador inteligente ahorra horas de ida y vuelta.\n2. Seguimiento de cuentas e-commerce y B2B: Un CRM automatizado ordena propuestas abiertas y reactiva leads en temporada alta.\n3. Atención inmediata para dudas de clientes actuales: Un asistente IA filtra consultas operativas frecuentes y libera tiempo del equipo de operaciones.\n\nSolución recomendada:\nWeb/Software a medida (cotizador 3PL) + Automatización CRM + Chatbot IA 24/7.\n\nReferencia de inversión: CLP $1.400.000 – $2.900.000.\n\n¿Tienen 20 minutos esta semana para revisarlo juntos?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Labs. Revisamos 3PL Chile Logistics (Santiago) y vimos 3 oportunidades en pre-calificación manual de volumen logístico. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos 3PL Chile Logistics (Santiago) y vimos 3 oportunidades en pre-calificación manual de volumen logístico. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-labs-08",
+      "unit": "labs",
+      "priority": "Media",
+      "score": 84,
+      "name": "B2B English",
+      "category": "Educación",
+      "address": "Santiago, Región Metropolitana",
+      "comuna": "Santiago",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Dirección Comercial B2B English",
+      "phone": "WhatsApp: +56 9 6624 0781",
+      "whatsappDigits": "56966240781",
+      "email": "hello@b2benglish.cl",
+      "website": "https://b2benglish.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B2B+English+Santiago%2C+Regi%C3%B3n+Metropolitana+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=B2B+English+Chile",
+      "googleRating": "Inglés corporativo a medida para minería, energía y TI",
+      "ticketLabel": "CLP $890.000 – $1.800.000",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Calificación de gerencias RR.HH. automatizable",
+          "detail": "Filtrar cantidad de alumnos, industria y modalidad por Chatbot IA acelera la entrega de propuestas."
+        },
+        {
+          "title": "Seguimiento de renovaciones anuales",
+          "detail": "Recordatorios CRM automáticos antes del cierre de presupuesto anual aseguran renovaciones B2B."
+        },
+        {
+          "title": "Prueba social verificable",
+          "detail": "Optimizar reseñas y casos de éxito en Google potencia su autoridad frente a institutos tradicionales."
+        }
+      ],
+      "weakness": "Ciclo de venta corporativo que se beneficiaría de automatización de diagnóstico y CRM.",
+      "salesAngle": "Instalar embudo B2B con asistente IA calificador y pipeline automático de renovaciones.",
+      "solution": "Chatbot IA 24/7 calificador B2B + Automatización CRM comercial + Web/Software a medida.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Revisamos B2B English (Educación, Santiago) y detectamos 3 oportunidades concretas para automatizar captación y ahorrar tiempo comercial. ¿Te envío el diagnóstico o lo revisamos en 20 minutos?",
+        "waDiag": "¡Perfecto! Diagnóstico breve para *B2B English*:\n\n*1. Calificación de gerencias RR.HH. automatizable:* Filtrar cantidad de alumnos, industria y modalidad por Chatbot IA acelera la entrega de propuestas.\n\n*2. Seguimiento de renovaciones anuales:* Recordatorios CRM automáticos antes del cierre de presupuesto anual aseguran renovaciones B2B.\n\n*3. Prueba social verificable:* Optimizar reseñas y casos de éxito en Google potencia su autoridad frente a institutos tradicionales.\n\n*Solución White Dog Labs:*\nChatbot IA 24/7 calificador B2B + Automatización CRM comercial + Web/Software a medida.\n\n¿Agendamos 20 minutos esta semana para mostrarte el flujo aplicado a tu equipo?",
+        "waDay3": "Hola de nuevo. En Educación, responder rápido y automatizar el seguimiento de cotizaciones evita que prospectos de alto valor se enfríen. ¿Lo aterrizamos en 20 minutos para B2B English?",
+        "waDay7": "Hola, último mensaje para no interrumpir. Les queda el foco clave para B2B English: calificación de gerencias rr.hh. automatizable y seguimiento de renovaciones anuales. Cuando quieran evaluarlo, estoy en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de IA y automatización para B2B English",
+        "emailBody": "Hola equipo de B2B English,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad de Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nAnalizamos la presencia digital de B2B English en Santiago y levantamos 3 brechas clave:\n\n1. Calificación de gerencias RR.HH. automatizable: Filtrar cantidad de alumnos, industria y modalidad por Chatbot IA acelera la entrega de propuestas.\n2. Seguimiento de renovaciones anuales: Recordatorios CRM automáticos antes del cierre de presupuesto anual aseguran renovaciones B2B.\n3. Prueba social verificable: Optimizar reseñas y casos de éxito en Google potencia su autoridad frente a institutos tradicionales.\n\nSolución recomendada:\nChatbot IA 24/7 calificador B2B + Automatización CRM comercial + Web/Software a medida.\n\nReferencia de inversión: CLP $890.000 – $1.800.000.\n\n¿Tienen 20 minutos esta semana para revisarlo juntos?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Labs. Revisamos B2B English (Santiago) y vimos 3 oportunidades en calificación de gerencias rr.hh. automatizable. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos B2B English (Santiago) y vimos 3 oportunidades en calificación de gerencias rr.hh. automatizable. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-labs-09",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 90,
+      "name": "Hotel Bidasoa",
+      "category": "Hotelería",
+      "address": "Av. Vitacura 4873, Vitacura",
+      "comuna": "Vitacura",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Gerencia Comercial / Reservas Hotel Bidasoa",
+      "phone": "Fijo: +56 2 2602 3900",
+      "whatsappDigits": "",
+      "email": "reservas@hotelbidasoa.cl",
+      "website": "https://hotelbidasoa.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hotel+Bidasoa+Av.+Vitacura+4873%2C+Vitacura+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Hotel+Bidasoa+Chile",
+      "googleRating": "Eco hotel boutique consolidado en Vitacura",
+      "ticketLabel": "CLP $1.500.000 – $3.200.000 + mantención",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Reservas directas vs. comisión de OTAs",
+          "detail": "Un asistente IA bilingüe en web/WhatsApp convierte consultas de viajeros en reservas directas sin comisión."
+        },
+        {
+          "title": "Atención concierge 24/7 automatizable",
+          "detail": "Responder check-in, traslados y eventos corporativos libera al equipo de recepción."
+        },
+        {
+          "title": "Sistematización de reseñas post-estadía",
+          "detail": "Aumentar opiniones recientes impulsa el posicionamiento orgánico internacional en Google."
+        }
+      ],
+      "weakness": "Oportunidad de elevar el porcentaje de reservas directas y automatizar atención bilingüe.",
+      "salesAngle": "Chatbot IA bilingüe de reservas directas + automatización de experiencia huésped y reputación.",
+      "solution": "Chatbot IA 24/7 bilingüe + Automatización CRM de eventos y reservas directas + Reputación Google.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Revisamos Hotel Bidasoa (Hotelería, Vitacura) y detectamos 3 oportunidades concretas para automatizar captación y ahorrar tiempo comercial. ¿Te envío el diagnóstico o lo revisamos en 20 minutos?",
+        "waDiag": "¡Perfecto! Diagnóstico breve para *Hotel Bidasoa*:\n\n*1. Reservas directas vs. comisión de OTAs:* Un asistente IA bilingüe en web/WhatsApp convierte consultas de viajeros en reservas directas sin comisión.\n\n*2. Atención concierge 24/7 automatizable:* Responder check-in, traslados y eventos corporativos libera al equipo de recepción.\n\n*3. Sistematización de reseñas post-estadía:* Aumentar opiniones recientes impulsa el posicionamiento orgánico internacional en Google.\n\n*Solución White Dog Labs:*\nChatbot IA 24/7 bilingüe + Automatización CRM de eventos y reservas directas + Reputación Google.\n\n¿Agendamos 20 minutos esta semana para mostrarte el flujo aplicado a tu equipo?",
+        "waDay3": "Hola de nuevo. En Hotelería, responder rápido y automatizar el seguimiento de cotizaciones evita que prospectos de alto valor se enfríen. ¿Lo aterrizamos en 20 minutos para Hotel Bidasoa?",
+        "waDay7": "Hola, último mensaje para no interrumpir. Les queda el foco clave para Hotel Bidasoa: reservas directas vs. comisión de otas y atención concierge 24/7 automatizable. Cuando quieran evaluarlo, estoy en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de IA y automatización para Hotel Bidasoa",
+        "emailBody": "Hola equipo de Hotel Bidasoa,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad de Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nAnalizamos la presencia digital de Hotel Bidasoa en Vitacura y levantamos 3 brechas clave:\n\n1. Reservas directas vs. comisión de OTAs: Un asistente IA bilingüe en web/WhatsApp convierte consultas de viajeros en reservas directas sin comisión.\n2. Atención concierge 24/7 automatizable: Responder check-in, traslados y eventos corporativos libera al equipo de recepción.\n3. Sistematización de reseñas post-estadía: Aumentar opiniones recientes impulsa el posicionamiento orgánico internacional en Google.\n\nSolución recomendada:\nChatbot IA 24/7 bilingüe + Automatización CRM de eventos y reservas directas + Reputación Google.\n\nReferencia de inversión: CLP $1.500.000 – $3.200.000 + mantención.\n\n¿Tienen 20 minutos esta semana para revisarlo juntos?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Labs. Revisamos Hotel Bidasoa (Vitacura) y vimos 3 oportunidades en reservas directas vs. comisión de otas. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Hotel Bidasoa (Vitacura) y vimos 3 oportunidades en reservas directas vs. comisión de otas. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?"
+      }
+    },
+    {
+      "id": "pool-labs-10",
+      "unit": "labs",
+      "priority": "Alta",
+      "score": 93,
+      "name": "Grupo Energy",
+      "category": "Energía / Servicios B2B",
+      "address": "Av. Isidora Goyenechea 3000, Las Condes",
+      "comuna": "Las Condes",
+      "region": "Región Metropolitana",
+      "decisionMaker": "Gerencia Comercial Grupo Energy",
+      "phone": "WhatsApp: +56 9 7548 7831",
+      "whatsappDigits": "56975487831",
+      "email": "contacto@grupoenergy.cl",
+      "website": "https://grupoenergy.cl",
+      "demoUrl": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Grupo+Energy+Av.+Isidora+Goyenechea+3000%2C+Las+Condes+Chile",
+      "instagramUrl": "",
+      "linkedinSearchUrl": "https://www.linkedin.com/search/results/companies/?keywords=Grupo+Energy+Chile",
+      "googleRating": "Soluciones fotovoltaicas C&I y PMGD en Santiago",
+      "ticketLabel": "CLP $1.800.000 – $3.800.000",
+      "badge": "NUEVO HOY",
+      "sourceTag": "Catálogo verificado",
+      "findings": [
+        {
+          "title": "Proyectos C&I requieren precalificación técnica",
+          "detail": "Capturar consumo mensual, ubicación y superficie disponible en un asistente web acelera el filtro comercial."
+        },
+        {
+          "title": "Ciclo de venta consultivo largo",
+          "detail": "Nutrir prospectos industriales con secuencias CRM evita perder proyectos que maduran en 3–6 meses."
+        },
+        {
+          "title": "Centralización de oportunidades por ejecutivo",
+          "detail": "Un panel/CRM a medida da visibilidad en tiempo real del pipeline de proyectos solares."
+        }
+      ],
+      "weakness": "Proyectos fotovoltaicos de altísimo ticket sin precalificación digital ni seguimiento automatizado.",
+      "salesAngle": "Construir flujo calificador solar B2B + automatización CRM de largo ciclo con White Dog Labs.",
+      "solution": "Web/Software a medida (precalificador solar C&I) + Automatización CRM + Asistente IA 24/7.",
+      "status": "Por contactar",
+      "scripts": {
+        "wa1": "Hola, ¿cómo están? Soy Jason de White Dog Labs (unidad IA y automatización de White Dog Studio). Revisamos Grupo Energy (Energía / Servicios B2B, Las Condes) y detectamos 3 oportunidades concretas para automatizar captación y ahorrar tiempo comercial. ¿Te envío el diagnóstico o lo revisamos en 20 minutos?",
+        "waDiag": "¡Perfecto! Diagnóstico breve para *Grupo Energy*:\n\n*1. Proyectos C&I requieren precalificación técnica:* Capturar consumo mensual, ubicación y superficie disponible en un asistente web acelera el filtro comercial.\n\n*2. Ciclo de venta consultivo largo:* Nutrir prospectos industriales con secuencias CRM evita perder proyectos que maduran en 3–6 meses.\n\n*3. Centralización de oportunidades por ejecutivo:* Un panel/CRM a medida da visibilidad en tiempo real del pipeline de proyectos solares.\n\n*Solución White Dog Labs:*\nWeb/Software a medida (precalificador solar C&I) + Automatización CRM + Asistente IA 24/7.\n\n¿Agendamos 20 minutos esta semana para mostrarte el flujo aplicado a tu equipo?",
+        "waDay3": "Hola de nuevo. En Energía / Servicios B2B, responder rápido y automatizar el seguimiento de cotizaciones evita que prospectos de alto valor se enfríen. ¿Lo aterrizamos en 20 minutos para Grupo Energy?",
+        "waDay7": "Hola, último mensaje para no interrumpir. Les queda el foco clave para Grupo Energy: proyectos c&i requieren precalificación técnica y ciclo de venta consultivo largo. Cuando quieran evaluarlo, estoy en https://labs.whitedogstudio.cl. ¡Éxito!",
+        "emailSubject": "3 oportunidades de IA y automatización para Grupo Energy",
+        "emailBody": "Hola equipo de Grupo Energy,\n\nSoy Jason Sazo, de White Dog Labs (https://labs.whitedogstudio.cl), unidad de Inteligencia Artificial, automatización comercial y software a medida en Chile.\n\nAnalizamos la presencia digital de Grupo Energy en Las Condes y levantamos 3 brechas clave:\n\n1. Proyectos C&I requieren precalificación técnica: Capturar consumo mensual, ubicación y superficie disponible en un asistente web acelera el filtro comercial.\n2. Ciclo de venta consultivo largo: Nutrir prospectos industriales con secuencias CRM evita perder proyectos que maduran en 3–6 meses.\n3. Centralización de oportunidades por ejecutivo: Un panel/CRM a medida da visibilidad en tiempo real del pipeline de proyectos solares.\n\nSolución recomendada:\nWeb/Software a medida (precalificador solar C&I) + Automatización CRM + Asistente IA 24/7.\n\nReferencia de inversión: CLP $1.800.000 – $3.800.000.\n\n¿Tienen 20 minutos esta semana para revisarlo juntos?\n\nSaludos,\nJason Sazo Vera\nWhite Dog Labs · White Dog Studio SpA\nWhatsApp: +56 9 8222 6253\nhttps://labs.whitedogstudio.cl",
+        "linkedin": "Hola, soy Jason de White Dog Labs. Revisamos Grupo Energy (Las Condes) y vimos 3 oportunidades en proyectos c&i requieren precalificación técnica. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?",
+        "linkedinNote": "Hola, soy Jason de White Dog Labs. Revisamos Grupo Energy (Las Condes) y vimos 3 oportunidades en proyectos c&i requieren precalificación técnica. Implementamos IA 24/7 y automatización CRM. ¿Lo vemos en 20 minutos?"
+      }
+    }
+  ]
+}

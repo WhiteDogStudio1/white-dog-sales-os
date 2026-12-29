@@ -13,6 +13,7 @@ const DATA_DIR = path.join(__dirname, 'data');
 const STATE_FILE = path.join(DATA_DIR, 'state.json');
 const STUDIO_FILE = path.join(PUBLIC_DIR, 'data', 'studio-leads.json');
 const LABS_FILE = path.join(PUBLIC_DIR, 'data', 'labs-leads.json');
+const MARKET_POOL_FILE = path.join(PUBLIC_DIR, 'data', 'market-pool.json');
 
 const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
 
@@ -208,6 +209,384 @@ function csvCell(value) {
   return str;
 }
 
+function normalizeName(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function extractDomain(urlStr) {
+  if (!urlStr) return '';
+  try {
+    const withProto = /^https?:\/\//i.test(String(urlStr).trim())
+      ? String(urlStr).trim()
+      : `https://${String(urlStr).trim()}`;
+    const u = new URL(withProto);
+    return u.hostname.replace(/^www\./i, '').toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+function normalizeUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  return `https://${s}`;
+}
+
+function stripTags(html) {
+  return String(html || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function buildGeneratedScripts({ unit, name, comuna, weakness, solution, decisionMaker }) {
+  const cleanName = String(name || 'su negocio').trim();
+  const cleanComuna = String(comuna || 'Chile').trim();
+  const cleanDM = String(decisionMaker || '').trim();
+  const greet = cleanDM && !/gerencia|dueñ|direcci|equipo|administraci/i.test(cleanDM)
+    ? `Hola ${cleanDM.split(/\s+/)[0]}`
+    : `Hola, equipo de ${cleanName}`;
+  const isLabs = unit === 'labs';
+
+  if (isLabs) {
+    return {
+      wa1: `${greet}, soy Jason de White Dog Labs. Estuvimos revisando el canal digital de ${cleanName} (${cleanComuna}) y detectamos una oportunidad clara: ${weakness}. Preparamos un diagnóstico breve de cómo recuperar consultas con ${solution}. ¿Te parece una reunión de 20 minutos esta semana?`,
+      waDiag: `${greet}, te comparto 3 puntos rápidos sobre ${cleanName}:\n1) ${weakness}\n2) Fuga de consultas fuera de horario y sin seguimiento automático.\n3) Solución recomendada: ${solution}.\n\n¿Agendamos 20 minutos para mostrarte cómo aplicarlo en ${cleanName}?`,
+      waDay3: `${greet}, te escribo breve por el diagnóstico que preparé para ${cleanName}. Si te sirve, puedo enviarte la presentación de 6 láminas para que la revises en 2 minutos antes de una reunión de 20 minutos.`,
+      waDay7: `${greet}, cierro el seguimiento por ahora para no insistir. Si más adelante quieren evaluar ${solution} en ${cleanName}, acá quedo atento. ¡Éxito!`,
+      emailSubject: `Oportunidad comercial para ${cleanName} — ${solution}`,
+      emailBody: `${greet},\n\nSoy Jason Sazo de White Dog Labs (labs.whitedogstudio.cl).\n\nRevisando la presencia digital de ${cleanName} en ${cleanComuna}, detectamos una brecha concreta que suele frenar cotizaciones: ${weakness}.\n\nImplementamos sistemas propios (${solution}) orientados a capturar, calificar y hacer seguimiento a cada oportunidad 24/7 sin depender de respuesta manual.\n\n¿Te acomoda una reunión de 20 minutos esta semana para mostrarte un diagnóstico visual de 6 láminas preparado para ${cleanName}?\n\nUn saludo,\nJason Sazo\nWhite Dog Labs · +56 9 8222 6253\ncontacto@whitedogstudio.cl`,
+      linkedinNote: `${greet}, revisé ${cleanName} y detecté una brecha en captación digital (${weakness.slice(0, 60)}). ¿Te comparto un diagnóstico breve de 6 láminas sobre ${solution.slice(0, 45)}?`.slice(0, 280),
+      linkedin: `${greet}, revisé ${cleanName} y detecté una brecha en captación digital (${weakness.slice(0, 60)}). ¿Te comparto un diagnóstico breve de 6 láminas sobre ${solution.slice(0, 45)}?`.slice(0, 280)
+    };
+  }
+
+  return {
+    wa1: `${greet}, soy Jason de White Dog Studio. Estuvimos revisando cómo se presenta ${cleanName} en ${cleanComuna} y vimos una oportunidad concreta para sumar más reservas directas: ${weakness}. ¿Te parece una reunión de 20 minutos esta semana para mostrártelo?`,
+    waDiag: `${greet}, te comparto 3 puntos rápidos que vimos en ${cleanName}:\n1) ${weakness}\n2) Oportunidad de convertir más visitas desde Google e Instagram en reservas directas.\n3) Solución recomendada: ${solution}.\n\n¿Te acomoda una reunión de 20 minutos para revisarlo juntos?`,
+    waDay3: `${greet}, te escribo cortito por el diagnóstico que preparamos para ${cleanName}. Si te acomoda, te paso una presentación breve de 6 láminas antes de coordinar 20 minutos.`,
+    waDay7: `${greet}, dejo cerrado el seguimiento por ahora para no molestar. Cuando quieran potenciar las reservas y la presencia digital de ${cleanName}, quedo disponible. ¡Mucho éxito!`,
+    emailSubject: `Diagnóstico breve para ${cleanName} (${cleanComuna})`,
+    emailBody: `${greet},\n\nSoy Jason Sazo de White Dog Studio (whitedogstudio.cl).\n\nRevisamos la presencia digital de ${cleanName} en ${cleanComuna} y detectamos una oportunidad clara para mejorar la conversión a reservas directas: ${weakness}.\n\nPreparamos una presentación visual de 6 láminas con los 3 hallazgos y nuestra propuesta (${solution}).\n\n¿Tendrán 20 minutos esta semana para revisarlo sin compromiso?\n\nUn saludo,\nJason Sazo\nWhite Dog Studio · +56 9 8222 6253\ncontacto@whitedogstudio.cl`,
+    linkedinNote: `${greet}, revisé ${cleanName} en ${cleanComuna} y vi oportunidades para aumentar reservas directas. ¿Te comparto un diagnóstico breve de 6 láminas?`.slice(0, 280),
+    linkedin: `${greet}, revisé ${cleanName} en ${cleanComuna} y vi oportunidades para aumentar reservas directas. ¿Te comparto un diagnóstico breve de 6 láminas?`.slice(0, 280)
+  };
+}
+
+async function auditUrlLead(rawUrl, unit) {
+  const targetUrl = normalizeUrl(rawUrl);
+  const domain = extractDomain(targetUrl) || rawUrl;
+  const fallbackName = domain
+    .split('.')[0]
+    .replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase()) || 'Prospecto Web';
+  const isHttps = targetUrl.startsWith('https://');
+  const isLabs = unit === 'labs';
+
+  let httpStatus = 0;
+  let title = '';
+  let description = '';
+  let hasWa = false;
+  let instagramUrl = '';
+  let linkedinUrl = '';
+  let email = '';
+  let phone = '';
+  let whatsappDigits = '';
+  let unreachable = false;
+  let errReason = '';
+
+  try {
+    const res = await fetch(targetUrl, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: AbortSignal.timeout(4500),
+      headers: {
+        'User-Agent': 'WhiteDogPlataformaComercial/1.0 (contacto@whitedogstudio.cl)',
+        'Accept': 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8'
+      }
+    });
+    httpStatus = res.status;
+    if (!res.ok) {
+      unreachable = true;
+      errReason = `Respuesta HTTP ${res.status}`;
+    }
+    const ct = res.headers.get('content-type') || '';
+    if (ct.includes('text/html') || ct.includes('xhtml')) {
+      const html = (await res.text()).slice(0, 180000);
+      const tMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+      if (tMatch) title = stripTags(tMatch[1]).slice(0, 80);
+
+      const dMatch = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i)
+        || html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
+      if (dMatch) description = stripTags(dMatch[1]).slice(0, 180);
+
+      hasWa = /wa\.me\/|api\.whatsapp\.com|whatsapp\.com\/send/i.test(html);
+
+      const igMatch = html.match(/https?:\/\/(?:www\.)?instagram\.com\/[a-zA-Z0-9._-]+/i);
+      if (igMatch) instagramUrl = igMatch[0];
+
+      const liMatch = html.match(/https?:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\/(?:company|in)\/[a-zA-Z0-9._%-]+/i);
+      if (liMatch) linkedinUrl = liMatch[0];
+
+      const mailMatch = html.match(/mailto:([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i)
+        || html.match(/\b([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})\b/);
+      if (mailMatch && !/example\.|sentry|wixpress|schema\.org|png|jpg/i.test(mailMatch[1])) {
+        email = mailMatch[1].toLowerCase();
+      }
+
+      const waDigitsMatch = html.match(/wa\.me\/(569\d{8})/i) || html.match(/phone=(569\d{8})/i);
+      if (waDigitsMatch) {
+        whatsappDigits = waDigitsMatch[1];
+        phone = `+56 9 ${whatsappDigits.slice(3, 7)} ${whatsappDigits.slice(7)}`;
+      } else {
+        const clPhoneMatch = html.match(/(?:\+?56[\s.-]?)?9[\s.-]?\d{4}[\s.-]?\d{4}/);
+        if (clPhoneMatch) {
+          const digits = cleanPhoneDigits(clPhoneMatch[0]);
+          if (digits) {
+            whatsappDigits = digits;
+            phone = `+56 9 ${digits.slice(3, 7)} ${digits.slice(7)}`;
+          }
+        }
+      }
+    }
+  } catch (err) {
+    unreachable = true;
+    errReason = err?.name === 'TimeoutError'
+      ? 'Tiempo de espera excedido (>4,5 s)'
+      : 'No responde o error de conexión';
+  }
+
+  const displayName = title
+    ? title.split(/[|\-–—]/)[0].trim().slice(0, 56) || fallbackName
+    : fallbackName;
+
+  const findings = [];
+  if (unreachable) {
+    findings.push({
+      title: 'Sitio web inaccesible o lento',
+      detail: `${errReason} al auditar ${targetUrl}. Riesgo directo de perder clientes que buscan información inmediata.`
+    });
+  } else {
+    if (!isHttps) {
+      findings.push({
+        title: 'Sin certificado seguro HTTPS',
+        detail: 'El sitio carga por HTTP no seguro, lo que genera alertas en navegadores y reduce la confianza.'
+      });
+    }
+    if (!hasWa) {
+      findings.push({
+        title: 'Sin botón directo de WhatsApp',
+        detail: 'No se detectaron enlaces a WhatsApp en la portada para atención o cierre inmediato desde el móvil.'
+      });
+    }
+    if (!description) {
+      findings.push({
+        title: 'Presentación incompleta en buscadores',
+        detail: 'No se encontró descripción comercial clara para destacar en Google frente a la competencia local.'
+      });
+    }
+    if (!email && !phone) {
+      findings.push({
+        title: 'Datos de contacto poco visibles',
+        detail: 'No se detectó teléfono móvil ni correo directo en la portada para agilizar solicitudes.'
+      });
+    }
+  }
+
+  while (findings.length < 3) {
+    if (findings.length === 1) {
+      findings.push({
+        title: isLabs ? 'Captación sin automatización 24/7' : 'Fuga de reservas fuera de horario',
+        detail: isLabs
+          ? 'Consultas entrantes dependen de respuesta manual en horario hábil, perdiendo oportunidades de alto valor.'
+          : 'Quienes buscan mesa o carta desde el celular no cuentan con un recorrido directo a reserva.'
+      });
+    } else {
+      findings.push({
+        title: isLabs ? 'Seguimiento comercial no estructurado' : 'Reputación y redes desconectadas',
+        detail: isLabs
+          ? 'Sin flujo ordenado de respuesta, calificación y seguimiento en los primeros minutos.'
+          : 'Oportunidad de integrar carta visual, reseñas de Google y contacto directo en un solo lugar.'
+      });
+    }
+  }
+
+  const score = unreachable ? 94 : Math.min(96, 74 + findings.length * 6 + (!hasWa ? 4 : 0));
+  const weakness = findings[0].title;
+  const solution = isLabs
+    ? 'Asistente IA 24/7 + Automatización de seguimiento'
+    : 'Motor de Ventas 4 flujos + Sitio orientado a reservas';
+
+  return {
+    id: `${unit}-url-${Date.now().toString(36)}-${crypto.randomBytes(2).toString('hex')}`,
+    unit,
+    priority: score >= 82 ? 'Alta' : 'Media',
+    score,
+    name: displayName,
+    category: isLabs ? 'Empresa B2B (Auditoría)' : 'Negocio Gastronómico',
+    address: '',
+    comuna: 'Chile',
+    region: 'Chile',
+    decisionMaker: isLabs ? 'Gerencia Comercial' : 'Dueño / Administración',
+    phone,
+    whatsappDigits,
+    email,
+    website: targetUrl,
+    demoUrl: '',
+    googleMapsUrl: `https://www.google.com/maps/search/${encodeURIComponent(displayName + ' Chile')}`,
+    instagramUrl,
+    linkedinSearchUrl: linkedinUrl || `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(displayName)}`,
+    googleRating: '',
+    ticketLabel: isLabs ? '$1.200.000 - $2.500.000' : '$550.000 - $950.000',
+    badge: 'NUEVO HOY',
+    sourceTag: 'Auditoría web en vivo',
+    findings: findings.slice(0, 3),
+    weakness,
+    salesAngle: description
+      ? `Propuesta ajustada a "${description.slice(0, 90)}"`
+      : `Auditoría técnica rápida detectó ${findings.length} oportunidades de mejora.`,
+    solution,
+    status: 'Por contactar',
+    scripts: buildGeneratedScripts({
+      unit,
+      name: displayName,
+      comuna: 'Chile',
+      weakness,
+      solution,
+      decisionMaker: isLabs ? 'Gerencia Comercial' : 'Administración'
+    })
+  };
+}
+
+async function searchNominatimLive({ unit, query, zone, limit = 10, dedupNames, dedupDomains }) {
+  const isLabs = unit === 'labs';
+  const qTerm = String(query || (isLabs ? 'clínica' : 'restaurante')).trim();
+  const zTerm = String(zone || 'Santiago').trim();
+  const fullQuery = `${qTerm} ${zTerm} Chile`;
+  const endpoint = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&extratags=1&limit=${limit}&q=${encodeURIComponent(fullQuery)}`;
+
+  let rows = [];
+  try {
+    const res = await fetch(endpoint, {
+      method: 'GET',
+      signal: AbortSignal.timeout(4500),
+      headers: {
+        'User-Agent': 'WhiteDogPlataformaComercial/1.0 (contacto@whitedogstudio.cl)',
+        'Accept': 'application/json'
+      }
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    rows = Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+
+  const out = [];
+  for (const item of rows) {
+    const rawName = String(item.name || '').trim()
+      || String(item.display_name || '').split(',')[0].trim();
+    if (!rawName || rawName.length < 3) continue;
+
+    const norm = normalizeName(rawName);
+    if (!norm || dedupNames.has(norm)) continue;
+
+    const extra = item.extratags && typeof item.extratags === 'object' ? item.extratags : {};
+    const addr = item.address && typeof item.address === 'object' ? item.address : {};
+    const website = extra.website || extra['contact:website'] || '';
+    const domain = extractDomain(website);
+    if (domain && dedupDomains.has(domain)) continue;
+
+    const phone = String(extra.phone || extra['contact:phone'] || extra['contact:whatsapp'] || '').trim();
+    const whatsappDigits = cleanPhoneDigits(extra['contact:whatsapp'] || phone);
+    const email = String(extra.email || extra['contact:email'] || '').trim();
+    const igRaw = extra['contact:instagram'] || '';
+    const instagramUrl = igRaw
+      ? (/^https?:\/\//i.test(igRaw) ? igRaw : `https://instagram.com/${igRaw.replace(/^@/, '')}`)
+      : '';
+
+    const road = [addr.road, addr.house_number].filter(Boolean).join(' ');
+    const comuna = addr.suburb || addr.city_district || addr.city || addr.town || addr.municipality || zTerm;
+    const region = addr.state || 'Región Metropolitana';
+    const address = road || String(item.display_name || '').split(',').slice(1, 3).join(',').trim();
+
+    const mapsUrl = (item.lat && item.lon)
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${rawName} ${comuna}`)}`
+      : `https://www.google.com/maps/search/${encodeURIComponent(`${rawName} ${comuna} Chile`)}`;
+
+    const hasWeb = Boolean(website);
+    const weakness = isLabs
+      ? (hasWeb ? 'Captación digital sin atención IA 24/7' : 'Sin canal web propio para calificar cotizaciones')
+      : (hasWeb ? 'Oportunidad de mejorar reservas directas desde móvil' : 'Sin sitio web propio para reservas y carta');
+
+    const solution = isLabs
+      ? 'Asistente IA 24/7 + Sistema de Reputación Google'
+      : 'Motor de Ventas 4 flujos + Sitio para reservas directas';
+
+    const findings = isLabs
+      ? [
+          { title: weakness, detail: `Detectado en búsqueda en vivo en ${comuna}. Riesgo de perder consultas fuera de horario.` },
+          { title: 'Seguimiento comercial mejorable', detail: 'Potencial de automatizar respuesta inicial y agenda de reuniones de 20 minutos.' },
+          { title: 'Presencia en Google Maps activa', detail: 'Ideal para potenciar reseñas verificadas y captar demanda orgánica local.' }
+        ]
+      : [
+          { title: weakness, detail: `Negocio activo en ${comuna} con espacio para convertir más búsquedas en reservas directas.` },
+          { title: 'Experiencia móvil y carta visual', detail: 'Ordenar fotos, propuesta de valor y acceso directo a WhatsApp o reserva.' },
+          { title: 'Reseñas y visibilidad local', detail: 'Aprovechar la ubicación en Google Maps para atraer nuevos clientes de la zona.' }
+        ];
+
+    const score = hasWeb ? 83 : 89;
+    dedupNames.add(norm);
+    if (domain) dedupDomains.add(domain);
+
+    out.push({
+      id: `${unit}-live-${Date.now().toString(36)}-${crypto.randomBytes(2).toString('hex')}`,
+      unit,
+      priority: score >= 84 ? 'Alta' : 'Media',
+      score,
+      name: rawName,
+      category: String(item.type || qTerm).replace(/_/g, ' '),
+      address,
+      comuna,
+      region,
+      decisionMaker: isLabs ? 'Gerencia Comercial' : 'Dueño / Administración',
+      phone,
+      whatsappDigits,
+      email,
+      website,
+      demoUrl: '',
+      googleMapsUrl: mapsUrl,
+      instagramUrl,
+      linkedinSearchUrl: `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(`${rawName} ${comuna}`)}`,
+      googleRating: '',
+      ticketLabel: isLabs ? '$1.200.000 - $2.400.000' : '$480.000 - $890.000',
+      badge: 'NUEVO HOY',
+      sourceTag: 'Búsqueda en vivo',
+      findings,
+      weakness,
+      salesAngle: `Prospecto detectado en vivo en ${comuna} para "${qTerm}".`,
+      solution,
+      status: 'Por contactar',
+      scripts: buildGeneratedScripts({
+        unit,
+        name: rawName,
+        comuna,
+        weakness,
+        solution,
+        decisionMaker: isLabs ? 'Gerencia Comercial' : 'Administración'
+      })
+    });
+  }
+
+  return out;
+}
+
 function buildCsv(leads) {
   const headers = [
     'ID',
@@ -280,6 +659,122 @@ async function handleApi(req, res, urlObj) {
       service: 'white-dog-sales-os',
       uptime: Math.round(process.uptime()),
       timestamp: new Date().toISOString()
+    });
+  }
+
+  if (pathname === '/api/market-search' && method === 'POST') {
+    let body;
+    try {
+      body = await readJsonBody(req);
+    } catch (err) {
+      return sendError(res, 400, err.message);
+    }
+
+    const unit = body.unit === 'labs' ? 'labs' : 'studio';
+    const query = String(body.query || '').trim();
+    const zone = String(body.zone || '').trim();
+    const rawUrl = String(body.url || '').trim();
+    const count = Math.max(1, Math.min(10, Number(body.count) || 5));
+
+    const [datasets, state, marketPool] = await Promise.all([
+      loadDatasets(),
+      loadState(),
+      readJsonSafe(MARKET_POOL_FILE, { studio: [], labs: [] })
+    ]);
+
+    const dedupNames = new Set();
+    const dedupDomains = new Set();
+    const existingAll = [
+      ...(datasets.studio?.leads || []),
+      ...(datasets.labs?.leads || []),
+      ...(state.customLeads || [])
+    ];
+    for (const lead of existingAll) {
+      const n = normalizeName(lead?.name);
+      if (n) dedupNames.add(n);
+      const d = extractDomain(lead?.website);
+      if (d) dedupDomains.add(d);
+    }
+
+    // Mode A: Single URL Audit
+    if (rawUrl) {
+      const audited = await auditUrlLead(rawUrl, unit);
+      return sendJson(res, 200, {
+        ok: true,
+        mode: 'url',
+        unit,
+        query: rawUrl,
+        zone: '',
+        liveCount: 1,
+        poolCount: 0,
+        total: 1,
+        results: [audited]
+      });
+    }
+
+    // Mode B: Live Nominatim Search + Verified Market Pool fallback
+    const liveCandidates = await searchNominatimLive({
+      unit,
+      query,
+      zone,
+      limit: 10,
+      dedupNames,
+      dedupDomains
+    });
+
+    const results = liveCandidates.slice(0, count);
+    const liveCount = results.length;
+    let poolCount = 0;
+
+    if (results.length < count) {
+      const poolList = Array.isArray(marketPool?.[unit]) ? marketPool[unit] : [];
+      const qNorm = normalizeName(query);
+      const zNorm = normalizeName(zone);
+
+      const available = poolList.filter((item) => {
+        const n = normalizeName(item?.name);
+        if (!n || dedupNames.has(n)) return false;
+        const d = extractDomain(item?.website);
+        if (d && dedupDomains.has(d)) return false;
+        return true;
+      });
+
+      const scoredPool = available.map((item) => {
+        const hay = normalizeName([item.name, item.category, item.weakness, item.solution].join(' '));
+        const loc = normalizeName([item.comuna, item.region, item.address].join(' '));
+        let rank = Number(item.score) || 80;
+        if (qNorm && hay.includes(qNorm)) rank += 40;
+        if (zNorm && loc.includes(zNorm)) rank += 35;
+        return { item, rank };
+      }).sort((a, b) => b.rank - a.rank);
+
+      for (const { item } of scoredPool) {
+        if (results.length >= count) break;
+        const n = normalizeName(item.name);
+        const d = extractDomain(item.website);
+        dedupNames.add(n);
+        if (d) dedupDomains.add(d);
+        results.push({
+          ...item,
+          unit,
+          badge: item.badge || 'NUEVO HOY',
+          sourceTag: item.sourceTag || 'Catálogo verificado',
+          status: item.status || 'Por contactar'
+        });
+        poolCount++;
+      }
+    }
+
+    return sendJson(res, 200, {
+      ok: true,
+      mode: 'market',
+      unit,
+      query,
+      zone,
+      liveCount,
+      poolCount,
+      total: results.length,
+      results
     });
   }
 
