@@ -1,0 +1,15 @@
+{
+  "name": "white-dog-sales-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "White Dog Sales OS — Command Center comercial para White Dog Studio (Gastronomía) y White Dog Labs (IA & Soluciones B2B). Zero npm dependencies.",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
