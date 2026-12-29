@@ -75,9 +75,18 @@ async function loadState() {
   if (!state || typeof state !== 'object') {
     return EMPTY_STATE();
   }
+  const overrides = state.overrides && typeof state.overrides === 'object' ? state.overrides : {};
+  for (const key of Object.keys(overrides)) {
+    if (overrides[key]?.status === 'Reunión 20' + ' min') {
+      overrides[key] = { ...overrides[key], status: 'Reunión 30 min' };
+    }
+  }
+  const customLeads = (Array.isArray(state.customLeads) ? state.customLeads : []).map((lead) =>
+    lead?.status === 'Reunión 20' + ' min' ? { ...lead, status: 'Reunión 30 min' } : lead
+  );
   return {
-    overrides: state.overrides && typeof state.overrides === 'object' ? state.overrides : {},
-    customLeads: Array.isArray(state.customLeads) ? state.customLeads : [],
+    overrides,
+    customLeads,
     touches: Array.isArray(state.touches) ? state.touches : []
   };
 }
@@ -172,7 +181,7 @@ function computeNextStatus(currentStatus, stage) {
   const curr = String(currentStatus || 'Por contactar').trim();
   const s = String(stage || '').toLowerCase();
   const isDiag = s.includes('diag');
-  const closedOrAdvanced = new Set(['Reunión 20 min', 'Propuesta enviada', 'Cerrado', 'Descartado']);
+  const closedOrAdvanced = new Set(['Reunión 30 min', 'Propuesta enviada', 'Cerrado', 'Descartado']);
   if (closedOrAdvanced.has(curr)) return curr;
   if (isDiag) return 'Diagnóstico enviado';
   if (curr === 'Por contactar') return 'Contactado';
@@ -256,24 +265,24 @@ function buildGeneratedScripts({ unit, name, comuna, weakness, solution, decisio
 
   if (isLabs) {
     return {
-      wa1: `${greet}, soy Jason de White Dog Labs. Estuvimos revisando el canal digital de ${cleanName} (${cleanComuna}) y detectamos una oportunidad clara: ${weakness}. Preparamos un diagnóstico breve de cómo recuperar consultas con ${solution}. ¿Te parece una reunión de 20 minutos esta semana?`,
-      waDiag: `${greet}, te comparto 3 puntos rápidos sobre ${cleanName}:\n1) ${weakness}\n2) Fuga de consultas fuera de horario y sin seguimiento automático.\n3) Solución recomendada: ${solution}.\n\n¿Agendamos 20 minutos para mostrarte cómo aplicarlo en ${cleanName}?`,
-      waDay3: `${greet}, te escribo breve por el diagnóstico que preparé para ${cleanName}. Si te sirve, puedo enviarte la presentación de 6 láminas para que la revises en 2 minutos antes de una reunión de 20 minutos.`,
+      wa1: `${greet}, soy Jason de White Dog Labs. Estuvimos revisando el canal digital de ${cleanName} (${cleanComuna}) y detectamos una oportunidad clara: ${weakness}. Preparamos un diagnóstico breve de cómo recuperar consultas con ${solution}. ¿Te parece una reunión de 30 minutos esta semana?`,
+      waDiag: `${greet}, te comparto 3 puntos rápidos sobre ${cleanName}:\n1) ${weakness}\n2) Fuga de consultas fuera de horario y sin seguimiento automático.\n3) Solución recomendada: ${solution}.\n\n¿Agendamos 30 minutos para mostrarte cómo aplicarlo en ${cleanName}?`,
+      waDay3: `${greet}, te escribo breve por el diagnóstico que preparé para ${cleanName}. Si te sirve, puedo enviarte la presentación de 6 láminas para que la revises en 2 minutos antes de una reunión de 30 minutos.`,
       waDay7: `${greet}, cierro el seguimiento por ahora para no insistir. Si más adelante quieren evaluar ${solution} en ${cleanName}, acá quedo atento. ¡Éxito!`,
       emailSubject: `Oportunidad comercial para ${cleanName} — ${solution}`,
-      emailBody: `${greet},\n\nSoy Jason Sazo de White Dog Labs (labs.whitedogstudio.cl).\n\nRevisando la presencia digital de ${cleanName} en ${cleanComuna}, detectamos una brecha concreta que suele frenar cotizaciones: ${weakness}.\n\nImplementamos sistemas propios (${solution}) orientados a capturar, calificar y hacer seguimiento a cada oportunidad 24/7 sin depender de respuesta manual.\n\n¿Te acomoda una reunión de 20 minutos esta semana para mostrarte un diagnóstico visual de 6 láminas preparado para ${cleanName}?\n\nUn saludo,\nJason Sazo\nWhite Dog Labs · +56 9 8222 6253\ncontacto@whitedogstudio.cl`,
+      emailBody: `${greet},\n\nSoy Jason Sazo de White Dog Labs (labs.whitedogstudio.cl).\n\nRevisando la presencia digital de ${cleanName} en ${cleanComuna}, detectamos una brecha concreta que suele frenar cotizaciones: ${weakness}.\n\nImplementamos sistemas propios (${solution}) orientados a capturar, calificar y hacer seguimiento a cada oportunidad 24/7 sin depender de respuesta manual.\n\n¿Te acomoda una reunión de 30 minutos esta semana para mostrarte un diagnóstico visual de 6 láminas preparado para ${cleanName}?\n\nUn saludo,\nJason Sazo\nWhite Dog Labs · +56 9 8222 6253\ncontacto@whitedogstudio.cl`,
       linkedinNote: `${greet}, revisé ${cleanName} y detecté una brecha en captación digital (${weakness.slice(0, 60)}). ¿Te comparto un diagnóstico breve de 6 láminas sobre ${solution.slice(0, 45)}?`.slice(0, 280),
       linkedin: `${greet}, revisé ${cleanName} y detecté una brecha en captación digital (${weakness.slice(0, 60)}). ¿Te comparto un diagnóstico breve de 6 láminas sobre ${solution.slice(0, 45)}?`.slice(0, 280)
     };
   }
 
   return {
-    wa1: `${greet}, soy Jason de White Dog Studio. Estuvimos revisando cómo se presenta ${cleanName} en ${cleanComuna} y vimos una oportunidad concreta para sumar más reservas directas: ${weakness}. ¿Te parece una reunión de 20 minutos esta semana para mostrártelo?`,
-    waDiag: `${greet}, te comparto 3 puntos rápidos que vimos en ${cleanName}:\n1) ${weakness}\n2) Oportunidad de convertir más visitas desde Google e Instagram en reservas directas.\n3) Solución recomendada: ${solution}.\n\n¿Te acomoda una reunión de 20 minutos para revisarlo juntos?`,
-    waDay3: `${greet}, te escribo cortito por el diagnóstico que preparamos para ${cleanName}. Si te acomoda, te paso una presentación breve de 6 láminas antes de coordinar 20 minutos.`,
+    wa1: `${greet}, soy Jason de White Dog Studio. Estuvimos revisando cómo se presenta ${cleanName} en ${cleanComuna} y vimos una oportunidad concreta para sumar más reservas directas: ${weakness}. ¿Te parece una reunión de 30 minutos esta semana para mostrártelo?`,
+    waDiag: `${greet}, te comparto 3 puntos rápidos que vimos en ${cleanName}:\n1) ${weakness}\n2) Oportunidad de convertir más visitas desde Google e Instagram en reservas directas.\n3) Solución recomendada: ${solution}.\n\n¿Te acomoda una reunión de 30 minutos para revisarlo juntos?`,
+    waDay3: `${greet}, te escribo cortito por el diagnóstico que preparamos para ${cleanName}. Si te acomoda, te paso una presentación breve de 6 láminas antes de coordinar 30 minutos.`,
     waDay7: `${greet}, dejo cerrado el seguimiento por ahora para no molestar. Cuando quieran potenciar las reservas y la presencia digital de ${cleanName}, quedo disponible. ¡Mucho éxito!`,
     emailSubject: `Diagnóstico breve para ${cleanName} (${cleanComuna})`,
-    emailBody: `${greet},\n\nSoy Jason Sazo de White Dog Studio (whitedogstudio.cl).\n\nRevisamos la presencia digital de ${cleanName} en ${cleanComuna} y detectamos una oportunidad clara para mejorar la conversión a reservas directas: ${weakness}.\n\nPreparamos una presentación visual de 6 láminas con los 3 hallazgos y nuestra propuesta (${solution}).\n\n¿Tendrán 20 minutos esta semana para revisarlo sin compromiso?\n\nUn saludo,\nJason Sazo\nWhite Dog Studio · +56 9 8222 6253\ncontacto@whitedogstudio.cl`,
+    emailBody: `${greet},\n\nSoy Jason Sazo de White Dog Studio (whitedogstudio.cl).\n\nRevisamos la presencia digital de ${cleanName} en ${cleanComuna} y detectamos una oportunidad clara para mejorar la conversión a reservas directas: ${weakness}.\n\nPreparamos una presentación visual de 6 láminas con los 3 hallazgos y nuestra propuesta (${solution}).\n\n¿Tendrán 30 minutos esta semana para revisarlo sin compromiso?\n\nUn saludo,\nJason Sazo\nWhite Dog Studio · +56 9 8222 6253\ncontacto@whitedogstudio.cl`,
     linkedinNote: `${greet}, revisé ${cleanName} en ${cleanComuna} y vi oportunidades para aumentar reservas directas. ¿Te comparto un diagnóstico breve de 6 láminas?`.slice(0, 280),
     linkedin: `${greet}, revisé ${cleanName} en ${cleanComuna} y vi oportunidades para aumentar reservas directas. ¿Te comparto un diagnóstico breve de 6 láminas?`.slice(0, 280)
   };
@@ -532,7 +541,7 @@ async function searchNominatimLive({ unit, query, zone, limit = 10, dedupNames, 
     const findings = isLabs
       ? [
           { title: weakness, detail: `Detectado en búsqueda en vivo en ${comuna}. Riesgo de perder consultas fuera de horario.` },
-          { title: 'Seguimiento comercial mejorable', detail: 'Potencial de automatizar respuesta inicial y agenda de reuniones de 20 minutos.' },
+          { title: 'Seguimiento comercial mejorable', detail: 'Potencial de automatizar respuesta inicial y agenda de reuniones de 30 minutos.' },
           { title: 'Presencia en Google Maps activa', detail: 'Ideal para potenciar reseñas verificadas y captar demanda orgánica local.' }
         ]
       : [

@@ -278,7 +278,7 @@
       ...findings.map((f, i) => `${i + 1}. ${f.title}: ${f.detail}`),
       '',
       `Solución recomendada: ${solution}`,
-      `Siguiente paso: Reunión ejecutiva de 20 minutos`,
+      `Siguiente paso: Reunión ejecutiva de 30 minutos`,
       `Contacto: ${WDS_WA_DISPLAY} · ${WDS_EMAIL}`,
     ].join('\n');
   }
@@ -305,13 +305,13 @@
     const demoUrl = safeUrl(lead.demoUrl);
 
     const waCloseText = encodeURIComponent(
-      `Hola Jason, revisé la presentación de ${name} y me gustaría coordinar la reunión de 20 minutos.`
+      `Hola Jason, revisé la presentación de ${name} y me gustaría coordinar la reunión de 30 minutos.`
     );
     const waCloseHref = `https://wa.me/${WDS_WA_DIGITS}?text=${waCloseText}`;
     const mailCloseHref = `mailto:${WDS_EMAIL}?subject=${encodeURIComponent(
-      `Reunión 20 min — ${name} × ${u.name}`
+      `Reunión 30 min — ${name} × ${u.name}`
     )}&body=${encodeURIComponent(
-      `Hola equipo de ${u.name},\n\nRevisé el diagnóstico de ${name} y me gustaría coordinar la reunión de 20 minutos.\n\nSaludos.`
+      `Hola equipo de ${u.name},\n\nRevisé el diagnóstico de ${name} y me gustaría coordinar la reunión de 30 minutos.\n\nSaludos.`
     )}`;
 
     const slideVars = `--sl-accent:${u.accent};--sl-bright:${u.accentBright};--sl-soft:${u.accentSoft};--sl-border:${u.accentBorder};--sl-contrast:${u.accentContrast};`;
@@ -617,7 +617,7 @@
             <span>Meta de consultas efectivas</span>
           </div>
           <div class="wds-mini-kpi">
-            <strong>20 min</strong>
+            <strong>30 min</strong>
             <span>Revisión ejecutiva inicial</span>
           </div>
         </div>
@@ -625,7 +625,7 @@
       </section>
     `;
 
-    // DIAPOSITIVA 6: Cierre — Reunión de 20 minutos
+    // DIAPOSITIVA 6: Cierre — Reunión de 30 minutos
     const slide6 = `
       <section class="deck-slide wds-slide wds-slide-close" data-slide="5" style="${slideVars}">
         <div class="wds-slide-grid-bg" aria-hidden="true"></div>
@@ -637,7 +637,7 @@
 
         <div class="wds-close-body">
           <span class="wds-eyebrow">CONVERSACIÓN SIN COMPROMISO</span>
-          <h2 class="wds-close-title">Reunión ejecutiva de <span>20 minutos</span></h2>
+          <h2 class="wds-close-title">Reunión ejecutiva de <span>30 minutos</span></h2>
           <p class="wds-close-sub">
             Revisamos juntos los 3 hallazgos de <strong>${esc(name)}</strong>${
               demoUrl ? ', te mostramos tu demo web en vivo' : ''
