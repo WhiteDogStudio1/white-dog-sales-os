@@ -22,6 +22,55 @@ const STUDIO_FILE = path.join(PUBLIC_DIR, 'data', 'studio-leads.json');
 const LABS_FILE = path.join(PUBLIC_DIR, 'data', 'labs-leads.json');
 const MARKET_POOL_FILE = path.join(PUBLIC_DIR, 'data', 'market-pool.json');
 const DEMOS_REPO_DIR = '/Users/jasonsazovera/.gemini/antigravity/brain/9b3f58b4-bbfb-4baf-b438-31b9c13167c6/scratch/whitedog-demos';
+const DEMOS_ASSETS_SRC_DIR = path.join(DEMOS_REPO_DIR, 'assets');
+const DEMOS_STOCK_DIR = '/Users/jasonsazovera/Library/CloudStorage/GoogleDrive-jason.sazo.vera@outlook.cl/Mi unidad/1-WHITE DOG STUDIO GENERAL/AGENTE VENTAS ANTIGRAVITY/DEMOS Y STOCK';
+const SYNC_SCRIPT = path.join(__dirname, 'scripts', 'sync_excel_backup.py');
+const XLSX_PYTHON = '/Users/jasonsazovera/.gemini/antigravity/brain/9b3f58b4-bbfb-4baf-b438-31b9c13167c6/scratch/xlsx_env/bin/python';
+
+let excelSyncTimer = null;
+async function runExcelSync() {
+  if (!fsSync.existsSync(SYNC_SCRIPT)) {
+    return { ok: false, skipped: true, reason: 'Script sync_excel_backup.py no encontrado' };
+  }
+  if (!fsSync.existsSync(XLSX_PYTHON)) {
+    return { ok: false, skipped: true, reason: 'Entorno Python local no disponible (modo nube)' };
+  }
+  try {
+    const { stdout } = await execFileAsync(XLSX_PYTHON, [SYNC_SCRIPT], { timeout: 30000 });
+    const lines = String(stdout || '').trim().split('\n').filter(Boolean);
+    const last = lines[lines.length - 1] || '{}';
+    try {
+      return JSON.parse(last);
+    } catch {
+      return { ok: true, raw: last };
+    }
+  } catch (err) {
+    return { ok: false, skipped: true, reason: err.message };
+  }
+}
+
+function scheduleExcelSync(delayMs = 1500) {
+  if (excelSyncTimer) clearTimeout(excelSyncTimer);
+  excelSyncTimer = setTimeout(() => {
+    excelSyncTimer = null;
+    runExcelSync().then((res) => {
+      if (res && !res.ok && !res.skipped) {
+        console.error('[excel sync error]', res.reason);
+      }
+    }).catch(() => {});
+  }, delayMs);
+}
+
+function extractDemoSlug(lead) {
+  const rawUrl = String(lead?.demoUrl || '').trim();
+  const m = rawUrl.match(/(?:\/demos\/|demos\.whitedogstudio\.cl\/)([a-z0-9-]+)\.html$/i);
+  const candidate = (m ? m[1] : '') || String(lead?.demoDeletedSlug || '').trim() || slugifyDemo(lead?.name || '');
+  const slug = String(candidate || '').toLowerCase();
+  if (!slug || !/^[a-z0-9-]+$/.test(slug) || slug === 'index' || slug === 'cname') {
+    return '';
+  }
+  return slug;
+}
 
 const demoGenCtx = { globalThis: {} };
 demoGenCtx.globalThis = demoGenCtx;
@@ -30,7 +79,7 @@ vm.runInNewContext(
   demoGenCtx,
   { filename: 'demo-generator.js' }
 );
-const { slugifyDemo, buildDemoHtml } = demoGenCtx.WDSDemoGen;
+const { slugifyDemo, getDemoPhotoAssets, buildDemoHtml } = demoGenCtx.WDSDemoGen;
 
 const OSM_CATEGORY_ES = {
   restaurant: 'Restaurante',
@@ -76,13 +125,70 @@ function translateOsmCategory(rawType, fallbackQuery, unit) {
   return unit === 'labs' ? 'Empresa B2B' : 'Restaurante';
 }
 
-async function writeDemoFile(lead) {
+async function writeDemoBundle(lead, slug, html, demoUrlOverride) {
+  const demoStockFolder = `DEMOS Y STOCK/${slug}`;
+  const assets = typeof getDemoPhotoAssets === 'function' ? getDemoPhotoAssets(lead) : [];
+  const photoSourcesSummary = assets.length > 0
+    ? `${assets.map((a) => a.filename).join(', ')} (${demoStockFolder}/stock)`
+    : `Sin fotos requeridas — diseño interactivo IA (${demoStockFolder})`;
+
+  try {
+    const baseParent = path.dirname(DEMOS_STOCK_DIR);
+    if (!fsSync.existsSync(baseParent)) {
+      return { written: false, demoStockFolder, photoSourcesSummary, assets };
+    }
+    const folderPath = path.join(DEMOS_STOCK_DIR, slug);
+    const stockDir = path.join(folderPath, 'stock');
+    await fs.mkdir(stockDir, { recursive: true });
+    await fs.writeFile(path.join(folderPath, 'index.html'), html, 'utf8');
+
+    for (const asset of assets) {
+      if (!asset?.filename) continue;
+      const src = path.join(DEMOS_ASSETS_SRC_DIR, asset.filename);
+      const dst = path.join(stockDir, asset.filename);
+      try {
+        if (fsSync.existsSync(src)) {
+          await fs.copyFile(src, dst);
+        }
+      } catch {}
+    }
+
+    const manifest = {
+      slug,
+      leadId: lead?.id || '',
+      name: lead?.name || slug,
+      unit: lead?.unit || 'studio',
+      category: lead?.category || '',
+      comuna: lead?.comuna || '',
+      demoUrl: demoUrlOverride || lead?.demoUrl || `/demos/${slug}.html`,
+      folderPath,
+      stockProvider: 'Catálogo verificado (compatible con Envato Elements MCP)',
+      assets,
+      updatedAt: new Date().toISOString()
+    };
+    await fs.writeFile(path.join(folderPath, 'sources.json'), JSON.stringify(manifest, null, 2), 'utf8');
+    return { written: true, folderPath, demoStockFolder, photoSourcesSummary, assets };
+  } catch (err) {
+    console.error('[writeDemoBundle error]', err.message);
+    return { written: false, demoStockFolder, photoSourcesSummary, assets };
+  }
+}
+
+async function writeDemoFile(lead, demoUrlOverride) {
   await fs.mkdir(DEMOS_DIR, { recursive: true });
   const slug = slugifyDemo(lead?.name || lead?.id || 'prospecto');
   const html = buildDemoHtml(lead);
   const filePath = path.join(DEMOS_DIR, `${slug}.html`);
   await fs.writeFile(filePath, html, 'utf8');
-  return { slug, demoUrl: `/demos/${slug}.html`, filePath };
+  const bundle = await writeDemoBundle(lead, slug, html, demoUrlOverride || `/demos/${slug}.html`);
+  return {
+    slug,
+    demoUrl: `/demos/${slug}.html`,
+    filePath,
+    html,
+    demoStockFolder: bundle.demoStockFolder,
+    photoSourcesSummary: bundle.photoSourcesSummary
+  };
 }
 
 function injectDemoLinkIntoScripts(scripts, demoUrl, leadName) {
@@ -710,37 +816,50 @@ function buildCsv(leads) {
     'Solución Recomendada',
     'Último Contacto',
     'Próximo Seguimiento',
-    'Notas'
+    'Notas',
+    'Estado Demo Web',
+    'Fecha Eliminación Demo'
   ];
 
-  const rows = leads.map((l) => [
-    l.id,
-    l.unit,
-    l.priority,
-    l.score,
-    l.status || 'Por contactar',
-    l.name,
-    l.category,
-    l.comuna,
-    l.address,
-    l.decisionMaker,
-    l.phone,
-    l.whatsappDigits,
-    l.email,
-    l.website,
-    l.demoUrl,
-    l.instagramUrl,
-    l.linkedinSearchUrl,
-    l.googleMapsUrl,
-    l.googleRating,
-    l.ticketLabel,
-    l.weakness,
-    l.salesAngle,
-    l.solution,
-    l.lastTouchAt || '',
-    l.nextFollowUpAt || '',
-    l.notes || ''
-  ].map(csvCell).join(','));
+  const rows = leads.map((l) => {
+    const demoState = l.demoStatus === 'Eliminada'
+      ? 'Eliminada'
+      : String(l.demoUrl || '').includes('demos.whitedogstudio.cl')
+        ? 'Publicada en vivo'
+        : l.demoUrl
+          ? 'Activa en servidor'
+          : 'Sin demo';
+    return [
+      l.id,
+      l.unit,
+      l.priority,
+      l.score,
+      l.status || 'Por contactar',
+      l.name,
+      l.category,
+      l.comuna,
+      l.address,
+      l.decisionMaker,
+      l.phone,
+      l.whatsappDigits,
+      l.email,
+      l.website,
+      l.demoUrl,
+      l.instagramUrl,
+      l.linkedinSearchUrl,
+      l.googleMapsUrl,
+      l.googleRating,
+      l.ticketLabel,
+      l.weakness,
+      l.salesAngle,
+      l.solution,
+      l.lastTouchAt || '',
+      l.nextFollowUpAt || '',
+      l.notes || '',
+      demoState,
+      l.demoDeletedAt || ''
+    ].map(csvCell).join(',');
+  });
 
   return '\uFEFF' + [headers.map(csvCell).join(','), ...rows].join('\r\n');
 }
@@ -881,6 +1000,11 @@ async function handleApi(req, res, urlObj) {
     });
   }
 
+  if (pathname === '/api/sync-excel' && method === 'POST') {
+    const result = await runExcelSync();
+    return sendJson(res, 200, result);
+  }
+
   if (pathname === '/api/state' && method === 'GET') {
     const [datasets, state] = await Promise.all([loadDatasets(), loadState()]);
     return sendJson(res, 200, {
@@ -950,6 +1074,8 @@ async function handleApi(req, res, urlObj) {
       try {
         const gen = await writeDemoFile(newLead);
         newLead.demoUrl = gen.demoUrl;
+        newLead.demoStockFolder = gen.demoStockFolder;
+        if (!newLead.photoSources) newLead.photoSources = gen.photoSourcesSummary;
       } catch (err) {
         console.error('[autoGenerateDemo error]', err);
       }
@@ -958,6 +1084,7 @@ async function handleApi(req, res, urlObj) {
     const state = await loadState();
     state.customLeads.unshift(newLead);
     await saveState(state);
+    scheduleExcelSync();
 
     return sendJson(res, 201, { ok: true, lead: newLead });
   }
@@ -969,19 +1096,21 @@ async function handleApi(req, res, urlObj) {
     const found = findLeadById(id, datasets, state);
     if (!found) return sendError(res, 404, `Lead no encontrado: ${id}`);
 
-    const { slug, demoUrl } = await writeDemoFile(found.lead);
+    const { slug, demoUrl, demoStockFolder, photoSourcesSummary } = await writeDemoFile(found.lead);
     const nowIso = new Date().toISOString();
+    const patch = { demoUrl, demoStockFolder, photoSources: photoSourcesSummary, demoStatus: '', updatedAt: nowIso };
     let updatedLead;
     if (found.type === 'custom') {
-      state.customLeads[found.index] = { ...state.customLeads[found.index], demoUrl, updatedAt: nowIso };
+      state.customLeads[found.index] = { ...state.customLeads[found.index], ...patch };
       updatedLead = state.customLeads[found.index];
     } else {
       const existingOv = state.overrides[id] || {};
-      state.overrides[id] = { ...existingOv, demoUrl, updatedAt: nowIso };
+      state.overrides[id] = { ...existingOv, ...patch };
       updatedLead = { ...found.base, ...state.overrides[id] };
     }
     await saveState(state);
-    return sendJson(res, 200, { ok: true, demoUrl, slug, lead: updatedLead });
+    scheduleExcelSync();
+    return sendJson(res, 200, { ok: true, demoUrl, slug, demoStockFolder, lead: updatedLead });
   }
 
   const pubDemoMatch = pathname.match(/^\/api\/leads\/([^/]+)\/publish-demo$/);
@@ -991,7 +1120,9 @@ async function handleApi(req, res, urlObj) {
     const found = findLeadById(id, datasets, state);
     if (!found) return sendError(res, 404, `Lead no encontrado: ${id}`);
 
-    const { slug, filePath } = await writeDemoFile(found.lead);
+    const preSlug = slugifyDemo(found.lead?.name || found.lead?.id || 'prospecto');
+    const publicUrl = `https://demos.whitedogstudio.cl/${preSlug}.html`;
+    const { slug, filePath, demoStockFolder, photoSourcesSummary } = await writeDemoFile(found.lead, publicUrl);
     const targetFile = path.join(DEMOS_REPO_DIR, `${slug}.html`);
     await fs.mkdir(DEMOS_REPO_DIR, { recursive: true });
     await fs.copyFile(filePath, targetFile);
@@ -1009,30 +1140,145 @@ async function handleApi(req, res, urlObj) {
       return sendError(res, 500, `Error al publicar demo en Git: ${gitErr.message}`);
     }
 
-    const publicUrl = `https://demos.whitedogstudio.cl/${slug}.html`;
     const nowIso = new Date().toISOString();
     const updatedScripts = injectDemoLinkIntoScripts(found.lead.scripts, publicUrl, found.lead.name);
+    const pubPatch = {
+      demoUrl: publicUrl,
+      demoStockFolder,
+      photoSources: photoSourcesSummary,
+      demoStatus: '',
+      scripts: updatedScripts,
+      updatedAt: nowIso
+    };
     let updatedLead;
     if (found.type === 'custom') {
-      state.customLeads[found.index] = {
-        ...state.customLeads[found.index],
-        demoUrl: publicUrl,
-        scripts: updatedScripts,
-        updatedAt: nowIso
-      };
+      state.customLeads[found.index] = { ...state.customLeads[found.index], ...pubPatch };
       updatedLead = state.customLeads[found.index];
     } else {
       const existingOv = state.overrides[id] || {};
-      state.overrides[id] = {
-        ...existingOv,
-        demoUrl: publicUrl,
-        scripts: updatedScripts,
-        updatedAt: nowIso
-      };
+      state.overrides[id] = { ...existingOv, ...pubPatch };
       updatedLead = { ...found.base, ...state.overrides[id] };
     }
     await saveState(state);
-    return sendJson(res, 200, { ok: true, demoUrl: publicUrl, slug, published: true, lead: updatedLead });
+    scheduleExcelSync();
+    return sendJson(res, 200, { ok: true, demoUrl: publicUrl, slug, demoStockFolder, published: true, lead: updatedLead });
+  }
+
+  const delDemoMatch = pathname.match(/^\/api\/leads\/([^/]+)\/demo$/);
+  if (delDemoMatch && method === 'DELETE') {
+    const id = decodeURIComponent(delDemoMatch[1]);
+    const includeDeck = searchParams.get('includeDeck') === '1';
+    const [datasets, state] = await Promise.all([loadDatasets(), loadState()]);
+    const found = findLeadById(id, datasets, state);
+    if (!found) return sendError(res, 404, `Lead no encontrado: ${id}`);
+
+    const slug = extractDemoSlug(found.lead);
+    if (!slug) return sendError(res, 400, 'No se pudo determinar un nombre de archivo demo válido');
+
+    let removedFromServer = false;
+    const localTargets = [`${slug}.html`];
+    if (includeDeck) localTargets.push(`analisis-${slug}.html`);
+    for (const fname of localTargets) {
+      const fp = path.join(DEMOS_DIR, fname);
+      try {
+        await fs.unlink(fp);
+        removedFromServer = true;
+      } catch {}
+    }
+
+    let removedFromDomain = false;
+    const repoToRemove = [];
+    for (const fname of localTargets) {
+      const rfp = path.join(DEMOS_REPO_DIR, fname);
+      if (fsSync.existsSync(rfp)) {
+        repoToRemove.push(fname);
+      }
+    }
+    if (repoToRemove.length > 0) {
+      try {
+        await execFileAsync('git', ['rm', '-f', ...repoToRemove], { cwd: DEMOS_REPO_DIR });
+        await execFileAsync('git', ['commit', '-m', `Remove demo ${slug}`], { cwd: DEMOS_REPO_DIR });
+        await execFileAsync('git', ['push', 'origin', 'main'], { cwd: DEMOS_REPO_DIR });
+        removedFromDomain = true;
+      } catch (gitErr) {
+        return sendError(res, 500, `Error al eliminar demo del dominio público: ${gitErr.message}`);
+      }
+    }
+
+    let removedStockFolder = false;
+    const stockTarget = path.resolve(DEMOS_STOCK_DIR, slug);
+    const safePrefix = path.resolve(DEMOS_STOCK_DIR) + path.sep;
+    if (/^[a-z0-9-]+$/.test(slug) && stockTarget.startsWith(safePrefix) && fsSync.existsSync(stockTarget)) {
+      try {
+        await fs.rm(stockTarget, { recursive: true, force: true });
+        removedStockFolder = true;
+      } catch (rmErr) {
+        console.error('[remove stock folder error]', rmErr.message);
+      }
+    }
+
+    const nowIso = new Date().toISOString();
+    const publicDemoUrl = `https://demos.whitedogstudio.cl/${slug}.html`;
+    const cleanScripts = found.lead.scripts && typeof found.lead.scripts === 'object'
+      ? { ...found.lead.scripts }
+      : {};
+    for (const key of ['wa1', 'emailBody']) {
+      if (typeof cleanScripts[key] === 'string' && cleanScripts[key].includes(publicDemoUrl)) {
+        cleanScripts[key] = cleanScripts[key]
+          .split('\n')
+          .filter((line) => !line.includes(publicDemoUrl))
+          .join('\n')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+      }
+    }
+
+    const demoPatch = {
+      demoUrl: '',
+      demoStatus: 'Eliminada',
+      demoDeletedAt: nowIso,
+      demoDeletedSlug: slug,
+      demoStockFolder: '',
+      demoHtmlGenerated: false,
+      scripts: cleanScripts,
+      updatedAt: nowIso
+    };
+    if (includeDeck) demoPatch.deckPublicUrl = '';
+
+    let updatedLead;
+    if (found.type === 'custom') {
+      state.customLeads[found.index] = { ...state.customLeads[found.index], ...demoPatch };
+      updatedLead = state.customLeads[found.index];
+    } else {
+      const existingOv = state.overrides[id] || {};
+      state.overrides[id] = { ...existingOv, ...demoPatch };
+      updatedLead = { ...found.base, ...state.overrides[id] };
+    }
+
+    state.touches.unshift({
+      id: `tch-${Date.now().toString(36)}-${crypto.randomBytes(2).toString('hex')}`,
+      leadId: id,
+      unit: found.lead.unit || found.unit || 'studio',
+      channel: 'demo',
+      stage: 'demo-deleted',
+      note: 'Página web demo eliminada por completo (servidor y dominio)',
+      at: nowIso
+    });
+    if (state.touches.length > 1000) state.touches.length = 1000;
+
+    await saveState(state);
+    scheduleExcelSync();
+
+    return sendJson(res, 200, {
+      ok: true,
+      slug,
+      removedFromServer,
+      removedFromDomain,
+      removedStockFolder,
+      demoStatus: 'Eliminada',
+      demoDeletedAt: nowIso,
+      lead: updatedLead
+    });
   }
 
   const pubDeckMatch = pathname.match(/^\/api\/leads\/([^/]+)\/publish-deck$/);
@@ -1100,6 +1346,7 @@ async function handleApi(req, res, urlObj) {
       updatedLead = { ...found.base, ...state.overrides[id] };
     }
     await saveState(state);
+    scheduleExcelSync();
     return sendJson(res, 200, { ok: true, url: deckPublicUrl, localUrl, slug, lead: updatedLead });
   }
 
@@ -1164,6 +1411,7 @@ async function handleApi(req, res, urlObj) {
     }
 
     await saveState(state);
+    scheduleExcelSync();
     return sendJson(res, 200, {
       ok: true,
       touch,
@@ -1196,7 +1444,8 @@ async function handleApi(req, res, urlObj) {
         'name', 'category', 'address', 'comuna', 'decisionMaker', 'phone',
         'whatsappDigits', 'email', 'website', 'demoUrl', 'googleMapsUrl',
         'instagramUrl', 'linkedinSearchUrl', 'googleRating', 'ticketLabel',
-        'badge', 'weakness', 'salesAngle', 'solution', 'photoSources', 'scripts', 'findings', 'deckPublicUrl'
+        'badge', 'weakness', 'salesAngle', 'solution', 'photoSources', 'scripts', 'findings',
+        'deckPublicUrl', 'demoStatus', 'demoDeletedAt', 'demoDeletedSlug', 'demoStockFolder'
       ];
       for (const key of allowedFields) {
         if (Object.prototype.hasOwnProperty.call(body, key)) {
@@ -1219,6 +1468,7 @@ async function handleApi(req, res, urlObj) {
       }
 
       await saveState(state);
+      scheduleExcelSync();
       return sendJson(res, 200, { ok: true, id, lead: updatedLead });
     }
 
