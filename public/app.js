@@ -132,8 +132,8 @@
     }
     const parts = raw.split(/\s*\+\s*/).map((s) => s.trim()).filter(Boolean);
     const joined = parts.slice(0, 2).join(' + ');
-    if (joined.length <= 44) return joined;
-    return joined.slice(0, 44).replace(/\s+\S*$/, '');
+    const trimmed = joined.length <= 44 ? joined : joined.slice(0, 44).replace(/\s+\S*$/, '');
+    return trimmed.replace(/[\s+·,-]+$/, '').trim();
   }
 
   function cleanPhoneDisplay(raw) {
