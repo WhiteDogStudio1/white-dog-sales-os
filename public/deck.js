@@ -644,9 +644,9 @@
 
         <div class="wds-close-body">
           <span class="wds-eyebrow">CONVERSACIÓN SIN COMPROMISO</span>
-          <h2 class="wds-close-title">¿Revisamos este análisis juntos en <span>30 minutos</span>?</h2>
+          <h2 class="wds-close-title">¿Revisamos este análisis juntos en <span style="white-space:nowrap">30&nbsp;minutos</span>?</h2>
           <p class="wds-close-sub">
-            Sin compromiso: vemos en detalle las oportunidades detectadas para <strong>${esc(name)}</strong>${
+            Vemos juntos las oportunidades detectadas para <strong>${esc(name)}</strong>${
               demoUrl ? ' y recorremos la demo web que preparamos' : ''
             } para definir si tiene sentido trabajar juntos.
           </p>
@@ -705,7 +705,8 @@
         gap: 20px;
         overflow: hidden;
         color: #ECECEE;
-        font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 24px 64px rgba(0, 0, 0, 0.5);
+        font-family: "SF Pro Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       }
       .wds-slide * { box-sizing: border-box; }
       .wds-slide-grid-bg, .wds-cover-glow, .wds-close-glow { display: none; }
@@ -714,7 +715,7 @@
       .wds-slide-logo { max-height: 34px; max-width: 164px; width: auto; height: auto; object-fit: contain; }
       .wds-slide-logo-labs { max-height: 34px; max-width: 40px; border-radius: 8px; }
       .wds-brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-      .wds-brand-text strong { font-size: 13.5px; font-weight: 600; letter-spacing: 0.06em; color: #ECECEE; }
+      .wds-brand-text strong { font-size: 13.5px; font-weight: 600; letter-spacing: 0.1em; color: #ECECEE; }
       .wds-brand-text span { font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; }
       .wds-kicker-pill {
         font-size: 11px;
@@ -728,7 +729,7 @@
       }
       .wds-cover-body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px; margin: auto 0; }
       .wds-eyebrow { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--sl-accent); text-transform: uppercase; }
-      .wds-cover-title { margin: 0; font-size: clamp(32px, 4.2vw, 52px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.06; color: #ECECEE; }
+      .wds-cover-title { margin: 0; font-size: clamp(32px, 4.2vw, 52px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.06; color: #ECECEE; text-wrap: balance; }
       .wds-cover-sub { margin: 0; max-width: 720px; font-size: clamp(14.5px, 1.45vw, 18.5px); color: #A1A1AA; line-height: 1.5; font-weight: 400; }
       .wds-meta-strip {
         margin-top: 12px;
@@ -744,10 +745,10 @@
       .wds-meta-item span { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #71717A; font-weight: 500; }
       .wds-meta-item strong { font-size: 13.5px; color: #ECECEE; line-height: 1.35; font-weight: 500; }
       .wds-slide-head { display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 2; }
-      .wds-slide-title { margin: 0; font-size: clamp(22px, 2.5vw, 32px); font-weight: 600; letter-spacing: -0.02em; color: #ECECEE; line-height: 1.15; }
+      .wds-slide-title { margin: 0; font-size: clamp(22px, 2.5vw, 32px); font-weight: 600; letter-spacing: -0.02em; color: #ECECEE; line-height: 1.15; text-wrap: balance; }
       .wds-slide-lead { margin: 0; font-size: clamp(12.5px, 1.2vw, 14.5px); color: #A1A1AA; max-width: 820px; line-height: 1.5; }
       .wds-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; position: relative; z-index: 2; flex: 1; align-content: center; }
-      .wds-card { background: #16161A; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+      .wds-card { background: #16161A; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
       .wds-card-finding { border-top: 2px solid var(--sl-accent); }
       .wds-card-index, .wds-roadmap-phase { font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; color: var(--sl-accent); text-transform: uppercase; }
       .wds-finding-num { width: 30px; height: 30px; border-radius: 8px; background: var(--sl-soft); border: 1px solid var(--sl-border); color: var(--sl-accent); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px; }
@@ -771,7 +772,7 @@
       .wds-mini-kpi strong { font-size: 19px; font-weight: 600; color: #ECECEE; white-space: nowrap; font-variant-numeric: tabular-nums; }
       .wds-mini-kpi span { font-size: 12px; color: #A1A1AA; }
       .wds-close-body { position: relative; z-index: 2; margin: auto; text-align: center; max-width: 760px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-      .wds-close-title { margin: 0; font-size: clamp(28px, 3.8vw, 44px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; color: #ECECEE; }
+      .wds-close-title { margin: 0; font-size: clamp(28px, 3.8vw, 44px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; color: #ECECEE; text-wrap: balance; }
       .wds-close-title span { color: var(--sl-accent); }
       .wds-close-sub { margin: 0; font-size: clamp(13.5px, 1.3vw, 16.5px); color: #A1A1AA; line-height: 1.55; }
       .wds-cta-group { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -789,7 +790,7 @@
       .wds-footer-dot { width: 6px; height: 6px; border-radius: 999px; }
       .wds-slide-num { font-weight: 500; color: #71717A; font-variant-numeric: tabular-nums; }
       .slide-steps-grid { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-content: center; }
-      .slide-step-card { background: #16161A; border: 1px solid rgba(255, 255, 255, 0.08); border-top: 2px solid var(--sl-accent); border-radius: 10px; padding: 17px; display: flex; flex-direction: column; gap: 8px; }
+      .slide-step-card { background: #16161A; border: 1px solid rgba(255, 255, 255, 0.08); border-top: 2px solid var(--sl-accent); border-radius: 10px; padding: 17px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
       .slide-step-num { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: var(--sl-accent); }
       @media (max-width: 760px) {
         .wds-slide { padding: 20px; aspect-ratio: auto; min-height: 460px; }
