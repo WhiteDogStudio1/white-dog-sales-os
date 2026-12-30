@@ -2,18 +2,100 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import vm from 'node:vm';
+import fsSync from 'node:fs';
 import { fileURLToPath } from 'node:url';
+
+const execFileAsync = promisify(execFile);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 4321;
 const PUBLIC_DIR = path.join(__dirname, 'public');
+const DEMOS_DIR = path.join(PUBLIC_DIR, 'demos');
 const DATA_DIR = path.join(__dirname, 'data');
 const STATE_FILE = path.join(DATA_DIR, 'state.json');
 const STUDIO_FILE = path.join(PUBLIC_DIR, 'data', 'studio-leads.json');
 const LABS_FILE = path.join(PUBLIC_DIR, 'data', 'labs-leads.json');
 const MARKET_POOL_FILE = path.join(PUBLIC_DIR, 'data', 'market-pool.json');
+const DEMOS_REPO_DIR = '/Users/jasonsazovera/.gemini/antigravity/brain/9b3f58b4-bbfb-4baf-b438-31b9c13167c6/scratch/whitedog-demos';
+
+const demoGenCtx = { globalThis: {} };
+demoGenCtx.globalThis = demoGenCtx;
+vm.runInNewContext(
+  fsSync.readFileSync(path.join(PUBLIC_DIR, 'demo-generator.js'), 'utf8'),
+  demoGenCtx,
+  { filename: 'demo-generator.js' }
+);
+const { slugifyDemo, buildDemoHtml } = demoGenCtx.WDSDemoGen;
+
+const OSM_CATEGORY_ES = {
+  restaurant: 'Restaurante',
+  cafe: 'Cafetería',
+  bar: 'Bar & Resto',
+  pub: 'Bar & Resto',
+  fast_food: 'Comida Rápida',
+  bakery: 'Panadería y Pastelería',
+  ice_cream: 'Heladería',
+  bistro: 'Bistró',
+  food_court: 'Patio de Comidas',
+  clinic: 'Clínica y Salud',
+  hospital: 'Centro Médico',
+  dentist: 'Clínica Dental',
+  doctors: 'Consulta Médica',
+  pharmacy: 'Farmacia',
+  beauty: 'Estética y Bienestar',
+  hairdresser: 'Salón & Estética',
+  hotel: 'Hotelería',
+  office: 'Servicios B2B',
+  company: 'Empresa B2B',
+  construction: 'Construcción / Obra'
+};
+
+const OSM_NOISE_TYPES = new Set([
+  'construction', 'administrative', 'city', 'suburb',
+  'neighbourhood', 'neighborhood', 'road', 'station', 'bus_stop',
+  'town', 'village', 'residential', 'parking'
+]);
+
+const OSM_NOISE_NAMES = new Set([
+  'santiago', 'providencia', 'nunoa', 'las condes', 'vitacura',
+  'vina del mar', 'valparaiso', 'rancagua', 'la reina', 'penalolen',
+  'estacion central', 'chile', 'region metropolitana'
+]);
+
+function translateOsmCategory(rawType, fallbackQuery, unit) {
+  const key = String(rawType || '').toLowerCase().trim().replace(/\s+/g, '_');
+  if (OSM_CATEGORY_ES[key]) return OSM_CATEGORY_ES[key];
+  const fbKey = String(fallbackQuery || '').toLowerCase().trim();
+  if (OSM_CATEGORY_ES[fbKey]) return OSM_CATEGORY_ES[fbKey];
+  if (fbKey) return fbKey.charAt(0).toUpperCase() + fbKey.slice(1);
+  return unit === 'labs' ? 'Empresa B2B' : 'Restaurante';
+}
+
+async function writeDemoFile(lead) {
+  await fs.mkdir(DEMOS_DIR, { recursive: true });
+  const slug = slugifyDemo(lead?.name || lead?.id || 'prospecto');
+  const html = buildDemoHtml(lead);
+  const filePath = path.join(DEMOS_DIR, `${slug}.html`);
+  await fs.writeFile(filePath, html, 'utf8');
+  return { slug, demoUrl: `/demos/${slug}.html`, filePath };
+}
+
+function injectDemoLinkIntoScripts(scripts, demoUrl, leadName) {
+  const s = scripts && typeof scripts === 'object' ? { ...scripts } : {};
+  const label = leadName ? `para ${leadName}` : 'para su negocio';
+  if (s.wa1 && !String(s.wa1).includes('demos.whitedogstudio.cl')) {
+    s.wa1 = `${String(s.wa1).trim()}\n\nAcá puedes ver la maqueta interactiva que preparamos ${label}: ${demoUrl}`;
+  }
+  if (s.emailBody && !String(s.emailBody).includes('demos.whitedogstudio.cl')) {
+    s.emailBody = `${String(s.emailBody).trim()}\n\nPropuesta demo interactiva ${label}:\n${demoUrl}`;
+  }
+  return s;
+}
 
 const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
 
@@ -499,12 +581,17 @@ async function searchNominatimLive({ unit, query, zone, limit = 10, dedupNames, 
 
   const out = [];
   for (const item of rows) {
+    const rawType = String(item.type || '').toLowerCase().trim();
+    const rawClass = String(item.class || '').toLowerCase().trim();
+    if (OSM_NOISE_TYPES.has(rawType) || OSM_NOISE_TYPES.has(rawClass)) continue;
+
     const rawName = String(item.name || '').trim()
       || String(item.display_name || '').split(',')[0].trim();
     if (!rawName || rawName.length < 3) continue;
+    if (/^(ampliaci[oó]n|construcci[oó]n)\s+/i.test(rawName)) continue;
 
     const norm = normalizeName(rawName);
-    if (!norm || dedupNames.has(norm)) continue;
+    if (!norm || OSM_NOISE_NAMES.has(norm) || dedupNames.has(norm)) continue;
 
     const extra = item.extratags && typeof item.extratags === 'object' ? item.extratags : {};
     const addr = item.address && typeof item.address === 'object' ? item.address : {};
@@ -560,7 +647,7 @@ async function searchNominatimLive({ unit, query, zone, limit = 10, dedupNames, 
       priority: score >= 84 ? 'Alta' : 'Media',
       score,
       name: rawName,
-      category: String(item.type || qTerm).replace(/_/g, ' '),
+      category: translateOsmCategory(item.type, qTerm, unit),
       address,
       comuna,
       region,
@@ -721,56 +808,63 @@ async function handleApi(req, res, urlObj) {
       });
     }
 
-    // Mode B: Live Nominatim Search + Verified Market Pool fallback
-    const liveCandidates = await searchNominatimLive({
-      unit,
-      query,
-      zone,
-      limit: 10,
-      dedupNames,
-      dedupDomains
-    });
-
-    const results = liveCandidates.slice(0, count);
-    const liveCount = results.length;
+    // Mode B: Verified Market Pool FIRST + Live Nominatim Search to complete
+    const results = [];
     let poolCount = 0;
 
-    if (results.length < count) {
-      const poolList = Array.isArray(marketPool?.[unit]) ? marketPool[unit] : [];
-      const qNorm = normalizeName(query);
-      const zNorm = normalizeName(zone);
+    const poolList = Array.isArray(marketPool?.[unit]) ? marketPool[unit] : [];
+    const qNorm = normalizeName(query);
+    const zNorm = normalizeName(zone);
 
-      const available = poolList.filter((item) => {
-        const n = normalizeName(item?.name);
-        if (!n || dedupNames.has(n)) return false;
-        const d = extractDomain(item?.website);
-        if (d && dedupDomains.has(d)) return false;
-        return true;
+    const availablePool = poolList.filter((item) => {
+      const n = normalizeName(item?.name);
+      if (!n || dedupNames.has(n)) return false;
+      const d = extractDomain(item?.website);
+      if (d && dedupDomains.has(d)) return false;
+      return true;
+    });
+
+    const scoredPool = availablePool.map((item) => {
+      const hay = normalizeName([item.name, item.category, item.weakness, item.solution].join(' '));
+      const loc = normalizeName([item.comuna, item.region, item.address].join(' '));
+      const matchQ = qNorm ? hay.includes(qNorm) : true;
+      const matchZ = zNorm ? loc.includes(zNorm) : true;
+      let rank = Number(item.score) || 80;
+      if (qNorm && matchQ) rank += 45;
+      if (zNorm && matchZ) rank += 40;
+      return { item, rank, strongMatch: (!qNorm && !zNorm) || matchQ || matchZ };
+    }).sort((a, b) => b.rank - a.rank);
+
+    for (const { item } of scoredPool) {
+      if (results.length >= count) break;
+      const n = normalizeName(item.name);
+      const d = extractDomain(item.website);
+      dedupNames.add(n);
+      if (d) dedupDomains.add(d);
+      results.push({
+        ...item,
+        unit,
+        badge: item.badge || 'NUEVO HOY',
+        sourceTag: item.sourceTag || 'Catálogo verificado',
+        status: item.status || 'Por contactar'
       });
+      poolCount++;
+    }
 
-      const scoredPool = available.map((item) => {
-        const hay = normalizeName([item.name, item.category, item.weakness, item.solution].join(' '));
-        const loc = normalizeName([item.comuna, item.region, item.address].join(' '));
-        let rank = Number(item.score) || 80;
-        if (qNorm && hay.includes(qNorm)) rank += 40;
-        if (zNorm && loc.includes(zNorm)) rank += 35;
-        return { item, rank };
-      }).sort((a, b) => b.rank - a.rank);
-
-      for (const { item } of scoredPool) {
+    let liveCount = 0;
+    if (results.length < count) {
+      const liveCandidates = await searchNominatimLive({
+        unit,
+        query,
+        zone,
+        limit: 12,
+        dedupNames,
+        dedupDomains
+      });
+      for (const item of liveCandidates) {
         if (results.length >= count) break;
-        const n = normalizeName(item.name);
-        const d = extractDomain(item.website);
-        dedupNames.add(n);
-        if (d) dedupDomains.add(d);
-        results.push({
-          ...item,
-          unit,
-          badge: item.badge || 'NUEVO HOY',
-          sourceTag: item.sourceTag || 'Catálogo verificado',
-          status: item.status || 'Por contactar'
-        });
-        poolCount++;
+        results.push(item);
+        liveCount++;
       }
     }
 
@@ -852,11 +946,93 @@ async function handleApi(req, res, urlObj) {
       createdAt: new Date().toISOString()
     };
 
+    if (body.autoGenerateDemo !== false && !newLead.demoUrl) {
+      try {
+        const gen = await writeDemoFile(newLead);
+        newLead.demoUrl = gen.demoUrl;
+      } catch (err) {
+        console.error('[autoGenerateDemo error]', err);
+      }
+    }
+
     const state = await loadState();
     state.customLeads.unshift(newLead);
     await saveState(state);
 
     return sendJson(res, 201, { ok: true, lead: newLead });
+  }
+
+  const genDemoMatch = pathname.match(/^\/api\/leads\/([^/]+)\/generate-demo$/);
+  if (genDemoMatch && method === 'POST') {
+    const id = decodeURIComponent(genDemoMatch[1]);
+    const [datasets, state] = await Promise.all([loadDatasets(), loadState()]);
+    const found = findLeadById(id, datasets, state);
+    if (!found) return sendError(res, 404, `Lead no encontrado: ${id}`);
+
+    const { slug, demoUrl } = await writeDemoFile(found.lead);
+    const nowIso = new Date().toISOString();
+    let updatedLead;
+    if (found.type === 'custom') {
+      state.customLeads[found.index] = { ...state.customLeads[found.index], demoUrl, updatedAt: nowIso };
+      updatedLead = state.customLeads[found.index];
+    } else {
+      const existingOv = state.overrides[id] || {};
+      state.overrides[id] = { ...existingOv, demoUrl, updatedAt: nowIso };
+      updatedLead = { ...found.base, ...state.overrides[id] };
+    }
+    await saveState(state);
+    return sendJson(res, 200, { ok: true, demoUrl, slug, lead: updatedLead });
+  }
+
+  const pubDemoMatch = pathname.match(/^\/api\/leads\/([^/]+)\/publish-demo$/);
+  if (pubDemoMatch && method === 'POST') {
+    const id = decodeURIComponent(pubDemoMatch[1]);
+    const [datasets, state] = await Promise.all([loadDatasets(), loadState()]);
+    const found = findLeadById(id, datasets, state);
+    if (!found) return sendError(res, 404, `Lead no encontrado: ${id}`);
+
+    const { slug, filePath } = await writeDemoFile(found.lead);
+    const targetFile = path.join(DEMOS_REPO_DIR, `${slug}.html`);
+    await fs.mkdir(DEMOS_REPO_DIR, { recursive: true });
+    await fs.copyFile(filePath, targetFile);
+
+    try {
+      await execFileAsync('git', ['add', `${slug}.html`], { cwd: DEMOS_REPO_DIR });
+      try {
+        await execFileAsync('git', ['commit', '-m', `Add demo ${slug}`], { cwd: DEMOS_REPO_DIR });
+      } catch (commitErr) {
+        const msg = String(commitErr?.stdout || '') + String(commitErr?.stderr || '');
+        if (!/nothing to commit|no changes added/i.test(msg)) throw commitErr;
+      }
+      await execFileAsync('git', ['push', 'origin', 'main'], { cwd: DEMOS_REPO_DIR });
+    } catch (gitErr) {
+      return sendError(res, 500, `Error al publicar demo en Git: ${gitErr.message}`);
+    }
+
+    const publicUrl = `https://demos.whitedogstudio.cl/${slug}.html`;
+    const nowIso = new Date().toISOString();
+    const updatedScripts = injectDemoLinkIntoScripts(found.lead.scripts, publicUrl, found.lead.name);
+    let updatedLead;
+    if (found.type === 'custom') {
+      state.customLeads[found.index] = {
+        ...state.customLeads[found.index],
+        demoUrl: publicUrl,
+        scripts: updatedScripts,
+        updatedAt: nowIso
+      };
+      updatedLead = state.customLeads[found.index];
+    } else {
+      const existingOv = state.overrides[id] || {};
+      state.overrides[id] = {
+        ...existingOv,
+        demoUrl: publicUrl,
+        scripts: updatedScripts,
+        updatedAt: nowIso
+      };
+      updatedLead = { ...found.base, ...state.overrides[id] };
+    }
+    await saveState(state);
+    return sendJson(res, 200, { ok: true, demoUrl: publicUrl, slug, published: true, lead: updatedLead });
   }
 
   const touchMatch = pathname.match(/^\/api\/leads\/([^/]+)\/touch$/);
