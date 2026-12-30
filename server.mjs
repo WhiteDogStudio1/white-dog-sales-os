@@ -1221,15 +1221,15 @@ async function handleStatic(req, res, urlObj) {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
     const data = await fs.readFile(filePath);
-    const cacheHeader = ext === '.html' || ext === '.js' || ext === '.css' || ext === '.json'
-      ? 'no-cache'
-      : 'public, max-age=86400';
-
-    res.writeHead(200, {
+    const isMutable = ext === '.html' || ext === '.js' || ext === '.css' || ext === '.json';
+    const headers = {
       'Content-Type': contentType,
-      'Cache-Control': cacheHeader,
+      'Cache-Control': isMutable ? 'no-store, no-cache, must-revalidate' : 'public, max-age=86400',
       'X-Content-Type-Options': 'nosniff'
-    });
+    };
+    if (isMutable) headers['Pragma'] = 'no-cache';
+
+    res.writeHead(200, headers);
     res.end(data);
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
