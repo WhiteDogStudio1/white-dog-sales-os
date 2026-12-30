@@ -447,9 +447,93 @@
     }
   }
 
+  async function handleDeleteDemo(leadId, btnEl) {
+    const lead = findLeadById(leadId);
+    if (!lead) return;
+    const ok = window.confirm(
+      `¿Eliminar por completo la página web demo de ${lead.name}?\n\nSe borrará del servidor (local/Railway), del dominio público demos.whitedogstudio.cl (si estaba publicada) y de su carpeta DEMOS Y STOCK, dejando constancia en tu Excel.`
+    );
+    if (!ok) return;
+
+    const prevText = btnEl ? btnEl.textContent : '';
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = 'Eliminando…';
+    }
+
+    const nowIso = new Date().toISOString();
+    let deletedAt = nowIso;
+    let updatedScripts = lead.scripts;
+
+    if (appState.apiAvailable) {
+      try {
+        const res = await fetch(`/api/leads/${encodeURIComponent(leadId)}/demo`, {
+          method: 'DELETE',
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        deletedAt = data.demoDeletedAt || nowIso;
+        if (data.lead?.scripts) updatedScripts = data.lead.scripts;
+      } catch {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = prevText || 'Borrar Web';
+        }
+        showToast('No se pudo eliminar la demo del servidor.', 'warn');
+        return;
+      }
+    }
+
+    appState.overrides[leadId] = {
+      ...(appState.overrides[leadId] || {}),
+      demoUrl: '',
+      demoStatus: 'Eliminada',
+      demoDeletedAt: deletedAt,
+      demoHtmlGenerated: false,
+      scripts: updatedScripts,
+    };
+    saveLocalOverlay();
+    renderAll();
+    if (appState.currentDetailLeadId === leadId && document.getElementById('lead-dialog')?.open) {
+      openLeadDetail(leadId);
+    }
+    showToast('Página web demo eliminada por completo y registrada en Excel.', 'ok');
+  }
+
+  async function handleSyncExcel() {
+    const btn = document.getElementById('btn-sync-excel');
+    if (!appState.apiAvailable) {
+      showToast('El respaldo en Excel requiere el servidor local.', 'warn');
+      return;
+    }
+    const prevSpan = btn?.querySelector('span');
+    const prevText = prevSpan ? prevSpan.textContent : '';
+    if (btn) btn.disabled = true;
+    if (prevSpan) prevSpan.textContent = 'Respaldando…';
+    try {
+      const res = await fetch('/api/sync-excel', { method: 'POST' });
+      const data = await res.json();
+      if (data.ok) {
+        showToast(
+          `Excel respaldado: ${data.contactedCount ?? 0} contactados · ${data.activeDemosCount ?? 0} demos activas · ${data.deletedDemosCount ?? 0} eliminadas · ${data.autoPhotoRows ?? 0} fuentes de fotos`,
+          'ok'
+        );
+      } else {
+        showToast(data.reason || 'Respaldo omitido en este entorno.', 'warn');
+      }
+    } catch {
+      showToast('No se pudo respaldar el Excel.', 'warn');
+    } finally {
+      if (btn) btn.disabled = false;
+      if (prevSpan) prevSpan.textContent = prevText || 'Respaldar Excel';
+    }
+  }
+
   function updateSyncIndicator() {
     const dot = document.getElementById('sync-dot');
     const label = document.getElementById('sync-label');
+    const syncExcelBtn = document.getElementById('btn-sync-excel');
+    if (syncExcelBtn) syncExcelBtn.hidden = !appState.apiAvailable;
     if (!dot || !label) return;
     if (appState.apiAvailable) {
       dot.classList.remove('is-local');
@@ -1464,6 +1548,7 @@
           <a class="btn btn-sm btn-primary" href="${esc(demoHref)}" target="_blank" rel="noopener noreferrer">Abrir Demo Web ↗</a>
           <button type="button" class="btn btn-sm btn-secondary" data-action="copy-demo-wa" data-id="${esc(lead.id)}">Copiar link para WhatsApp</button>
           <button type="button" class="btn btn-sm btn-ghost" data-action="dl-demo" data-id="${esc(lead.id)}">Descargar HTML</button>
+          <button type="button" class="btn btn-sm btn-danger-outline" data-action="delete-demo" data-id="${esc(lead.id)}">Borrar Web</button>
         </div>
       `
       : localDemo && demoHref
@@ -1473,6 +1558,7 @@
             <a class="btn btn-sm btn-primary" href="${esc(demoHref)}" target="_blank" rel="noopener noreferrer">Abrir Demo Web ↗</a>
             <button type="button" class="btn btn-sm btn-emerald" data-action="publish-demo" data-id="${esc(lead.id)}">Publicar en demos.whitedogstudio.cl</button>
             <button type="button" class="btn btn-sm btn-ghost" data-action="dl-demo" data-id="${esc(lead.id)}">Descargar HTML</button>
+            <button type="button" class="btn btn-sm btn-danger-outline" data-action="delete-demo" data-id="${esc(lead.id)}">Borrar Web</button>
           </div>
         `
         : lead.demoHtmlGenerated
@@ -1481,6 +1567,7 @@
               <span class="badge badge-demo">Demo generada</span>
               <button type="button" class="btn btn-sm btn-primary" data-action="open-demo" data-id="${esc(lead.id)}">Abrir Demo Web ↗</button>
               <button type="button" class="btn btn-sm btn-ghost" data-action="dl-demo" data-id="${esc(lead.id)}">Descargar HTML</button>
+              <button type="button" class="btn btn-sm btn-danger-outline" data-action="delete-demo" data-id="${esc(lead.id)}">Borrar Web</button>
             </div>
           `
           : demoHref
@@ -1489,14 +1576,22 @@
                 <span class="badge badge-demo">Demo en vivo</span>
                 <a class="btn btn-sm btn-primary" href="${esc(demoHref)}" target="_blank" rel="noopener noreferrer">Abrir Demo Web ↗</a>
                 <button type="button" class="btn btn-sm btn-ghost" data-action="copy-demo-wa" data-id="${esc(lead.id)}">Copiar link para WhatsApp</button>
+                <button type="button" class="btn btn-sm btn-danger-outline" data-action="delete-demo" data-id="${esc(lead.id)}">Borrar Web</button>
               </div>
             `
-            : `
-              <div id="detail-demo-bar" class="detail-demo-bar">
-                <span class="lead-sub" style="margin:0">Este prospecto aún no tiene página web demo.</span>
-                <button type="button" class="btn btn-sm btn-emerald" data-action="gen-demo" data-id="${esc(lead.id)}">Crear Página Web Demo</button>
-              </div>
-            `;
+            : lead.demoStatus === 'Eliminada'
+              ? `
+                <div id="detail-demo-bar" class="detail-demo-bar">
+                  <span class="demo-deleted-pill">Demo eliminada · ${esc(formatShortDate(lead.demoDeletedAt))}</span>
+                  <button type="button" class="btn btn-sm btn-emerald" data-action="gen-demo" data-id="${esc(lead.id)}">Volver a crear Demo</button>
+                </div>
+              `
+              : `
+                <div id="detail-demo-bar" class="detail-demo-bar">
+                  <span class="lead-sub" style="margin:0">Este prospecto aún no tiene página web demo.</span>
+                  <button type="button" class="btn btn-sm btn-emerald" data-action="gen-demo" data-id="${esc(lead.id)}">Crear Página Web Demo</button>
+                </div>
+              `;
 
     if (bodyEl) {
       bodyEl.innerHTML = `
@@ -2095,6 +2190,7 @@
 
     document.getElementById('btn-client-mode')?.addEventListener('click', () => toggleClientMode());
     document.getElementById('btn-exit-client-mode')?.addEventListener('click', () => toggleClientMode(false));
+    document.getElementById('btn-sync-excel')?.addEventListener('click', handleSyncExcel);
     document.getElementById('btn-export-csv')?.addEventListener('click', exportCsv);
     document.getElementById('btn-new-lead')?.addEventListener('click', () => {
       document.getElementById('new-lead-form')?.reset();
@@ -2168,6 +2264,8 @@
         handleGenerateDemo(id);
       } else if (action === 'publish-demo') {
         handlePublishDemo(id, btn);
+      } else if (action === 'delete-demo') {
+        handleDeleteDemo(id, btn);
       } else if (action === 'open-demo') {
         const lead = findLeadById(id);
         if (lead) openGeneratedDemo(lead);

@@ -1066,6 +1066,28 @@
 </html>`;
   }
 
+  function getDemoPhotoAssets(lead) {
+    const theme = pickDemoTheme(lead);
+    if (theme.unit === 'labs') return [];
+    const list = [];
+    const pushAsset = (role, url) => {
+      if (!url) return;
+      const filename = String(url).split('/').pop().split('?')[0];
+      list.push({
+        role,
+        url,
+        filename,
+        source: 'Catálogo White Dog / Demos verificados (listo para reemplazar con Envato Elements)',
+        licenseStatus: 'Verificada libre de fotos personales',
+        envatoItemId: null,
+        envatoLicenseId: null
+      });
+    };
+    pushAsset('hero', theme.heroImg);
+    pushAsset('dish', theme.dishImg);
+    return list;
+  }
+
   function buildDemoHtml(lead) {
     const theme = pickDemoTheme(lead);
     if (theme.unit === 'labs') {
@@ -1077,6 +1099,7 @@
   return {
     slugifyDemo,
     pickDemoTheme,
+    getDemoPhotoAssets,
     buildDemoHtml
   };
 });
