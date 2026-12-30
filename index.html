@@ -7,7 +7,7 @@
   <meta name="description" content="Plataforma Comercial Inteligente para White Dog Studio (Gastronomía) y White Dog Labs (IA & Soluciones B2B).">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="./brand/logo-labs.png">
-  <link rel="stylesheet" href="./styles.css?v=editorial1">
+  <link rel="stylesheet" href="./styles.css?v=luxury1">
 </head>
 <body data-unit="studio">
   <!-- Banner visible únicamente en Modo Demo Cliente -->
@@ -147,10 +147,13 @@
         </div>
 
         <div class="topbar-right">
-          <span class="unit-pill" id="unit-indicator">
-            <span class="unit-pill-dot" aria-hidden="true"></span>
-            <span id="unit-indicator-text">Studio · Gastronomía</span>
-          </span>
+          <button type="button" class="btn btn-ghost" id="btn-client-mode" aria-pressed="false" title="Oculta notas internas para compartir pantalla en reuniones">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Modo Demo Cliente</span>
+          </button>
           <button type="button" class="btn btn-emerald" id="btn-market-search" data-open-market-search="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
@@ -159,30 +162,6 @@
               <path d="M16 16h5v5"></path>
             </svg>
             <span>Buscar Nuevos Clientes Hoy</span>
-          </button>
-          <button type="button" class="btn btn-ghost" id="btn-client-mode" aria-pressed="false" title="Oculta notas internas para compartir pantalla en reuniones">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-            <span>Modo Demo Cliente</span>
-          </button>
-          <button type="button" class="btn btn-secondary" id="btn-sync-excel" title="Actualiza el archivo Excel de respaldo en Google Drive">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="8" y1="13" x2="16" y2="13"></line>
-              <line x1="8" y1="17" x2="16" y2="17"></line>
-            </svg>
-            <span>Respaldar Excel</span>
-          </button>
-          <button type="button" class="btn btn-secondary" id="btn-export-csv">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Descargar Planilla</span>
           </button>
           <button type="button" class="btn btn-primary" id="btn-new-lead">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -231,7 +210,7 @@
           <article class="kpi-card kpi-card-potential">
             <span class="kpi-label">Potencial CLP</span>
             <strong class="kpi-value kpi-potential" id="kpi-potential">—</strong>
-            <span class="kpi-meta" id="kpi-potential-meta">Estimación mensual CLP</span>
+            <span class="kpi-meta" id="kpi-potential-meta">Mensual estimado</span>
           </article>
         </section>
 
@@ -282,16 +261,24 @@
               <p class="view-desc" id="leads-desc">Búsqueda instantánea, filtros comerciales y contacto directo en un clic: WhatsApp, Correo, LinkedIn y Presentación.</p>
             </div>
             <div class="section-actions section-actions-row">
-              <button type="button" class="btn btn-emerald btn-sm" data-open-market-search="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-                  <path d="M3 3v5h5"></path>
-                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-                  <path d="M16 16h5v5"></path>
-                </svg>
-                <span>Buscar Nuevos Clientes Hoy</span>
-              </button>
               <span class="results-pill" id="leads-results-count">0 resultados</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-excel" title="Actualiza el archivo Excel de respaldo en Google Drive">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="16" y2="17"></line>
+                </svg>
+                <span>Respaldar Excel</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Descargar Planilla</span>
+              </button>
             </div>
           </div>
 
@@ -711,8 +698,8 @@
   <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Scripts -->
-  <script src="./demo-generator.js?v=editorial1" defer></script>
-  <script src="./deck.js?v=editorial1" defer></script>
-  <script src="./app.js?v=editorial1" defer></script>
+  <script src="./demo-generator.js?v=luxury1" defer></script>
+  <script src="./deck.js?v=luxury1" defer></script>
+  <script src="./app.js?v=luxury1" defer></script>
 </body>
 </html>

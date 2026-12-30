@@ -104,6 +104,46 @@
     return segments[0].replace(/:+\s*$/, '').trim() || 'Decisor por confirmar';
   }
 
+  function shortComuna(raw) {
+    return (
+      String(raw ?? 'Chile')
+        .replace(/\([^)]*\)/g, '')
+        .replace(/,?\s*Regi[oó]n Metropolitana/gi, '')
+        .replace(/,?\s*RM\b/gi, '')
+        .split(',')[0]
+        .trim() || 'Chile'
+    );
+  }
+
+  function shortCategory(raw) {
+    const cleaned = String(raw ?? '')
+      .replace(/\([^)]*\)/g, '')
+      .split(/[•|;,/]/)[0]
+      .trim();
+    return cleaned.length > 26 ? cleaned.slice(0, 26).replace(/\s+\S*$/, '') : cleaned || 'Negocio';
+  }
+
+  function shortSolutionLabel(lead) {
+    const raw = String(lead.solution || '').trim();
+    const isLabs = (lead.unit || appState.unit) === 'labs';
+    if (!raw) return isLabs ? 'Asistente IA 24/7 + Reputación' : 'Motor de Ventas 4 flujos';
+    if (!isLabs && /motor de ventas/i.test(raw)) {
+      return /web|sitio|demo/i.test(raw) ? 'Motor de Ventas 4 flujos + Web' : 'Motor de Ventas Gastronómico';
+    }
+    const parts = raw.split(/\s*\+\s*/).map((s) => s.trim()).filter(Boolean);
+    const joined = parts.slice(0, 2).join(' + ');
+    if (joined.length <= 44) return joined;
+    return joined.slice(0, 44).replace(/\s+\S*$/, '');
+  }
+
+  function cleanPhoneDisplay(raw) {
+    const cleaned = String(raw ?? '')
+      .replace(/^(whatsapp|celular|tel[eé]fono|fijo|m[oó]vil)(\s*\/\s*(whatsapp|celular|tel[eé]fono|fijo|m[oó]vil))*\s*:?\s*/gi, '')
+      .replace(/^[•·\s:-]+/, '')
+      .trim();
+    return cleaned || '—';
+  }
+
   function cleanFindingTitle(raw) {
     return String(raw ?? '')
       .replace(/\(?\s*DEMO\s+WEB\s+LISTA\s*\)?/gi, '')
@@ -998,7 +1038,7 @@
     setText('kpi-active', active);
     setText('kpi-score', avgScore);
     setText('kpi-potential', formatCompactCLP(potentialTotal));
-    setText('kpi-potential-meta', `${activePortfolio.length} activos · estimado CLP`);
+    setText('kpi-potential-meta', 'Mensual estimado');
 
     setText('badge-leads-count', leads.length);
     setText('badge-today-count', dueQueue.total);
@@ -1154,8 +1194,10 @@
       .map((lead) => {
         const initials = getInitials(lead.name);
         const decisorShort = cleanDecisionMakerShort(lead.decisionMaker);
+        const comunaShort = shortComuna(lead.comuna);
+        const catShort = shortCategory(lead.category);
         const gapTitle = cleanFindingTitle(lead.findings?.[0]?.title || lead.weakness || 'Oportunidad detectada');
-        const solutionShort = lead.solution || (appState.unit === 'labs' ? 'Asistente IA 24/7 + Reputación' : 'Motor de Ventas 4 pasos');
+        const solutionShort = shortSolutionLabel(lead);
         const ratingShort = formatRatingShort(lead.googleRating);
         const score = Math.max(0, Math.min(100, Number(lead.score) || 0));
         const fu = followUpBadgeInfo(lead);
@@ -1178,7 +1220,7 @@
                     <button type="button" class="lead-name-btn" data-action="detail" data-id="${esc(lead.id)}">${esc(lead.name)}</button>
                     ${lead.badge === 'NUEVO HOY' ? '<span class="badge-new-today">NUEVO HOY</span>' : ''}
                   </div>
-                  <span class="lead-sub">${esc(lead.comuna || 'Chile')} · ${esc(lead.category || '—')}</span>
+                  <span class="lead-sub">${esc(comunaShort)} · ${esc(catShort)}</span>
                   <span class="lead-sub" style="color:var(--text-muted)">${esc(decisorShort)}</span>
                 </div>
               </div>
@@ -1521,7 +1563,7 @@
       `;
     }
     if (titleEl) titleEl.textContent = lead.name;
-    if (subEl) subEl.textContent = `${lead.category || ''} · ${lead.comuna || 'Chile'} · ${lead.decisionMaker || 'Decisor por confirmar'}`;
+    if (subEl) subEl.textContent = `${shortCategory(lead.category)} · ${shortComuna(lead.comuna)} · ${cleanDecisionMakerShort(lead.decisionMaker)}`;
 
     const activeWaStage = appState.selectedWaStage[lead.id] || 'wa1';
     const currentTab = appState.detailScriptTab || 'wa1';
@@ -1621,9 +1663,9 @@
         <div class="detail-grid">
           <div class="detail-card">
             <span class="detail-label">Contacto y etapa</span>
-            <div><strong>Teléfono:</strong> ${esc(lead.phone || '—')} ${hasValidWhatsapp(lead) ? '<span class="badge badge-status-ok" style="margin-left:4px">WhatsApp listo</span>' : ''}</div>
+            <div><strong>Teléfono:</strong> ${esc(cleanPhoneDisplay(lead.phone))} ${hasValidWhatsapp(lead) ? '<span class="badge badge-status-ok" style="margin-left:4px">WhatsApp listo</span>' : ''}</div>
             <div><strong>Correo:</strong> ${esc(lead.email || '—')}</div>
-            <div><strong>Nota / Potencial:</strong> ${esc(lead.googleRating || '—')} · ${esc(lead.ticketLabel || '—')}</div>
+            <div><strong>Nota / Potencial:</strong> ${esc(formatRatingShort(lead.googleRating) || String(lead.googleRating || '—').replace(/~/g, ''))} · ${esc(String(lead.ticketLabel || '—').replace(/~/g, ''))}</div>
             <label class="field internal-only" style="margin-top:6px">
               <span class="field-label">Etapa del embudo</span>
               <select id="detail-status-select" class="select">
