@@ -134,6 +134,152 @@
     return unit === 'labs' ? 950000 : 420000;
   }
 
+  function safeDemoHref(raw) {
+    const val = String(raw ?? '').trim();
+    if (!val) return '';
+    if (val.startsWith('/demos/') || val.startsWith('./demos/')) return appState.apiAvailable ? val : '';
+    return safeUrl(val);
+  }
+
+  function hasLiveDemo(lead) {
+    return Boolean(safeDemoHref(lead.demoUrl) || lead.demoHtmlGenerated);
+  }
+
+  function isLocalDemoUrl(raw) {
+    const val = String(raw ?? '').trim();
+    return val.startsWith('/demos/') || val.startsWith('./demos/');
+  }
+
+  function isPublishedDemoUrl(raw) {
+    return /^https?:\/\/demos\.whitedogstudio\.cl\//i.test(String(raw ?? '').trim());
+  }
+
+  function openGeneratedDemo(lead) {
+    if (!lead || !window.WDSDemoGen) {
+      showToast('Generador de demos no disponible.', 'warn');
+      return;
+    }
+    const html = window.WDSDemoGen.buildDemoHtml(lead);
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  function downloadGeneratedDemo(lead) {
+    if (!lead || !window.WDSDemoGen) {
+      showToast('Generador de demos no disponible.', 'warn');
+      return;
+    }
+    const slug = lead.demoSlug || window.WDSDemoGen.slugifyDemo(lead.name);
+    const html = window.WDSDemoGen.buildDemoHtml(lead);
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${slug || 'demo-whitedog'}.html`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    showToast(`Demo descargada (${slug}.html).`, 'ok');
+  }
+
+  async function handleGenerateDemo(leadId) {
+    const lead = findLeadById(leadId);
+    if (!lead) return;
+
+    if (appState.apiAvailable) {
+      showToast(`Generando página web demo para ${lead.name}…`, 'default');
+      try {
+        const res = await fetch(`/api/leads/${encodeURIComponent(leadId)}/generate-demo`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const demoUrl = data.demoUrl || (data.lead && data.lead.demoUrl) || '';
+        appState.overrides[leadId] = {
+          ...(appState.overrides[leadId] || {}),
+          demoUrl,
+          demoSlug: data.slug || '',
+          demoHtmlGenerated: true,
+        };
+        saveLocalOverlay();
+        renderAll();
+        if (appState.currentDetailLeadId === leadId && document.getElementById('lead-dialog')?.open) {
+          openLeadDetail(leadId);
+        }
+        showToast('Página web demo creada y lista para abrir.', 'ok');
+        return;
+      } catch {
+        // Fallback a generación en navegador
+      }
+    }
+
+    if (window.WDSDemoGen) {
+      const slug = window.WDSDemoGen.slugifyDemo(lead.name);
+      appState.overrides[leadId] = {
+        ...(appState.overrides[leadId] || {}),
+        demoSlug: slug,
+        demoHtmlGenerated: true,
+      };
+      saveLocalOverlay();
+      renderAll();
+      if (appState.currentDetailLeadId === leadId && document.getElementById('lead-dialog')?.open) {
+        openLeadDetail(leadId);
+      }
+      openGeneratedDemo(findLeadById(leadId));
+      showToast('Demo generada en memoria y abierta en nueva pestaña.', 'ok');
+    } else {
+      showToast('No se pudo generar la demo.', 'warn');
+    }
+  }
+
+  async function handlePublishDemo(leadId, btnEl) {
+    const lead = findLeadById(leadId);
+    if (!lead) return;
+    if (!appState.apiAvailable) {
+      showToast('La publicación a demos.whitedogstudio.cl requiere el servidor local.', 'warn');
+      return;
+    }
+
+    const prevText = btnEl ? btnEl.textContent : '';
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = 'Publicando en demos.whitedogstudio.cl…';
+    }
+    showToast('Publicando en demos.whitedogstudio.cl…', 'default');
+
+    try {
+      const res = await fetch(`/api/leads/${encodeURIComponent(leadId)}/publish-demo`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const updated = data.lead || {};
+      appState.overrides[leadId] = {
+        ...(appState.overrides[leadId] || {}),
+        demoUrl: data.demoUrl || updated.demoUrl,
+        scripts: updated.scripts || lead.scripts,
+        demoHtmlGenerated: true,
+      };
+      saveLocalOverlay();
+      renderAll();
+      if (appState.currentDetailLeadId === leadId && document.getElementById('lead-dialog')?.open) {
+        openLeadDetail(leadId);
+      }
+      showToast('Demo publicada en demos.whitedogstudio.cl y link agregado a mensajes.', 'ok');
+    } catch {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = prevText || 'Publicar en demos.whitedogstudio.cl';
+      }
+      showToast('Error al publicar la demo. Revisa la conexión con GitHub.', 'warn');
+    }
+  }
+
   function formatCompactCLP(amount) {
     if (!amount || amount <= 0) return '—';
     if (amount >= 1_000_000) {
@@ -774,7 +920,7 @@
     setText('badge-today-count', dueQueue.total);
     setText('badge-decks-count', leads.length);
 
-    const demoCount = leads.filter((l) => Boolean(safeUrl(l.demoUrl))).length;
+    const demoCount = leads.filter((l) => hasLiveDemo(l)).length;
     setText('kpi-total-meta', demoCount ? `${demoCount} con demo web` : 'Activos en cartera');
     setText('kpi-due-meta', `${dueQueue.overdue.length} vencidos · ${dueQueue.today.length} hoy`);
   }
@@ -788,7 +934,7 @@
       if (status && lead.status !== status) return false;
       if (channel === 'whatsapp' && !hasValidWhatsapp(lead)) return false;
       if (channel === 'email' && !lead.email) return false;
-      if (channel === 'demo' && !safeUrl(lead.demoUrl)) return false;
+      if (channel === 'demo' && !hasLiveDemo(lead)) return false;
       if (channel === 'instagram' && !safeUrl(lead.instagramUrl)) return false;
       if (channel === 'linkedin' && !safeUrl(lead.linkedinSearchUrl)) return false;
 
@@ -929,9 +1075,14 @@
         const ratingShort = formatRatingShort(lead.googleRating);
         const score = Math.max(0, Math.min(100, Number(lead.score) || 0));
         const fu = followUpBadgeInfo(lead);
-        const demoUrl = safeUrl(lead.demoUrl);
+        const demoHref = safeDemoHref(lead.demoUrl);
         const mapsUrl = safeUrl(lead.googleMapsUrl);
         const liUrl = safeUrl(lead.linkedinSearchUrl);
+        const demoPill = demoHref
+          ? `<a class="icon-pill is-demo-live" href="${esc(demoHref)}" target="_blank" rel="noopener noreferrer" title="Abrir Demo Web en vivo" aria-label="Demo Web">${ICONS.demo}</a>`
+          : lead.demoHtmlGenerated
+            ? `<button type="button" class="icon-pill is-demo-live" data-action="open-demo" data-id="${esc(lead.id)}" title="Abrir Demo Web generada" aria-label="Demo Web">${ICONS.demo}</button>`
+            : `<button type="button" class="icon-pill is-create-demo" data-action="gen-demo" data-id="${esc(lead.id)}" title="Crear Página Web Demo en 1 clic">+ Demo</button>`;
 
         return `
           <tr>
@@ -977,7 +1128,7 @@
                 ${lead.email ? `<button type="button" class="icon-pill is-mail" data-action="gmail" data-id="${esc(lead.id)}" title="Correo redactado (${esc(lead.email)})" aria-label="Correo">${ICONS.mail}</button>` : `<span class="icon-pill is-disabled" title="Sin correo" aria-hidden="true">${ICONS.mail}</span>`}
                 ${liUrl ? `<button type="button" class="icon-pill is-linkedin" data-action="linkedin" data-id="${esc(lead.id)}" title="Copiar nota y abrir LinkedIn" aria-label="LinkedIn">${ICONS.linkedin}</button>` : `<span class="icon-pill is-disabled" title="Sin LinkedIn" aria-hidden="true">${ICONS.linkedin}</span>`}
                 ${mapsUrl ? `<a class="icon-pill" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer" title="Abrir en Mapa" aria-label="Mapa">${ICONS.map}</a>` : ''}
-                ${demoUrl ? `<a class="icon-pill" href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer" title="Abrir Demo Web en vivo" aria-label="Demo Web">${ICONS.demo}</a>` : ''}
+                ${demoPill}
               </div>
             </td>
 
@@ -1298,11 +1449,54 @@
           ? scripts.linkedinNote || ''
           : getWaMessage(lead, currentTab);
 
-    const demoUrl = safeUrl(lead.demoUrl);
+    const demoHref = safeDemoHref(lead.demoUrl);
+    const localDemo = isLocalDemoUrl(lead.demoUrl);
+    const publishedDemo = isPublishedDemoUrl(lead.demoUrl);
     const webUrl = safeUrl(lead.website);
     const igUrl = safeUrl(lead.instagramUrl);
     const mapsUrl = safeUrl(lead.googleMapsUrl);
     const liUrl = safeUrl(lead.linkedinSearchUrl);
+
+    const demoBarHtml = publishedDemo
+      ? `
+        <div id="detail-demo-bar" class="detail-demo-bar">
+          <span class="badge badge-new-today">Publicada en vivo</span>
+          <a class="btn btn-sm btn-primary" href="${esc(demoHref)}" target="_blank" rel="noopener noreferrer">Abrir Demo Web ↗</a>
+          <button type="button" class="btn btn-sm btn-secondary" data-action="copy-demo-wa" data-id="${esc(lead.id)}">Copiar link para WhatsApp</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-action="dl-demo" data-id="${esc(lead.id)}">Descargar HTML</button>
+        </div>
+      `
+      : localDemo && demoHref
+        ? `
+          <div id="detail-demo-bar" class="detail-demo-bar">
+            <span class="badge badge-demo">Demo local lista</span>
+            <a class="btn btn-sm btn-primary" href="${esc(demoHref)}" target="_blank" rel="noopener noreferrer">Abrir Demo Web ↗</a>
+            <button type="button" class="btn btn-sm btn-emerald" data-action="publish-demo" data-id="${esc(lead.id)}">Publicar en demos.whitedogstudio.cl</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-action="dl-demo" data-id="${esc(lead.id)}">Descargar HTML</button>
+          </div>
+        `
+        : lead.demoHtmlGenerated
+          ? `
+            <div id="detail-demo-bar" class="detail-demo-bar">
+              <span class="badge badge-demo">Demo generada</span>
+              <button type="button" class="btn btn-sm btn-primary" data-action="open-demo" data-id="${esc(lead.id)}">Abrir Demo Web ↗</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-action="dl-demo" data-id="${esc(lead.id)}">Descargar HTML</button>
+            </div>
+          `
+          : demoHref
+            ? `
+              <div id="detail-demo-bar" class="detail-demo-bar">
+                <span class="badge badge-demo">Demo en vivo</span>
+                <a class="btn btn-sm btn-primary" href="${esc(demoHref)}" target="_blank" rel="noopener noreferrer">Abrir Demo Web ↗</a>
+                <button type="button" class="btn btn-sm btn-ghost" data-action="copy-demo-wa" data-id="${esc(lead.id)}">Copiar link para WhatsApp</button>
+              </div>
+            `
+            : `
+              <div id="detail-demo-bar" class="detail-demo-bar">
+                <span class="lead-sub" style="margin:0">Este prospecto aún no tiene página web demo.</span>
+                <button type="button" class="btn btn-sm btn-emerald" data-action="gen-demo" data-id="${esc(lead.id)}">Crear Página Web Demo</button>
+              </div>
+            `;
 
     if (bodyEl) {
       bodyEl.innerHTML = `
@@ -1318,11 +1512,15 @@
             ${lead.email ? `<button type="button" class="btn btn-sm btn-secondary" data-action="gmail" data-id="${esc(lead.id)}">Correo web</button>` : ''}
             ${lead.email ? `<button type="button" class="btn btn-sm btn-ghost" data-action="mailto" data-id="${esc(lead.id)}">App de correo</button>` : ''}
             ${liUrl ? `<button type="button" class="btn btn-sm btn-ghost" data-action="linkedin" data-id="${esc(lead.id)}">LinkedIn</button>` : ''}
-            ${demoUrl ? `<a class="btn btn-sm btn-secondary" href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer">Demo Web ↗</a>` : ''}
             ${mapsUrl ? `<a class="btn btn-sm btn-ghost" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer">Mapa ↗</a>` : ''}
             ${igUrl ? `<a class="btn btn-sm btn-ghost" href="${esc(igUrl)}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>` : ''}
             ${webUrl ? `<a class="btn btn-sm btn-ghost" href="${esc(webUrl)}" target="_blank" rel="noopener noreferrer">Sitio web ↗</a>` : ''}
           </div>
+        </div>
+
+        <div class="detail-card detail-card-span-2">
+          <span class="detail-label">Página Web Demo</span>
+          ${demoBarHtml}
         </div>
 
         <div class="detail-grid">
@@ -1787,6 +1985,7 @@
     const selected = appState.msResults.filter((_, idx) => appState.msSelected.has(idx));
     if (!selected.length) return;
 
+    const autoDemo = Boolean(document.getElementById('ms-auto-demo')?.checked);
     const btn = document.getElementById('ms-add-selected');
     if (btn) btn.disabled = true;
 
@@ -1800,6 +1999,7 @@
         badge: 'NUEVO HOY',
         status: 'Por contactar',
         isCustom: true,
+        autoGenerateDemo: autoDemo,
         scripts,
       };
       delete draft.id;
@@ -1819,6 +2019,9 @@
         } catch {
           // Conserva en local
         }
+      } else if (autoDemo && window.WDSDemoGen) {
+        created.demoHtmlGenerated = true;
+        created.demoSlug = window.WDSDemoGen.slugifyDemo(created.name);
       }
       createdList.push(created);
     }
@@ -1828,7 +2031,8 @@
     document.getElementById('market-search-dialog')?.close();
     renderAll();
     switchView('view-leads');
-    showToast(`${createdList.length} ${createdList.length === 1 ? 'nuevo prospecto agregado' : 'nuevos prospectos agregados'} a tu cartera.`, 'ok');
+    const suffix = autoDemo ? ' con sus páginas web demo listas.' : '.';
+    showToast(`${createdList.length} ${createdList.length === 1 ? 'nuevo prospecto agregado' : 'nuevos prospectos agregados'}${suffix}`, 'ok');
   }
 
   /* --------------------------------------------------------------------------
@@ -1960,6 +2164,24 @@
           patchLead(id, { status: next });
           showToast(`Avanzado a "${next}".`, 'ok');
         }
+      } else if (action === 'gen-demo') {
+        handleGenerateDemo(id);
+      } else if (action === 'publish-demo') {
+        handlePublishDemo(id, btn);
+      } else if (action === 'open-demo') {
+        const lead = findLeadById(id);
+        if (lead) openGeneratedDemo(lead);
+      } else if (action === 'dl-demo') {
+        const lead = findLeadById(id);
+        if (lead) downloadGeneratedDemo(lead);
+      } else if (action === 'copy-demo-wa') {
+        const lead = findLeadById(id);
+        if (lead?.demoUrl) {
+          copyToClipboard(
+            `Hola ${cleanDecisionMakerShort(lead.decisionMaker)}, preparamos esta propuesta web demo para ${lead.name}: ${lead.demoUrl}`,
+            'Enlace demo copiado para WhatsApp.'
+          );
+        }
       } else if (action === 'deck') {
         const lead = findLeadById(id);
         if (lead && window.WDSDeck) window.WDSDeck.open(lead, lead.unit);
@@ -2016,6 +2238,7 @@
         notes: String(fd.get('notes') || '').trim(),
         status: 'Por contactar',
         isCustom: true,
+        autoGenerateDemo: true,
       };
       draft.scripts = generateScriptsForNewLead(draft);
 
@@ -2035,6 +2258,9 @@
         } catch {
           // Conserva prospecto local
         }
+      } else if (window.WDSDemoGen) {
+        created.demoHtmlGenerated = true;
+        created.demoSlug = window.WDSDemoGen.slugifyDemo(created.name);
       }
 
       appState.customLeads.unshift(created);

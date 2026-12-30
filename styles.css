@@ -1411,6 +1411,61 @@ body[data-unit="studio"] .btn-primary {
   color: #93C5FD;
 }
 
+.icon-pill.is-create-demo {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.38);
+  color: #FCD34D;
+}
+.icon-pill.is-create-demo:hover {
+  background: rgba(245, 158, 11, 0.22);
+  color: #FDE68A;
+}
+
+.icon-pill.is-demo-live {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+.icon-pill.is-demo-live:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+#detail-demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+}
+
+.ms-auto-demo-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.ms-auto-demo-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: #10B981;
+  cursor: pointer;
+}
+
+.ms-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .icon-pill.is-disabled {
   opacity: 0.36;
   cursor: not-allowed;
