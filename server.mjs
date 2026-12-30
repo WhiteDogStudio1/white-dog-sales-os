@@ -97,7 +97,7 @@ function injectDemoLinkIntoScripts(scripts, demoUrl, leadName) {
   return s;
 }
 
-const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
+const MAX_BODY_BYTES = 2.5 * 1024 * 1024; // 2.5 MB (allows <2 MB standalone deck HTML)
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -1035,6 +1035,74 @@ async function handleApi(req, res, urlObj) {
     return sendJson(res, 200, { ok: true, demoUrl: publicUrl, slug, published: true, lead: updatedLead });
   }
 
+  const pubDeckMatch = pathname.match(/^\/api\/leads\/([^/]+)\/publish-deck$/);
+  if (pubDeckMatch && method === 'POST') {
+    const id = decodeURIComponent(pubDeckMatch[1]);
+    let body;
+    try {
+      body = await readJsonBody(req);
+    } catch (err) {
+      return sendError(res, 400, err.message);
+    }
+
+    const html = String(body.html || '');
+    if (!/<!doctype\s+html>/i.test(html)) {
+      return sendError(res, 400, 'El HTML de la presentación debe incluir <!DOCTYPE html>');
+    }
+    if (Buffer.byteLength(html, 'utf8') >= 2 * 1024 * 1024) {
+      return sendError(res, 400, 'El HTML de la presentación supera el límite de 2 MB');
+    }
+
+    const [datasets, state] = await Promise.all([loadDatasets(), loadState()]);
+    const found = findLeadById(id, datasets, state);
+    if (!found) return sendError(res, 404, `Lead no encontrado: ${id}`);
+
+    const slug = slugifyDemo(found.lead.name || id);
+    const filename = `analisis-${slug}.html`;
+    await fs.mkdir(DEMOS_DIR, { recursive: true });
+    await fs.mkdir(DEMOS_REPO_DIR, { recursive: true });
+    const localFilePath = path.join(DEMOS_DIR, filename);
+    const repoFilePath = path.join(DEMOS_REPO_DIR, filename);
+    await fs.writeFile(localFilePath, html, 'utf8');
+    await fs.copyFile(localFilePath, repoFilePath);
+
+    try {
+      await execFileAsync('git', ['add', filename], { cwd: DEMOS_REPO_DIR });
+      try {
+        await execFileAsync('git', ['commit', '-m', `Add client deck analisis-${slug}`], { cwd: DEMOS_REPO_DIR });
+      } catch (commitErr) {
+        const msg = String(commitErr?.stdout || '') + String(commitErr?.stderr || '');
+        if (!/nothing to commit|no changes added/i.test(msg)) throw commitErr;
+      }
+      await execFileAsync('git', ['push', 'origin', 'main'], { cwd: DEMOS_REPO_DIR });
+    } catch (gitErr) {
+      return sendError(res, 500, `Error al publicar presentación en Git: ${gitErr.message}`);
+    }
+
+    const deckPublicUrl = `https://demos.whitedogstudio.cl/${filename}`;
+    const localUrl = `/demos/${filename}`;
+    const nowIso = new Date().toISOString();
+    let updatedLead;
+    if (found.type === 'custom') {
+      state.customLeads[found.index] = {
+        ...state.customLeads[found.index],
+        deckPublicUrl,
+        updatedAt: nowIso
+      };
+      updatedLead = state.customLeads[found.index];
+    } else {
+      const existingOv = state.overrides[id] || {};
+      state.overrides[id] = {
+        ...existingOv,
+        deckPublicUrl,
+        updatedAt: nowIso
+      };
+      updatedLead = { ...found.base, ...state.overrides[id] };
+    }
+    await saveState(state);
+    return sendJson(res, 200, { ok: true, url: deckPublicUrl, localUrl, slug, lead: updatedLead });
+  }
+
   const touchMatch = pathname.match(/^\/api\/leads\/([^/]+)\/touch$/);
   if (touchMatch && method === 'POST') {
     const id = decodeURIComponent(touchMatch[1]);
@@ -1128,7 +1196,7 @@ async function handleApi(req, res, urlObj) {
         'name', 'category', 'address', 'comuna', 'decisionMaker', 'phone',
         'whatsappDigits', 'email', 'website', 'demoUrl', 'googleMapsUrl',
         'instagramUrl', 'linkedinSearchUrl', 'googleRating', 'ticketLabel',
-        'badge', 'weakness', 'salesAngle', 'solution', 'photoSources', 'scripts', 'findings'
+        'badge', 'weakness', 'salesAngle', 'solution', 'photoSources', 'scripts', 'findings', 'deckPublicUrl'
       ];
       for (const key of allowedFields) {
         if (Object.prototype.hasOwnProperty.call(body, key)) {
